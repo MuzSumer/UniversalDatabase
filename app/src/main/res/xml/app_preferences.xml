@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:divider="@drawable/app_rbox">
+
+
+    <PreferenceCategory android:title="@string/app_preferences">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="quick_mode"
+            android:title="Schnellmodus"
+            app:summary="Schnellmodus"
+            app:switchTextOff="Aus"
+            app:switchTextOn="An" />
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="speak_mode"
+            android:title="Vorlesen"
+            app:summary="Vorlesen"
+            app:switchTextOff="Aus"
+            app:switchTextOn="An" />
+
+    </PreferenceCategory>
+
+
+</PreferenceScreen>

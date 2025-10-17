@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_tab0">
+
+    <fragment
+        android:id="@+id/nav_tab0"
+        android:name="universal.database.ui.Tab0"
+        android:label="@string/title_tab0"
+        tools:layout="@layout/tab0_diagram" />
+
+    <fragment
+        android:id="@+id/nav_tab1"
+        android:name="universal.database.ui.Tab1"
+        android:label="@string/title_tab1"
+        tools:layout="@layout/tab1_diagram" />
+
+    <fragment
+        android:id="@+id/nav_tab2"
+        android:name="universal.database.ui.Tab2"
+        android:label="@string/title_tab2"
+        tools:layout="@layout/tab2_diagram" />
+</navigation>
