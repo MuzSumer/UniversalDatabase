@@ -20,7 +20,7 @@ import androidx.gridlayout.widget.GridLayout;
 import universal.database.R;
 import universal.model.meta.Diagram;
 
-public class SymbolChooserDialog extends DialogFragment {
+public class EditorSymbol extends DialogFragment {
 
 
     String selected_symbol = "1";
@@ -34,7 +34,7 @@ public class SymbolChooserDialog extends DialogFragment {
     GridLayout choices;
     GridLayout symbols;
 
-    public SymbolChooserDialog(Diagram set_diagram, TextView set_symboltext, ImageView set_image) {
+    public EditorSymbol(Diagram set_diagram, TextView set_symboltext, ImageView set_image) {
         diagram = set_diagram;
         symbol_text = set_symboltext;
         image = set_image;

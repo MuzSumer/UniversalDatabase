@@ -198,7 +198,7 @@ public class EditorProperties extends DialogFragment {
                 @Override
                 public void onClick(View v) {
 
-                    SymbolChooserDialog d = new SymbolChooserDialog(diagram, edit_symbol, image);
+                    EditorSymbol d = new EditorSymbol(diagram, edit_symbol, image);
                     d.show(getChildFragmentManager(), "");
                 }
 
