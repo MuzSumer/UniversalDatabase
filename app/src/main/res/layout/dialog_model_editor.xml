@@ -39,6 +39,7 @@
             android:id="@+id/imageView"
             android:layout_width="64dp"
             android:layout_height="64dp"
+            android:visibility="gone"
             app:srcCompat="@drawable/database_icon" />
 
         <LinearLayout
@@ -152,7 +153,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
-            android:visibility="gone">
+            android:visibility="visible">
 
             <EditText
                 android:id="@+id/edit_symbol"

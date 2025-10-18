@@ -50,8 +50,21 @@ public class DiagramExpose implements Diagram {
     public Context getContext() { return context; }
     public RecyclerView getDiagram() { return diagram; }
 
+    @Override
+    public int getWidth() {
+        return diagram.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return diagram.getHeight();
+    }
+
     public String getFolder() { return folder; }
     public void setFolder(String value) { folder = value; }
+
+
+
     public String getNamespace() { return namespace; }
 
     public Store getStore() { return store; }
@@ -231,7 +244,7 @@ public class DiagramExpose implements Diagram {
     public void setImage(ImageView image, String image_path, int size) {
 
         if (image_path.isEmpty()) {
-            //image.setImageDrawable(getContext().getDrawable(R.drawable.ic_launcher_foreground));
+            image.setImageDrawable(getContext().getDrawable(R.drawable.database_icon));
             return;
         }
 

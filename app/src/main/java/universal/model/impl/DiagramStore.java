@@ -399,6 +399,11 @@ public class DiagramStore extends XMLStore implements Store {
     }
     public void loadLocalImage(Context context, ImageView image, String name) {
 
+        if (name.isEmpty()) {
+            image.setImageResource(R.drawable.database_icon);
+            return;
+        }
+
         String ii = name;
         while (ii.length() < 3) {
             ii = concat0(ii);

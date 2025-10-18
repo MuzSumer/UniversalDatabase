@@ -65,9 +65,14 @@ public class EditorProperties extends DialogFragment {
 
     ImageView image;
 
+    String selected_symbol = "1";
+    boolean create = false;
+
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
+
+        create = model == null;
 
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
@@ -102,6 +107,12 @@ public class EditorProperties extends DialogFragment {
             edit_specs = view.findViewById(R.id.edit_specs);
             image = view.findViewById(R.id.symbol_view);
 
+
+            if (!create) selected_symbol = model.getSymbol();
+            if (selected_symbol == "") selected_symbol = "1";
+
+            diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
+
             // display location
             TextView loc = view.findViewById(R.id.display_location);
             //loc.setText(model.getLocation() + ": " +diagram.shortCoordinates2(model.getCoordinates()));
@@ -110,8 +121,7 @@ public class EditorProperties extends DialogFragment {
             TextView set_id = view.findViewById(R.id.set_id);
             {
                 set_id.setOnClickListener(id -> {
-                    AlertDialog.Builder id_dialog = new AlertDialog.Builder(
-                            new ContextThemeWrapper(getContext(), R.style.Theme_SystemDialog));
+                    AlertDialog.Builder id_dialog = new AlertDialog.Builder(getContext());
 
                     String value = getString(R.string.model_id);
                     id_dialog.setTitle(value);
@@ -138,25 +148,32 @@ public class EditorProperties extends DialogFragment {
             }
 
             TextView set_symbol = view.findViewById(R.id.set_symbol);
+
             set_symbol.setOnClickListener(symbol -> {
 
-
                 try {
-                    AlertDialog.Builder builder1 = new AlertDialog.Builder(new ContextThemeWrapper(getContext(), R.style.Theme_SystemDialog));
+                    AlertDialog.Builder builder1 = new AlertDialog.Builder(getContext());
 
                     String value1 = getString(R.string.model_symbol);
                     builder1.setTitle(value1);
 
                     final EditText input = new EditText(getContext());
-                    input.setText(edit_symbol.getText().toString());
+                    input.setText(selected_symbol);
 
                     input.setInputType(InputType.TYPE_CLASS_TEXT);
                     builder1.setView(input);
 
 
+
+
                     builder1.setPositiveButton("OK", (dialog, which) -> {
                         dialog.dismiss();
                         edit_symbol.setText(input.getText().toString());
+
+                        model.setSymbol(edit_symbol.getText().toString());
+                        diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+
+                        diagram.getStore().loadLocalImage(getContext(), image, model.getSymbol());
                     });
                     builder1.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
 
@@ -185,15 +202,9 @@ public class EditorProperties extends DialogFragment {
 
 
 
-        image.setOnClickListener(select_image -> {
-            //
-        });
 
 
 
-
-
-        boolean create = model == null;
         String new_id = diagram.getStore().getNewId();
 
 

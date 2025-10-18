@@ -8,7 +8,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -24,6 +23,7 @@ import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Cell;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
@@ -35,6 +35,8 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
 
+
+    NetworkLayout network_diagram;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -48,11 +50,13 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
         tts = new TextToSpeech(getContext(), this);
 
 
-        NetworkLayout network_layout = new NetworkLayout(getContext());
+        network_diagram = new NetworkLayout(getContext());
 
         LinearLayout content = view.findViewById(R.id.record_content);
-        content.addView(network_layout);
+        content.addView(network_diagram);
 
+        UniversalModel model = expo().getRootModel();
+        Cell root = new NetworkCell(expo(), model, 80, 80);
 
         return view;
     }

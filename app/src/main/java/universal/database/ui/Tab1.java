@@ -81,8 +81,6 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
 
-
-
     }
 
 
@@ -93,9 +91,6 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         String body = ReportsUtil.UserName(getContext()) + "\n\n";
 
         for (UniversalModel model : expo().getStore().getModels()) {
-
-
-            String result = "";
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -237,6 +232,7 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
+        expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
 
 
         // stock up
@@ -457,7 +453,7 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
             {
                 mv.getImage().setContentDescription(id);
-                expo().setImage(mv.getImage(), model.getSymbol(), getResources().getInteger(R.integer.cell_size_small));
+                //expo().setImage(mv.getImage(), model.getSymbol(), getResources().getInteger(R.integer.cell_size_small));
 
             }// image
 

@@ -34,6 +34,8 @@ public interface Diagram {
     void setFolder(String value);
 
 
+    int getWidth();
+    int getHeight();
 
 
     /**
