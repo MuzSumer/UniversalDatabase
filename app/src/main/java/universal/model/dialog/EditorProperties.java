@@ -26,7 +26,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.fragment.app.DialogFragment;
 
 import java.io.File;
@@ -68,11 +67,15 @@ public class EditorProperties extends DialogFragment {
     String selected_symbol = "1";
     boolean create = false;
 
+
+
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
 
         create = model == null;
+
+
 
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
@@ -81,7 +84,6 @@ public class EditorProperties extends DialogFragment {
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         final View view = inflater.inflate(R.layout.dialog_model_editor, null);
-
 
 
 
@@ -115,6 +117,7 @@ public class EditorProperties extends DialogFragment {
 
             // display location
             TextView loc = view.findViewById(R.id.display_location);
+            loc.setText(model.getLocation());
             //loc.setText(model.getLocation() + ": " +diagram.shortCoordinates2(model.getCoordinates()));
 
 
@@ -148,42 +151,58 @@ public class EditorProperties extends DialogFragment {
             }
 
             TextView set_symbol = view.findViewById(R.id.set_symbol);
+            {
+                set_symbol.setOnClickListener(symbol -> {
 
-            set_symbol.setOnClickListener(symbol -> {
+                    try {
+                        AlertDialog.Builder builder1 = new AlertDialog.Builder(getContext());
 
-                try {
-                    AlertDialog.Builder builder1 = new AlertDialog.Builder(getContext());
-
-                    String value1 = getString(R.string.model_symbol);
-                    builder1.setTitle(value1);
-
-                    final EditText input = new EditText(getContext());
-                    input.setText(selected_symbol);
-
-                    input.setInputType(InputType.TYPE_CLASS_TEXT);
-                    builder1.setView(input);
+                        String value1 = getString(R.string.model_symbol);
+                        builder1.setTitle(value1);
 
 
+                        final EditText input = new EditText(getContext());
+                        input.setText(selected_symbol);
+
+                        input.setInputType(InputType.TYPE_CLASS_TEXT);
+                        builder1.setView(input);
 
 
-                    builder1.setPositiveButton("OK", (dialog, which) -> {
-                        dialog.dismiss();
-                        edit_symbol.setText(input.getText().toString());
 
-                        model.setSymbol(edit_symbol.getText().toString());
-                        diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+                        builder1.setPositiveButton("OK", (dialog, which) -> {
+                            dialog.dismiss();
 
-                        diagram.getStore().loadLocalImage(getContext(), image, model.getSymbol());
-                    });
-                    builder1.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+                            selected_symbol = input.getText().toString();
+                            edit_symbol.setText(selected_symbol);
 
-                    builder1.show();
-                } catch (Exception e) {
-                    e.printStackTrace();
+                            model.setSymbol(selected_symbol);
+                            diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+
+                            diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
+                        });
+                        builder1.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+
+                        builder1.show();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+                });
+            }
+
+
+
+
+            image.setOnClickListener(new View.OnClickListener() {
+
+                @Override
+                public void onClick(View v) {
+
+                    SymbolChooserDialog d = new SymbolChooserDialog(diagram, selected_symbol, image);
+                    d.show(getChildFragmentManager(), "");
                 }
 
             });
-
 
         }// fields
 

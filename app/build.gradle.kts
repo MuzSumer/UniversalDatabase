@@ -46,6 +46,7 @@ dependencies {
 
     implementation("androidx.preference:preference:1.2.1")
     implementation(libs.fragment)
+    implementation(libs.gridlayout)
 
 
     testImplementation(libs.junit)
