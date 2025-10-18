@@ -692,12 +692,6 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
 
-
-
-
-
-
-
     TextToSpeech tts;
     @Override
     public void onInit(int status) {
