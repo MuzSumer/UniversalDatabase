@@ -83,7 +83,7 @@ public class EditorProperties extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.dialog_model_editor, null);
+        final View view = inflater.inflate(R.layout.editor_model, null);
 
 
 
@@ -198,7 +198,7 @@ public class EditorProperties extends DialogFragment {
                 @Override
                 public void onClick(View v) {
 
-                    SymbolChooserDialog d = new SymbolChooserDialog(diagram, selected_symbol, image);
+                    SymbolChooserDialog d = new SymbolChooserDialog(diagram, edit_symbol, image);
                     d.show(getChildFragmentManager(), "");
                 }
 

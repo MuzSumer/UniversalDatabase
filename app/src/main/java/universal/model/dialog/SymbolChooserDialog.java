@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,21 +22,28 @@ import universal.model.meta.Diagram;
 
 public class SymbolChooserDialog extends DialogFragment {
 
+
+    String selected_symbol = "1";
+
+
     Diagram diagram;
-    String id;
+    TextView symbol_text;
 
     ImageView image;
-    public SymbolChooserDialog(Diagram set_diagram, String set_id, ImageView set_image) {
+
+    GridLayout choices;
+    GridLayout symbols;
+
+    public SymbolChooserDialog(Diagram set_diagram, TextView set_symboltext, ImageView set_image) {
         diagram = set_diagram;
-        id = set_id;
+        symbol_text = set_symboltext;
         image = set_image;
     }
 
 
-    GridLayout samples;
-    GridLayout symbols;
 
-    String selected_symbol = "";
+
+
 
     @NonNull
     @Override
@@ -44,23 +52,30 @@ public class SymbolChooserDialog extends DialogFragment {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.symbol_chooser, null);
+        final View view = inflater.inflate(R.layout.editor_symbol, null);
 
         builder.setView(view);
 
+        choices = view.findViewById(R.id.grid_samples);
+        choices.setColumnCount(8);
 
-        samples = view.findViewById(R.id.grid_samples);
+
         symbols = view.findViewById(R.id.grid_symbols);
+        symbols.setColumnCount(11);
 
 
+        String sid = symbol_text.getText().toString();
+        if (!sid.isEmpty()) selected_symbol = sid;
+
+
+        populateChoices();
         populateSymbols();
-
-
 
         String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
         builder.setPositiveButton(okay, (dialog, id) -> {
 
-            image.setImageResource(R.drawable.database_icon);
+            diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
+            symbol_text.setText(selected_symbol);
 
         });
 
@@ -89,6 +104,24 @@ public class SymbolChooserDialog extends DialogFragment {
         return dialog;
     }
 
+    private void populateChoices() {
+
+        ImageView iv = new ImageView(getContext());
+        iv.setContentDescription(selected_symbol);
+
+        iv.setMinimumWidth(80);
+        iv.setMinimumHeight(80);
+        iv.setMaxWidth(80);
+        iv.setMaxHeight(80);
+
+        diagram.getStore().loadLocalImage(diagram.getContext(), iv, selected_symbol);
+
+
+        choices.addView(iv);
+
+        iv.setOnClickListener(click_sample);
+    }
+
     private void populateSymbols() {
         for (int i=1; i<155; i++) {
             String ii = Integer.toString(i);
@@ -113,10 +146,11 @@ public class SymbolChooserDialog extends DialogFragment {
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
 
-            if (samples.getChildCount() == 8) return;
 
-            for (int p=0; p<samples.getChildCount(); p++) {
-                View sample = samples.getChildAt(p);
+            if (choices.getChildCount() == 8) return;
+
+            for (int p = 0; p< choices.getChildCount(); p++) {
+                View sample = choices.getChildAt(p);
                 String sid = sample.getContentDescription().toString();
                 if (sid == id) return;
             }
@@ -134,7 +168,7 @@ public class SymbolChooserDialog extends DialogFragment {
             diagram.getStore().loadLocalImage(diagram.getContext(), iv, id);
 
 
-            samples.addView(iv);
+            choices.addView(iv);
 
             iv.setOnClickListener(click_sample);
         }
@@ -145,16 +179,18 @@ public class SymbolChooserDialog extends DialogFragment {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            selected_symbol = id;
 
-            for (int p=0; p<samples.getChildCount(); p++) {
-                View sample = samples.getChildAt(p);
+
+            for (int p = 0; p< choices.getChildCount(); p++) {
+                View sample = choices.getChildAt(p);
                 String sid = sample.getContentDescription().toString();
 
-                sample.setBackground(null);
                 if (sid == id) sample.setBackgroundResource(R.drawable.app_rbox_focused);
+                else sample.setBackground(null);
             }
-            v.setBackgroundResource(R.drawable.app_rbox_focused);
+
+            selected_symbol = id;
+
         }
     };
 

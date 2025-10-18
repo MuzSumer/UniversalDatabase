@@ -410,21 +410,19 @@ public class DiagramStore extends XMLStore implements Store {
         }
 
         try {
-            int id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
-            if (id != 0) {
+            int image_resource = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
+            if (image_resource != 0) {
                 //Drawable d = r.getDrawable(id);
                 //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
                 //image.setImageDrawable(d);
 
-                image.setImageResource(id);
+                image.setImageResource(image_resource);
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
 
     }
-
-
 
 
 

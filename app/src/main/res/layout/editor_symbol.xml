@@ -8,9 +8,12 @@
     android:background="@drawable/app_rbox_background">
 
     <FrameLayout
-        android:id="@+id/samples"
+        android:id="@+id/choices"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/app_rbox_background"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,7 +30,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
-                app:columnCount="8"/>
+                android:padding="4dp"
+                app:columnCount="8" />
         </LinearLayout>
 
     </FrameLayout>
@@ -36,7 +40,10 @@
         android:id="@+id/symbols"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="80dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="4dp"
         android:background="@drawable/app_rbox_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -57,7 +64,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_gravity="center"
-                    app:columnCount="8"/>
+                    android:padding="2dp"
+                    app:columnCount="8" />
             </LinearLayout>
         </ScrollView>
     </FrameLayout>
