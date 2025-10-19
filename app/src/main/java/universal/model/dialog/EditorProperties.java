@@ -434,7 +434,7 @@ public class EditorProperties extends DialogFragment {
         view.findViewById(R.id.record_title).setOnClickListener(v -> edit_title.setText(""));
         view.findViewById(R.id.record_subject).setOnClickListener(v -> edit_subject.setText(""));
 
-        view.findViewById(R.id.record_content).setOnClickListener(v -> edit_content.setText(""));
+        view.findViewById(R.id.network_content).setOnClickListener(v -> edit_content.setText(""));
         view.findViewById(R.id.record_specs).setOnClickListener(v -> edit_specs.setText(""));
         view.findViewById(R.id.record_tags).setOnClickListener(v -> edit_tags.setText(""));
 

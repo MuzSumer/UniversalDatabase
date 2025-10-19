@@ -179,5 +179,6 @@ public interface Store {
      * loads an image from app resources
      */
     void loadLocalImage(Context context, ImageView image, String name);
+    void loadScaledImage(Context context, ImageView image, String name, int width, int height);
 
 }

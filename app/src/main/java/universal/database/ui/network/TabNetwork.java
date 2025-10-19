@@ -1,6 +1,5 @@
 package universal.database.ui.network;
 
-import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
@@ -8,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,9 +18,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.ui.reports.Tab2Report;
 import universal.model.dialog.EditorProperties;
-import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Cell;
@@ -30,33 +28,44 @@ import universal.model.meta.UniversalModel;
 public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener {
 
 
-    final static String namespace = "manage.xml";
+    final static String namespace = "network.xml";
 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
 
 
-    NetworkLayout network_diagram;
+    NetworkDiagram network_diagram;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.diagram_layout_network, container, false);
 
 
-        createStore(null);
+        createStore(view);
         registerActions(view);
 
 
         tts = new TextToSpeech(getContext(), this);
 
 
-        network_diagram = new NetworkLayout(getContext());
+        network_diagram = new NetworkDiagram(getContext());
+        network_diagram.setDiagram(expo());
 
-        LinearLayout content = view.findViewById(R.id.record_content);
+        LinearLayout content = view.findViewById(R.id.network_content);
         content.addView(network_diagram);
 
+        ScrollView scroll = view.findViewById(R.id.scroll);
+        network_diagram.setWH(scroll.getWidth(), scroll.getHeight());
+        network_diagram.setWH(400, 700);
+
+
+
+
+        network_diagram.setBackgroundColor(getContext().getColor(R.color.diagram_background));
+
         UniversalModel model = expo().getRootModel();
-        Cell root = new NetworkCell(expo(), model, 80, 80);
+        setFocus(model.getId(), false);
+
 
         return view;
     }
@@ -66,7 +75,254 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
+
+        if (expo().getStore().size() < 1) {
+
+            UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
+            root.setSymbol("1");
+
+            if (false) {
+                UniversalModel child0 = expo().getStore().createDefaultModel("child", "Child0");
+                child0.setSymbol("2");
+                UniversalModel child1 = expo().getStore().createDefaultModel("child", "Child0");
+                child1.setSymbol("3");
+
+                String targets = child0.getId() + "," + child1.getId();
+                root.setTargets(targets);
+            }
+
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        }
     }
+
+
+
+
+
+
+    public void setFocus(String id, boolean expand) {
+
+        if (id == null) { // initilaize diagram
+
+            root_id = expo().getStore().getRootId();
+
+            UniversalModel root = expo().getStore().findModel(root_id);
+            if (root != null) {
+
+                Cell root_cell = findCell(root);
+                if (root_cell == null) {
+                    addCell(root);
+                }
+            }
+
+            id = root_id;
+        }
+
+        boolean has_focus = id.equals(focused_id);
+        focused_id = id;
+
+        UniversalModel model = expo().getStore().findModel(id);
+        if (model == null) {
+            return;
+        }
+
+        Cell cell = findCell(model);
+        if (cell == null) {
+            cell = addCell(model);
+        }
+
+
+
+        if (has_focus) {
+            if (expand) {
+                showTargets(cell);
+            }
+        }
+
+
+        // refresh cells
+        for (int p=0; p<network_diagram.getChildCount(); p++) {
+            Cell c = (AbstractCell) network_diagram.getChildAt(p);
+
+            c.redraw();
+
+            c.setSelected(c.getModel().getId() == focused_id);
+        }
+    }
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+
+    private void showTargets(Cell source) {
+
+        switch (source.getTargetState()) {
+
+            case 0:
+                expandTargets(source.getModel());
+                source.setTargetState(1);
+                break;
+
+            case 1:
+                collapseTargets(source.getModel(), root_id);
+                source.setTargetState(0);
+
+            default:
+                break;
+
+        }
+
+    }
+
+    private void expandTargets(UniversalModel source) {
+        String[] list = source.getTargets().split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                UniversalModel target = expo().getStore().findModel(target_id);
+
+                if (target != null) {
+                    Cell tcell = findCell(target);
+                    if (tcell == null) {
+                        addCell(target);
+                    }
+                }//target
+            }//empty
+        }//list
+
+    }
+
+    private void collapseTargets(UniversalModel source, String exception) {
+        String[] list = source.getTargets().split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                UniversalModel target = expo().getStore().findModel(target_id);
+
+                if (target != null) {
+
+                    if (!target_id.equals(exception)) {
+                        Cell tcell = findCell(target);
+                        if (tcell != null) {
+
+                            collapseTargets(target, exception);
+
+                            removeCell(target);
+                        }//cell
+                    }//exception
+                }//target
+            }//empty
+        }//list
+    }
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+    public Cell addCell(UniversalModel model) {
+        Cell cell = new NetworkCell(expo(), model, 48, 48);
+        network_diagram.addView(cell.getView());
+
+        cell.getView().setOnClickListener(editCell());
+        return cell;
+    }
+
+    public Cell findCell(UniversalModel model) {
+        Cell found = null;
+
+        String id = model.getId();
+
+        for (int p=0; p<network_diagram.getChildCount(); p++) {
+            Cell cell = (AbstractCell) network_diagram.getChildAt(p);
+
+            if (id.equals(cell.getModel().getId())) {
+
+                if (found == null) { // first hit
+                    found = cell;
+
+                } else {
+                    // id not unique detected
+
+                    found = cell;
+                }
+            }
+
+        }//next
+
+        return found;
+    }
+
+    public void removeCell(UniversalModel model) {
+        Cell cell = findCell(model);
+
+        if (cell != null) {
+            network_diagram.removeView(cell.getView());
+        }
+    }
+
+    /* --------------------------------windvolt-------------------------------- */
+
+    private String root_id;
+    private String focused_id;
+
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+
+    public View.OnClickListener selectCell() { return setFocus; }
+    private final SetFocus setFocus = new SetFocus();
+    private class SetFocus implements View.OnClickListener {
+
+        @Override
+        public void onClick(View view) {
+            String id = view.getContentDescription().toString();
+
+            setFocus(id, true);
+        }
+    }//SetFocus
+
+    public View.OnClickListener editCell() { return editContent; }
+    private final EditContent editContent = new EditContent();
+    private class EditContent implements View.OnClickListener {
+
+        @Override
+        public void onClick(View view) {
+            String id = view.getContentDescription().toString();
+
+            UniversalModel model = expo().getStore().findModel(id);
+            if (model == null) return;
+
+
+
+            if (model.getId() == focused_id) {
+                Resources res = getContext().getResources();
+
+                String[] array_type = res.getStringArray(R.array.type_speak);
+                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+                String[] array_state = res.getStringArray(R.array.state);
+                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+                EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                editor.show(getChildFragmentManager(), "");
+
+                return;
+            }
+
+            setFocus(id, true);
+
+        }
+    }
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+
+
+
+
+
 
 
     private void registerActions(View view) {
@@ -77,38 +333,14 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
         view.findViewById(R.id.record_add).setOnClickListener(
                 v -> {
 
-                    UniversalModel model = null;
-
-                    Resources res = getContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), types, states, model);
-                    editor.show(getChildFragmentManager(), "");
-
-
-                    /*
-                    UniversalModel model = expo().getStore().createDefaultModel("Anwendungsgebiet", "Medikament");
-                        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
-
-                        expo().setFocus(model.getId(), false);
-
-                        expo().scrollToEnd();
-                     */
                 }
         );
 
         view.findViewById(R.id.record_remove).setOnClickListener(
                 v -> {
 
-                    RemoveMany editor = new RemoveMany(expo());
-                    editor.show(getChildFragmentManager(), "remove");
+                    expo().getStore().close();
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
                 }
         );
 
@@ -116,21 +348,13 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
         view.findViewById(R.id.record_share).setOnClickListener(
                 v -> {
 
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getContext(), Tab2Report.class);
-                    intent.putExtra("namespace", namespace);
-
-                    view.getContext().startActivity(intent);
 
                 }
         );
 
     }
+
+
 
 
 

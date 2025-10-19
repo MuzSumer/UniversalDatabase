@@ -134,7 +134,9 @@ public class AbstractCell extends LinearLayout implements Cell {
             symbol = getModel().getContent();
         }
 
-        getDiagram().getStore().loadViewImage(getImage(), symbol, iw(), ih());
+
+
+        getDiagram().getStore().loadScaledImage(getContext(), getImage(), symbol, 160, 160);
 
 
 

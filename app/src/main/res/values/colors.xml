@@ -18,6 +18,7 @@
     <color name="ic_color_night">#FF031335</color>
     <color name="ic_color_day">#E9F6FB</color>
     -->
+    <color name="diagram_background">#33F0F0C8</color>
 
     <color name="colorAccent">#008577</color>
     <color name="colorPrimary">#0277BD</color>

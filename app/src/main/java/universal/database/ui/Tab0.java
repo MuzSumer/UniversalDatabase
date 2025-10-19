@@ -673,7 +673,6 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
             String subject = model.getSubject();
 
             speak(subject);
-            return;
         }
 
 

@@ -61,7 +61,7 @@ public class EditorSymbol extends DialogFragment {
 
 
         symbols = view.findViewById(R.id.grid_symbols);
-        symbols.setColumnCount(11);
+        symbols.setColumnCount(10);
 
 
         String sid = symbol_text.getText().toString();
@@ -123,22 +123,30 @@ public class EditorSymbol extends DialogFragment {
     }
 
     private void populateSymbols() {
-        for (int i=1; i<155; i++) {
+        for (int i=1; i<1000; i++) {
             String ii = Integer.toString(i);
 
-            ImageView iv = new ImageView(getContext());
-            iv.setContentDescription(ii);
-
-            iv.setMinimumWidth(80);
-            iv.setMinimumHeight(80);
+            ImageView iv = createImage(ii);
 
             diagram.getStore().loadLocalImage(diagram.getContext(), iv, ii);
-
 
             symbols.addView(iv);
 
             iv.setOnClickListener(click_symbol);
-        }
+        }//next
+
+
+
+    }
+
+    private ImageView createImage(String image_id) {
+        ImageView iv = new ImageView(getContext());
+        iv.setContentDescription(image_id);
+
+        iv.setMinimumWidth(80);
+        iv.setMinimumHeight(80);
+
+        return iv;
     }
 
     View.OnClickListener click_symbol = new View.OnClickListener() {
