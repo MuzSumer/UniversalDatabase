@@ -7,6 +7,6 @@ public interface ResponsiveModel {
 
     void refresh();
 
-    void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model);
+    //void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model);
 
 }

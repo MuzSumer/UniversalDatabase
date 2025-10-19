@@ -1,6 +1,5 @@
 package universal.database.ui.network;
 
-import android.content.res.Resources;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.LayoutInflater;
@@ -13,19 +12,19 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Locale;
 
+import kotlin.UnsafeVariance;
 import universal.database.R;
-import universal.model.dialog.EditorProperties;
+import universal.database.ui.ResponsiveModel;
+import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Cell;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener {
+public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
     final static String namespace = "network.xml";
@@ -34,7 +33,7 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
     public DiagramExpose expo() { return expo; }
 
 
-    NetworkDiagram network_diagram;
+    NetworkLayout network;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -48,20 +47,19 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
         tts = new TextToSpeech(getContext(), this);
 
 
-        network_diagram = new NetworkDiagram(getContext());
-        network_diagram.setDiagram(expo());
-
-        LinearLayout content = view.findViewById(R.id.network_content);
-        content.addView(network_diagram);
+        network = new NetworkLayout(getContext());
 
         ScrollView scroll = view.findViewById(R.id.scroll);
-        network_diagram.setWH(scroll.getWidth(), scroll.getHeight());
-        network_diagram.setWH(400, 700);
+
+        //network.setDiagram(expo(), scroll.getWidth(), scroll.getHeight());
+        network.setDiagram(expo(), 400, 700);
+
+        LinearLayout content = view.findViewById(R.id.network_content);
+        content.addView(network);
 
 
 
-
-        network_diagram.setBackgroundColor(getContext().getColor(R.color.diagram_background));
+        network.setBackgroundColor(getContext().getColor(R.color.diagram_background));
 
         UniversalModel model = expo().getRootModel();
         setFocus(model.getId(), false);
@@ -141,8 +139,8 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
 
 
         // refresh cells
-        for (int p=0; p<network_diagram.getChildCount(); p++) {
-            Cell c = (AbstractCell) network_diagram.getChildAt(p);
+        for (int p = 0; p< network.getChildCount(); p++) {
+            Cell c = (AbstractCell) network.getChildAt(p);
 
             c.redraw();
 
@@ -220,9 +218,35 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
 
     public Cell addCell(UniversalModel model) {
         Cell cell = new NetworkCell(expo(), model, 48, 48);
-        network_diagram.addView(cell.getView());
+        network.addView(cell.getView());
 
-        cell.getView().setOnClickListener(editCell());
+
+        cell.getTitle().setContentDescription(model.getId());
+        cell.getTitle().setOnClickListener(editCell());
+
+        cell.getSubject().setContentDescription(model.getId());
+        cell.getSubject().setOnClickListener(editCell());
+
+        cell.getImage().setContentDescription(model.getId());
+        cell.getImage().setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String id = v.getContentDescription().toString();
+                UniversalModel model = expo().getStore().findModel(id);
+
+                if (model == null) return;
+                Cell cell = findCell(model);
+
+                if (cell.getTargetState() == 0) { // hidden
+                    expandTargets(model);
+                    cell.setTargetState(1);
+                } else {
+                    collapseTargets(model, null);
+                    cell.setTargetState(0);
+                }
+            }
+        });
+
         return cell;
     }
 
@@ -231,8 +255,8 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
 
         String id = model.getId();
 
-        for (int p=0; p<network_diagram.getChildCount(); p++) {
-            Cell cell = (AbstractCell) network_diagram.getChildAt(p);
+        for (int p = 0; p< network.getChildCount(); p++) {
+            Cell cell = (AbstractCell) network.getChildAt(p);
 
             if (id.equals(cell.getModel().getId())) {
 
@@ -255,7 +279,7 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
         Cell cell = findCell(model);
 
         if (cell != null) {
-            network_diagram.removeView(cell.getView());
+            network.removeView(cell.getView());
         }
     }
 
@@ -271,6 +295,13 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
 
     public View.OnClickListener selectCell() { return setFocus; }
     private final SetFocus setFocus = new SetFocus();
+
+    @Override
+    public void refresh() {
+        String id = expo().getStore().getRootId();
+        setFocus(id, true);
+    }
+
     private class SetFocus implements View.OnClickListener {
 
         @Override
@@ -295,16 +326,8 @@ public class TabNetwork extends Fragment implements TextToSpeech.OnInitListener 
 
 
             if (model.getId() == focused_id) {
-                Resources res = getContext().getResources();
 
-                String[] array_type = res.getStringArray(R.array.type_speak);
-                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                String[] array_state = res.getStringArray(R.array.state);
-                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-                EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                EditorCell editor = new EditorCell(TabNetwork.this, expo(), model);
                 editor.show(getChildFragmentManager(), "");
 
                 return;

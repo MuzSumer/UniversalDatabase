@@ -12,14 +12,13 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Point;
 import android.widget.RelativeLayout;
-import android.widget.Toast;
 
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
 
-public class NetworkDiagram extends RelativeLayout {
+public class NetworkLayout extends RelativeLayout {
 
     final int REL_DISTANCE = 280;
     Paint paint = new Paint();
@@ -27,22 +26,29 @@ public class NetworkDiagram extends RelativeLayout {
 
 
 
-    public NetworkDiagram(Context context) {
+    public NetworkLayout(Context context) {
         super(context);
+
+
     }
 
     Diagram diagram;
-    public void setDiagram(Diagram set_diagram) {
+    public void setDiagram(Diagram set_diagram, int width, int height) {
         diagram = set_diagram;
+
+        LayoutParams params = new LayoutParams(width, height);
+
+        params.width = width;
+        params.height = height;
+
+        params.leftMargin = width;
+        params.topMargin = height;
+
+        setLayoutParams(params);
+
+        mid_x = width/2;
+        mid_y = height/2;
     }
-
-
-    public void setWH(int set_w, int set_h) {
-        mid_x = set_w/2;
-        mid_y = set_h/2;
-    }
-
-
 
 
 
@@ -130,21 +136,16 @@ public class NetworkDiagram extends RelativeLayout {
 
 
         LayoutParams params = new LayoutParams(cell.w(), cell.h());
-        {
-            int cw = cell.w();
-            int ch = cell.h();
+        int cw = cell.w();
+        int ch = cell.h();
 
-            Toast.makeText(getContext(), Integer.toString(cw), Toast.LENGTH_SHORT).show();
+        params.width = 2 * cw;
+        params.height = 2 * ch;
 
-            params.width = 2 * cw;
-            params.height = 2 * ch;
+        params.leftMargin = mid_x() + x - cw;
+        params.topMargin = mid_y() + y - ch;
 
-            params.leftMargin = mid_x() + x - cw;
-            params.topMargin = mid_y() + y - ch;
-
-            cell.setLayoutParams(params);
-        }
-
+        cell.setLayoutParams(params);
     }
 
     private void relateCell(Cell source, Cell target, int distance, int angle) {
