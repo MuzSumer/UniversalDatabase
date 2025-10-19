@@ -136,6 +136,13 @@ public class EditorSymbol extends DialogFragment {
         }//next
 
 
+        ImageView iv = createImage("1000");
+
+        diagram.getStore().loadLocalImage(diagram.getContext(), iv, "1000");
+
+        symbols.addView(iv);
+
+        iv.setOnClickListener(click_symbol);
 
     }
 

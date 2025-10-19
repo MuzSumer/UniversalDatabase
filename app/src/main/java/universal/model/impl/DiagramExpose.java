@@ -95,6 +95,9 @@ public class DiagramExpose implements Diagram {
 
     public void redraw(boolean full_redraw) {
 
+        if(diagram == null) return;
+        if (diagram.getAdapter() == null) return;
+
         diagram.getAdapter().notifyDataSetChanged();
 
         if (full_redraw) {
