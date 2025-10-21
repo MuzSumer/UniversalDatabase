@@ -470,7 +470,7 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.tab2_item, parent, false));
+            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_no_date, parent, false));
         }
 
         @Override

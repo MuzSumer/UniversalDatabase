@@ -7,12 +7,13 @@
     <string name="app_notifications">Notifications</string>
 
     <string name="app_about">About</string>
+    <string name="app_guide">Guide</string>
     <string name="app_backup">Backup</string>
 
 
     <string name="action_report">Tagesplan</string>
     <string name="action_analyse">Analyse</string>
-    <string name="action_order">Bestellung Tabelle</string>
+    <string name="action_order">Bestellung PDF</string>
     <string name="action_email">Bestellung E-Mail</string>
 
     <string name="title_tab0">Bestand</string>

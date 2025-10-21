@@ -15,6 +15,7 @@
 
         <activity android:name=".AppSettings" />
         <activity android:name=".AppAbout" />
+        <activity android:name=".AppGuide" />
 
         <activity android:name=".ui.reports.Tab0Report" />
         <activity android:name=".ui.reports.Tab1Report" />

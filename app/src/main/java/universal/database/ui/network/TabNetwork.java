@@ -173,7 +173,7 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
                             if (expo().getStore().removeModel(selected.getId())) {
                                 expo().getStore().saveLocalModel(expo(), expo.getFolder());
 
-                                network.removeAllViewsInLayout();
+                                refresh();
                             }
 
                             focused_id = expo().getStore().getRootId();

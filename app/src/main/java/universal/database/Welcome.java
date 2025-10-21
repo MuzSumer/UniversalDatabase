@@ -65,6 +65,13 @@ public class Welcome extends AppCompatActivity {
 
 
 
+        // show guide
+        if (id == R.id.action_guide) {
+
+            startActivity(new Intent(this, AppGuide.class));
+            return true;
+        }
+
         // show about
         if (id == R.id.action_about) {
 
