@@ -40,7 +40,7 @@ public class NetworkLayout extends AbsoluteLayout {
         mid_x = width/2;
         mid_y = height/2 - 240;
 
-        relay_x = mid_x/4;
+        relay_x = mid_x/2;
         relay_y = 0;
     }
 

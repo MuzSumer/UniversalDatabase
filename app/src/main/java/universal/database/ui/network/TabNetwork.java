@@ -7,9 +7,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import java.util.Locale;
@@ -87,7 +89,7 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
             root.setSymbol("1");
 
-            if (true) {
+            if (false) {
                 UniversalModel child0 = expo().getStore().createDefaultModel("child0", "Child0");
                 child0.setSymbol("2");
                 UniversalModel child1 = expo().getStore().createDefaultModel("child1", "Child1");
@@ -95,6 +97,14 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
                 String targets = child0.getId() + "," + child1.getId();
                 root.setTargets(targets);
+
+                UniversalModel child10 = expo().getStore().createDefaultModel("child10", "Child10");
+                child10.setSymbol("4");
+                UniversalModel child11 = expo().getStore().createDefaultModel("child11", "Child11");
+                child11.setSymbol("6");
+
+                child1.setTargets(child10.getId() + "," + child11.getId());
+
             }
 
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
@@ -111,6 +121,24 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
         view.findViewById(R.id.record_add).setOnClickListener(
                 v -> {
 
+                    if (focused_id == "") return;
+                    UniversalModel focused = expo().getStore().findModel(focused_id);
+                    if (focused == null) return;
+
+                    UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
+                    model.setSymbol("77");
+
+                    String targets = focused.getTargets();
+                    if (targets.isEmpty()) targets = model.getId();
+                    else targets = targets + "," + model.getId();
+
+                    focused.setTargets(targets);
+
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
+
+                    setFocus(focused_id, true);
+                    collapseTargets(focused, null);
+                    expandTargets(focused);
                 }
         );
 
@@ -119,6 +147,41 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
                     expo().getStore().close();
                     expo().getStore().saveLocalModel(expo(), expo().getFolder());
+
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+
+                    final TextView notice = new TextView(getContext());
+
+                    String warning = getString(R.string.record_delete_warning);
+                    notice.setText(warning);
+                    notice.setPadding(24, 24, 24, 24);
+
+                    builder.setView(notice);
+
+                    String okay = getString(R.string.dialog_add_confirm);
+                    builder.setPositiveButton(okay, (dialog, id) -> {
+
+                        dialog.dismiss();
+
+                        UniversalModel selected = expo().getStore().findModel(focused_id);
+                        if (selected != null) {
+                            collapseTargets(selected, null);
+
+                            /*
+                            TODO entwurf
+                             */
+                            if (expo().getStore().removeModel(selected.getId())) {
+                                expo().getStore().saveLocalModel(expo(), expo.getFolder());
+
+                                network.removeAllViewsInLayout();
+                            }
+
+                            focused_id = expo().getStore().getRootId();
+                            setFocus(focused_id, false);
+                        }
+                    });
+
+                    builder.show();
                 }
         );
 
@@ -225,8 +288,8 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             }//empty
         }//list
 
-        UniversalModel model = expo().getRootModel();
-        setFocus(model.getId(), false);
+
+        setFocus(source.getId(), false);
     }
 
     private void collapseTargets(UniversalModel source, String exception) {
@@ -271,9 +334,20 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             @Override
             public void onClick(View v) {
                 String id = v.getContentDescription().toString();
-                UniversalModel model = expo().getStore().findModel(id);
 
+                if (id != focused_id) {
+                    setFocus(id, true);
+
+                    UniversalModel model = expo().getStore().findModel(id);
+                    if (model != null) speak(model.getSubject());
+
+                    return;
+                }
+
+
+                UniversalModel model = expo().getStore().findModel(id);
                 if (model == null) return;
+
                 Cell cell = findCell(model);
 
                 if (cell.getTargetState() == 0) { // hidden
@@ -347,6 +421,9 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             String id = view.getContentDescription().toString();
 
             setFocus(id, true);
+
+            UniversalModel model = expo().getStore().findModel(id);
+            if (model != null) speak(model.getSubject());
         }
     }//SetFocus
 
@@ -361,7 +438,7 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             UniversalModel model = expo().getStore().findModel(id);
             if (model == null) return;
 
-
+            speak(model.getSubject());
 
             if (model.getId() == focused_id) {
 

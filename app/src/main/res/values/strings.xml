@@ -17,7 +17,7 @@
 
     <string name="title_tab0">Bestand</string>
     <string name="title_tab1">Analyse</string>
-    <string name="title_tab2">Nachschub</string>
+    <string name="title_tab2">Netzwerk</string>
 
     <string name="analyze_ok">okay</string>
     <string name="analyze_stockup">stock up</string>
