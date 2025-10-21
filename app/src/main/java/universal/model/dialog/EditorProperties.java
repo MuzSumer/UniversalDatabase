@@ -116,9 +116,11 @@ public class EditorProperties extends DialogFragment {
             diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
 
             // display location
-            TextView loc = view.findViewById(R.id.display_location);
-            loc.setText(model.getLocation());
-            //loc.setText(model.getLocation() + ": " +diagram.shortCoordinates2(model.getCoordinates()));
+            TextView location = view.findViewById(R.id.display_location);
+            // location kann nicht gesetzt werden. ein Rätsel
+
+            //location.setText(model.getLocation());
+            //location.setText(model.getLocation() + ": " +diagram.shortCoordinates2(model.getCoordinates()));
 
 
             TextView set_id = view.findViewById(R.id.set_id);

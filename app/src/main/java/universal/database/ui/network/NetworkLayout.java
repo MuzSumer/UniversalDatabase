@@ -1,8 +1,3 @@
-/*
-    This file is part of windvolt.
-
-    created 2020 by Max Sumer
-*/
 package universal.database.ui.network;
 
 import android.content.Context;
@@ -11,31 +6,27 @@ import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Point;
-import android.widget.RelativeLayout;
+import android.widget.AbsoluteLayout;
 
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
+public class NetworkLayout extends AbsoluteLayout {
 
-public class NetworkLayout extends RelativeLayout {
-
-    final int REL_DISTANCE = 280;
+    final int REL_DISTANCE = 360;
     Paint paint = new Paint();
-
-
 
 
     public NetworkLayout(Context context) {
         super(context);
-
-
     }
 
     Diagram diagram;
     public void setDiagram(Diagram set_diagram, int width, int height) {
         diagram = set_diagram;
 
+        /*
         LayoutParams params = new LayoutParams(width, height);
 
         params.width = width;
@@ -43,35 +34,54 @@ public class NetworkLayout extends RelativeLayout {
 
         params.leftMargin = width;
         params.topMargin = height;
-
         setLayoutParams(params);
+         */
 
         mid_x = width/2;
-        mid_y = height/2;
+        mid_y = height/2 - 240;
+
+        relay_x = mid_x/4;
+        relay_y = 0;
     }
 
 
 
     protected void dispatchDraw(Canvas canvas) {
 
-        relay_x = mid_x/2 + mid_x/4;
-        relay_y = 0;
+        UniversalModel model = diagram.getRootModel();
+        if (model != null) {
+            Cell root = findCell(model);
+            if (root != null) {
+                pinCell(root, 0, 0);
 
-        Cell root = diagram.findCell(diagram.getRootModel());
-        if (root != null) {
-            pinCell(root, 0, 0);
-
-            dispatchSources(canvas, root);
-            dispatchTargets(canvas, root);
+                dispatchSources(canvas, root);
+                dispatchTargets(canvas, root);
+            }
         }
+
 
         super.dispatchDraw(canvas);
     }
 
+    private Cell findCell(UniversalModel model) {
+        Cell found = null;
+
+        for (int i=0; i<getChildCount(); i++) {
+            Cell cell = (AbstractCell) getChildAt(i);
+
+            if (cell.getModel().getId().equals(model.getId())) {
+                if (found == null) { found = cell; }
+                else { found = cell; }
+            }
+        }
+        return found;
+    }
+
+
     private void dispatchTargets(Canvas canvas, Cell source) {
 
         int angle = 0;
-        int stepangle = 38;
+        int stepangle = 48;
 
         boolean first = false;
 
@@ -81,7 +91,7 @@ public class NetworkLayout extends RelativeLayout {
             if (!target_id.isEmpty()) {
                 UniversalModel model = diagram.getStore().findModel(target_id);
 
-                Cell target = diagram.findCell(model);
+                Cell target = findCell(model);
                 if (target != null) {
 
                     if (first) {
@@ -118,32 +128,26 @@ public class NetworkLayout extends RelativeLayout {
     /* --------------------------------windvolt-------------------------------- */
 
     int mid_x, relay_x;
-    public int mid_x() {
-        return mid_x - relay_x;
-    }
+    public int mid_x() { return mid_x - relay_x; }
 
     int mid_y, relay_y;
-    public int mid_y() {
-        return mid_y - relay_y;
-    }
+    public int mid_y() { return mid_y - relay_y; }
 
     /* --------------------------------windvolt-------------------------------- */
 
     private void pinCell(Cell cell, int x, int y) {
+        cell.set_xy(x, y);
 
-        cell.set_x(x);
-        cell.set_y(y);
-
-
-        LayoutParams params = new LayoutParams(cell.w(), cell.h());
         int cw = cell.w();
         int ch = cell.h();
+        AbsoluteLayout.LayoutParams params = new LayoutParams(cw, ch, x, y);
+
+
+        params.x = mid_x() + x - cw;
+        params.y = mid_y() + y - ch;
 
         params.width = 2 * cw;
         params.height = 2 * ch;
-
-        params.leftMargin = mid_x() + x - cw;
-        params.topMargin = mid_y() + y - ch;
 
         cell.setLayoutParams(params);
     }
@@ -156,7 +160,6 @@ public class NetworkLayout extends RelativeLayout {
         int y1 = (int) (y0 + distance*Math.sin(Math.toRadians(angle)));
 
         pinCell(target, x1, y1);
-
     }
 
     /* --------------------------------windvolt-------------------------------- */
@@ -233,4 +236,5 @@ public class NetworkLayout extends RelativeLayout {
         canvas.drawLine(linePts [0], linePts [1], linePts [2], linePts [3], paint);
         canvas.drawLine(linePts2 [0], linePts2 [1], linePts2 [2], linePts2 [3], paint);
     }
+
 }

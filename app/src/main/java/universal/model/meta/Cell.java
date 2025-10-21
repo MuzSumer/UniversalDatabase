@@ -7,6 +7,8 @@ package universal.model.meta;
 
 
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AbsoluteLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -95,5 +97,5 @@ public interface Cell {
 
 
     View getView();
-    void setLayoutParams(RelativeLayout.LayoutParams params);
+    void setLayoutParams(ViewGroup.LayoutParams params);
 }

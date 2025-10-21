@@ -61,7 +61,7 @@ public class EditorSymbol extends DialogFragment {
 
 
         symbols = view.findViewById(R.id.grid_symbols);
-        symbols.setColumnCount(10);
+        symbols.setColumnCount(9);
 
 
         String sid = symbol_text.getText().toString();

@@ -1,12 +1,12 @@
 package universal.database.ui.network;
 
+import android.graphics.Point;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -14,7 +14,6 @@ import androidx.fragment.app.Fragment;
 
 import java.util.Locale;
 
-import kotlin.UnsafeVariance;
 import universal.database.R;
 import universal.database.ui.ResponsiveModel;
 import universal.model.dialog.EditorCell;
@@ -35,37 +34,46 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
     NetworkLayout network;
 
+
+
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.diagram_layout_network, container, false);
-
+        View view = inflater.inflate(R.layout.tab_network_diagram, container, false);
 
         createStore(view);
         registerActions(view);
-
 
         tts = new TextToSpeech(getContext(), this);
 
 
         network = new NetworkLayout(getContext());
 
-        ScrollView scroll = view.findViewById(R.id.scroll);
 
-        //network.setDiagram(expo(), scroll.getWidth(), scroll.getHeight());
-        network.setDiagram(expo(), 400, 700);
+        Point displaySize = new Point();
+        getActivity().getWindowManager().getDefaultDisplay().getRealSize(displaySize);
+
+
+        int w = displaySize.x;
+        int h = displaySize.y;
+
+        //w = 400;
+        //h = 700;
+
+        network.setDiagram(expo(), w, h);
+
+
 
         LinearLayout content = view.findViewById(R.id.network_content);
         content.addView(network);
 
 
+        return view;
+    }
 
-        network.setBackgroundColor(getContext().getColor(R.color.diagram_background));
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
 
         UniversalModel model = expo().getRootModel();
-        setFocus(model.getId(), false);
-
-
-        return view;
+        setFocus(null, false);
     }
 
     private void createStore(View view) {
@@ -79,10 +87,10 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
             root.setSymbol("1");
 
-            if (false) {
-                UniversalModel child0 = expo().getStore().createDefaultModel("child", "Child0");
+            if (true) {
+                UniversalModel child0 = expo().getStore().createDefaultModel("child0", "Child0");
                 child0.setSymbol("2");
-                UniversalModel child1 = expo().getStore().createDefaultModel("child", "Child0");
+                UniversalModel child1 = expo().getStore().createDefaultModel("child1", "Child1");
                 child1.setSymbol("3");
 
                 String targets = child0.getId() + "," + child1.getId();
@@ -95,10 +103,38 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
 
 
+    private void registerActions(View view) {
 
+        //FloatingActionButton b = view.findViewById(R.id.record_add);
+        //b.setTooltipText("test");
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> {
+
+                }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> {
+
+                    expo().getStore().close();
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> {
+
+
+                }
+        );
+
+    }
 
 
     public void setFocus(String id, boolean expand) {
+
 
         if (id == null) { // initilaize diagram
 
@@ -120,9 +156,7 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
         focused_id = id;
 
         UniversalModel model = expo().getStore().findModel(id);
-        if (model == null) {
-            return;
-        }
+        if (model == null) return;
 
         Cell cell = findCell(model);
         if (cell == null) {
@@ -136,6 +170,9 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
                 showTargets(cell);
             }
         }
+
+
+        network.invalidate();
 
 
         // refresh cells
@@ -188,6 +225,8 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
             }//empty
         }//list
 
+        UniversalModel model = expo().getRootModel();
+        setFocus(model.getId(), false);
     }
 
     private void collapseTargets(UniversalModel source, String exception) {
@@ -292,15 +331,14 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
     /* --------------------------------windvolt-------------------------------- */
 
+    @Override
+    public void refresh() {
+        setFocus(null, true);
+    }
+
 
     public View.OnClickListener selectCell() { return setFocus; }
     private final SetFocus setFocus = new SetFocus();
-
-    @Override
-    public void refresh() {
-        String id = expo().getStore().getRootId();
-        setFocus(id, true);
-    }
 
     private class SetFocus implements View.OnClickListener {
 
@@ -340,43 +378,6 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
 
     /* --------------------------------windvolt-------------------------------- */
-
-
-
-
-
-
-
-
-    private void registerActions(View view) {
-
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
-
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                }
-        );
-
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    expo().getStore().close();
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                }
-        );
-
-
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-
-                }
-        );
-
-    }
-
 
 
 

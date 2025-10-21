@@ -8,6 +8,8 @@ package universal.database.ui.network;
 import android.content.Context;
 import android.graphics.Color;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AbsoluteLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -136,8 +138,7 @@ public class AbstractCell extends LinearLayout implements Cell {
 
 
 
-        getDiagram().getStore().loadScaledImage(getContext(), getImage(), symbol, 160, 160);
-
+        getDiagram().getStore().loadScaledImage(getContext(), getImage(), symbol, 80, 80);
 
 
         getTitle().setText(getModel().getTitle());
@@ -223,7 +224,7 @@ public class AbstractCell extends LinearLayout implements Cell {
     }
 
     @Override
-    public void setLayoutParams(RelativeLayout.LayoutParams params) {
+    public void setLayoutParams(ViewGroup.LayoutParams params) {
         super.setLayoutParams(params);
     }
 
@@ -244,9 +245,7 @@ public class AbstractCell extends LinearLayout implements Cell {
     /* --------------------------------windvolt-------------------------------- */
 
     int x = 0;
-    public int x() {
-        return x;
-    }
+    public int x() { return x; }
     public void set_x(int value) {
         x = value;
     }
@@ -255,9 +254,7 @@ public class AbstractCell extends LinearLayout implements Cell {
     public int y() {
         return y;
     }
-    public void set_y(int value) {
-        y = value;
-    }
+    public void set_y(int value) { y = value; }
 
     public void set_xy(int x_value, int y_value) {
         set_x(x_value);
