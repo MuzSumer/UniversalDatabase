@@ -28,10 +28,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
+import universal.database.AppDiagram;
 import universal.database.R;
 import universal.database.ui.reports.ReportsUtil;
 import universal.database.ui.reports.Tab1Report;
 import universal.model.DiagramUtil;
+import universal.model.dialog.EditorFolder;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
@@ -112,17 +114,8 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
                     UniversalModel model = null;
 
-                    Resources res = getContext().getResources();
 
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                    EditorFolder editor = new EditorFolder(expo(), model);
                     editor.show(getChildFragmentManager(), "");
 
                     
@@ -597,27 +590,7 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         speak(model.getSubject());
 
-        if (ReportsUtil.quickMode(getContext())) {
 
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
-
-
-
-            Resources res = getContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
-            editor.show(getChildFragmentManager(), "");
-
-            return;
-        }
 
         UniversalModel focused = expo().getSelectedModel();
 
@@ -637,16 +610,7 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         if (model.getId() == focused.getId()) {
 
-            Resources res = getContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
+            EditorFolder editor = new EditorFolder(expo(), model);
             editor.show(getChildFragmentManager(), "");
         }
 
@@ -667,16 +631,12 @@ public class Tab1 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
             return;
         }
 
-
-        /*
-        Intent intent = new Intent(getActivity(), ViewPlace.class);
-        intent.putExtra("namespace", expo().getNamespace());
+        Intent intent = new Intent(getActivity(), AppDiagram.class);
+        intent.putExtra("namespace", "model.xml");
         intent.putExtra("folder", expo().getFolder());
-        intent.putExtra("id", id);
+        //intent.putExtra("id", id);
 
         startActivity(intent);
-         */
-
     };
 
 
