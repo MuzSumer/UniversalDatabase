@@ -25,7 +25,7 @@
 
         <activity android:name=".AppDiagram" />
 
-        <activity android:name=".AppBrowser" />
+        <activity android:name=".Browser" />
 
 
         <activity

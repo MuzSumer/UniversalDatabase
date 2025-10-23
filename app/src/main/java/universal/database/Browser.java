@@ -8,7 +8,7 @@ import android.webkit.WebViewClient;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AppBrowser extends AppCompatActivity {
+public class Browser extends AppCompatActivity {
 
     String  title;
     String content;

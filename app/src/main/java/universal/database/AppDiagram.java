@@ -32,7 +32,6 @@ import java.util.Locale;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveFolder;
-import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
@@ -68,6 +67,9 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
         createStore();
         registerActions();
+
+        tts = new TextToSpeech(getApplicationContext(), this);
+
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
@@ -181,6 +183,7 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
         {
             mv.getSubject().setTooltipText(model.getContent());
+            mv.getSubject().setOnClickListener(openCell());
 
         }//subject
 
@@ -419,6 +422,11 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
     private final View.OnClickListener cellSelect = view -> {
         String id = view.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
+
+        if (!expo().getSelected().equals(id)) {
+            speak(model.getSubject());
+        }
 
         expo().setFocus(id, false);
     };
@@ -432,6 +440,8 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
         if (focused == null) {
             expo().setFocus(model.getId(), false);
+            speak(model.getSubject());
+
             expo().redraw(false);
 
             return;
@@ -439,6 +449,8 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
         if (model.getId() != focused.getId()) {
             expo().setFocus(model.getId(), false);
+
+            speak(model.getSubject());
             expo().redraw(true);
 
             return;
@@ -468,6 +480,7 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
         if (!expo().getSelected().equals(id)) {
 
+            speak(model.getSubject());
             expo().setFocus(id, false);
             return;
         }
@@ -476,7 +489,7 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
         String content = model.getContent();
 
         if (isRemote(content)) {
-            Intent intent = new Intent(getApplicationContext(), AppBrowser.class);
+            Intent intent = new Intent(getApplicationContext(), Browser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", model.getContent());
 
