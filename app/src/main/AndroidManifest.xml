@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -17,11 +19,13 @@
         <activity android:name=".AppAbout" />
         <activity android:name=".AppGuide" />
 
-        <activity android:name=".ui.reports.Tab0Report" />
-        <activity android:name=".ui.reports.Tab1Report" />
-        <activity android:name=".ui.reports.Tab2Report" />
+        <activity android:name=".ui.reports.Diagram0PoolReport" />
+        <activity android:name=".ui.reports.Diagram1ArchiveReport" />
+        <activity android:name=".ui.reports.Diagram2NetworkReport" />
 
         <activity android:name=".AppDiagram" />
+
+        <activity android:name=".AppBrowser" />
 
 
         <activity

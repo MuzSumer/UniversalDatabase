@@ -29,8 +29,8 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import universal.database.R;
+import universal.database.ui.reports.Diagram0PoolReport;
 import universal.database.ui.reports.ReportsUtil;
-import universal.database.ui.reports.Tab2Report;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -39,10 +39,10 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
-    final static String namespace = "manage.xml";
+    final static String namespace = "pool.xml";
 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
@@ -50,9 +50,13 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
 
+
+
+
+
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.tab2_diagram, container, false);
+        View view = inflater.inflate(R.layout.tab0_pool, container, false);
 
 
         createStore(view);
@@ -79,6 +83,16 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
+
+
+        if (expo().getStore().size() < 1) {
+            for (int p=0; p<8; p++) {
+                String ps = Integer.toString(p+1);
+
+                UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
+                model.setSymbol(ps);
+            }
+        }
     }
 
 
@@ -153,7 +167,7 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getContext(), Tab2Report.class);
+                    Intent intent = new Intent(getContext(), Diagram0PoolReport.class);
                     intent.putExtra("namespace", namespace);
 
                     view.getContext().startActivity(intent);
@@ -175,7 +189,6 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                     intent.putExtra(Intent.EXTRA_TEXT, body());
 
                     startActivity(Intent.createChooser(intent, "Send Email"));
-
 
                 }
         );
@@ -229,6 +242,7 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         // model editor
         mv.getImage().setOnClickListener(editCell());
         expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
+
 
         // stock up
         mv.getDate().setOnClickListener(v -> {
@@ -470,7 +484,7 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_no_date, parent, false));
+            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_with_date, parent, false));
         }
 
         @Override
@@ -659,7 +673,6 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
             String subject = model.getSubject();
 
             speak(subject);
-            return;
         }
 
 
@@ -696,5 +709,4 @@ public class Tab2 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
 
     }
-
 }

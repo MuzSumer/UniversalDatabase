@@ -1,7 +1,6 @@
 package universal.database.ui.reports;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
@@ -17,7 +16,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.core.view.MenuCompat;
-import androidx.preference.PreferenceManager;
 
 
 import universal.database.R;
@@ -26,7 +24,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Tab0Report extends ReportsUtil {
+public class Diagram0PoolReport extends ReportsUtil {
 
 
     WebView web;

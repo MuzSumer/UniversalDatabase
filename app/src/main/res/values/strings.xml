@@ -17,7 +17,7 @@
     <string name="action_email">Bestellung E-Mail</string>
 
     <string name="title_tab0">Bestand</string>
-    <string name="title_tab1">Analyse</string>
+    <string name="title_tab1">Archiv</string>
     <string name="title_tab2">Netzwerk</string>
 
     <string name="analyze_ok">okay</string>
@@ -28,10 +28,11 @@
     <string name="action_data_warning">Vorsicht beim Teilen persönlicher Daten</string>
 
     <string name="report_generation">Der Report wird erstellt...</string>
-
-
     <string name="report_empty">Nichts zu bestellen</string>
+    <string name="report_delete_warning">The item will be removed from your device. Are you sure?</string>
 
+    <string name="report_location_format_error">folder must be of format ABC01</string>
+    <string name="report_location_exist_error">this folder already exists</string>
 
     <!-- records -->
     <string name="dialog_add">Add</string>

@@ -1,4 +1,4 @@
-package universal.database.ui.network;
+package universal.database.ui;
 
 import android.graphics.Point;
 import android.os.Bundle;
@@ -17,7 +17,9 @@ import androidx.fragment.app.Fragment;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.ui.ResponsiveModel;
+import universal.database.ui.network.AbstractCell;
+import universal.database.ui.network.NetworkCell;
+import universal.database.ui.network.NetworkLayout;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
@@ -25,7 +27,7 @@ import universal.model.meta.Cell;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Diagram2Network extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
     final static String namespace = "network.xml";
@@ -40,7 +42,7 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.tab_network_diagram, container, false);
+        View view = inflater.inflate(R.layout.tab2_network, container, false);
 
         createStore(view);
         registerActions(view);
@@ -442,7 +444,7 @@ public class TabNetwork extends Fragment implements ResponsiveModel, TextToSpeec
 
             if (model.getId() == focused_id) {
 
-                EditorCell editor = new EditorCell(TabNetwork.this, expo(), model);
+                EditorCell editor = new EditorCell(Diagram2Network.this, expo(), model);
                 editor.show(getChildFragmentManager(), "");
 
                 return;

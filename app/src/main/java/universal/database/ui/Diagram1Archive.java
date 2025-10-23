@@ -3,7 +3,6 @@ package universal.database.ui;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -24,25 +23,24 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Locale;
 
+import universal.database.AppDiagram;
 import universal.database.R;
-import universal.database.ui.reports.Tab0Report;
 import universal.database.ui.reports.ReportsUtil;
+import universal.database.ui.reports.Diagram1ArchiveReport;
 import universal.model.DiagramUtil;
-import universal.model.dialog.EditorProperties;
-import universal.model.dialog.RemoveMany;
+import universal.model.dialog.EditorFolder;
+import universal.model.dialog.RemoveFolder;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Diagram1Archive extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
-    final static String namespace = "overview.xml";
+    final static String namespace = "archive.xml";
 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
@@ -51,12 +49,9 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
 
-
-
-
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.tab0_diagram, container, false);
+        View view = inflater.inflate(R.layout.tab1_archive, container, false);
 
 
         createStore(view);
@@ -83,16 +78,6 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
-
-
-        if (expo().getStore().size() < 1) {
-            for (int p=0; p<8; p++) {
-                String ps = Integer.toString(p+1);
-
-                UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
-                model.setSymbol(ps);
-            }
-        }
     }
 
 
@@ -124,17 +109,8 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
                     UniversalModel model = null;
 
-                    Resources res = getContext().getResources();
 
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                    EditorFolder editor = new EditorFolder(expo(), model);
                     editor.show(getChildFragmentManager(), "");
 
                     
@@ -152,7 +128,7 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         view.findViewById(R.id.record_remove).setOnClickListener(
                 v -> {
 
-                    RemoveMany editor = new RemoveMany(expo());
+                    RemoveFolder editor = new RemoveFolder(expo());
                     editor.show(getChildFragmentManager(), "remove");
                 }
         );
@@ -167,7 +143,7 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getContext(), Tab0Report.class);
+                    Intent intent = new Intent(getContext(), Diagram1ArchiveReport.class);
                     intent.putExtra("namespace", namespace);
 
                     view.getContext().startActivity(intent);
@@ -179,6 +155,8 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         view.findViewById(R.id.record_search).setOnClickListener(
                 v -> {
 
+
+
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
@@ -189,6 +167,7 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                     intent.putExtra(Intent.EXTRA_TEXT, body());
 
                     startActivity(Intent.createChooser(intent, "Send Email"));
+
 
                 }
         );
@@ -215,25 +194,15 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
         {
-            mv.getSubject().setText(model.getSubject() + " " + model.getContent());
+            //mv.getSubject().setText(model.getSubject() + " " + model.getContent());
         }//subject
 
         {
-            Resources res = getContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-            int index = Integer.parseInt(model.getType());
-
-
 
             mv.getTags().setTextColor(Color.GRAY);
             //mv.getTags().setTextColor(getColor(getContext(), android.R.color.system_primary_light));
 
-
-
-            mv.getTags().setText(types.get(index));
+            mv.getTags().setText(model.getContent());
         }//tags
 
 
@@ -484,7 +453,7 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_with_date, parent, false));
+            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_no_date, parent, false));
         }
 
         @Override
@@ -606,27 +575,7 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         speak(model.getSubject());
 
-        if (ReportsUtil.quickMode(getContext())) {
 
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
-
-
-
-            Resources res = getContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
-            editor.show(getChildFragmentManager(), "");
-
-            return;
-        }
 
         UniversalModel focused = expo().getSelectedModel();
 
@@ -646,16 +595,7 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         if (model.getId() == focused.getId()) {
 
-            Resources res = getContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
+            EditorFolder editor = new EditorFolder(expo(), model);
             editor.show(getChildFragmentManager(), "");
         }
 
@@ -664,29 +604,25 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
     private final View.OnClickListener cellOpen = view -> {
         String id = view.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
 
         if (!expo().getSelected().equals(id)) {
 
             expo().setFocus(id, false);
-
-            UniversalModel model = expo().getStore().findModel(id);
             String subject = model.getSubject();
 
             speak(subject);
+            return;
         }
 
-
-        /*
-        Intent intent = new Intent(getActivity(), ViewPlace.class);
-        intent.putExtra("namespace", expo().getNamespace());
-        intent.putExtra("folder", expo().getFolder());
-        intent.putExtra("id", id);
+        Intent intent = new Intent(getActivity(), AppDiagram.class);
+        intent.putExtra("namespace", "model.xml");
+        intent.putExtra("folder", model.getContent());
+        intent.putExtra("title", model.getSubject());
+        //intent.putExtra("id", id);
 
         startActivity(intent);
-         */
-
     };
-
 
 
 
@@ -709,4 +645,5 @@ public class Tab0 extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
 
     }
+
 }

@@ -24,7 +24,7 @@ import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 
-public class Tab2Report extends ReportsUtil {
+public class Diagram2NetworkReport extends ReportsUtil {
 
 
     WebView web;

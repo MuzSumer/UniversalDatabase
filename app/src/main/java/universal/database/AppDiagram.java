@@ -9,7 +9,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+import android.view.ContextMenu;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
@@ -29,6 +31,7 @@ import java.util.Locale;
 
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
+import universal.model.dialog.RemoveFolder;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
@@ -40,19 +43,26 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
 
+    String namespace;
+    String folder;
+
+    String title;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab0_diagram);
+        setContentView(R.layout.tab_app);
 
+        namespace = getIntent().getStringExtra("namespace");
+        folder = getIntent().getStringExtra("folder");
+        title = getIntent().getStringExtra("title");
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
-            actionBar.setTitle(getIntent().getStringExtra("namespace"));
-
+            //actionBar.setTitle(folder + "/" + namespace + ": " + title);
+            actionBar.setTitle(title);
         }
 
 
@@ -73,13 +83,13 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
     private void createStore() {
         expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
 
-        String namespace = getIntent().getStringExtra("namespace");
-        String folder = getIntent().getStringExtra("folder");
-
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);
 
-        expo().getStore().close();
+        if (expo().getStore().size() < 0) {
+            UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        }
 
     }
 
@@ -121,7 +131,7 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
         findViewById(R.id.record_remove).setOnClickListener(
                 v -> {
 
-                    RemoveMany editor = new RemoveMany(expo());
+                    RemoveFolder editor = new RemoveFolder(expo());
                     editor.show(getSupportFragmentManager(), "remove");
                 }
         );
@@ -178,14 +188,14 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
             mv.getTags().setTextColor(Color.GRAY);
             //mv.getTags().setTextColor(getColor(getContext(), android.R.color.system_primary_light));
 
-            mv.getTags().setText(model.getTags());
+            //mv.getTags().setText(model.getTags());
         }//tags
 
 
 
 
         // model editor
-        //mv.getImage().setOnClickListener(editCell());
+        mv.getImage().setOnClickListener(editCell());
         expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
 
     }//custom
@@ -454,23 +464,108 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
     private final View.OnClickListener cellOpen = view -> {
         String id = view.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
 
         if (!expo().getSelected().equals(id)) {
 
             expo().setFocus(id, false);
+            return;
         }
 
 
-        /*
-        Intent intent = new Intent(getActivity(), ViewPlace.class);
-        intent.putExtra("namespace", expo().getNamespace());
-        intent.putExtra("folder", expo().getFolder());
-        intent.putExtra("id", id);
+        String content = model.getContent();
 
-        startActivity(intent);
-         */
+        if (isRemote(content)) {
+            Intent intent = new Intent(getApplicationContext(), AppBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", model.getContent());
+
+
+            startActivity(intent);
+        }
 
     };
+
+    private boolean isRemote(String value) {
+
+        if (value.startsWith("https://")) return true;
+        if (value.startsWith("http://")) return true;
+
+        return false;
+    }
+
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+
+        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
+        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_down));
+    }
+
+    @Override
+    public boolean onContextItemSelected(MenuItem item) {
+
+        UniversalModel source = expo.getStore().findModel(expo.getSelected());
+        if (source == null) {
+            Toast.makeText(getApplicationContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+
+        int p0 = findPosition(expo.getSelected());
+
+
+        if (item.getTitle() == getString(R.string.dialog_selected_up)) {
+
+            int p1 = p0 - 1;
+            if (p1 < 0) { return false; }
+
+            UniversalModel older = expo.getStore().getModelAt(p1);
+            expo.getStore().swapModel(source, older);
+            expo.setSelected(older.getId());
+
+            expo.getStore().saveLocalModel(expo, expo.getFolder());
+
+            expo.redraw(true);
+            expo.setFocus(expo.getSelected(), false);
+        }
+
+        if (item.getTitle() == getString(R.string.dialog_selected_down)) {
+
+            int p1 = p0 + 1;
+            if (p1 > expo.getStore().size() - 1) { return false; }
+
+
+            UniversalModel younger = expo.getStore().getModelAt(p1);
+            expo.getStore().swapModel(source, younger);
+            expo.setSelected(younger.getId());
+
+            expo.getStore().saveLocalModel(expo, expo.getFolder());
+
+            expo.redraw(true);
+            expo.setFocus(expo.getSelected(), false);
+        }
+
+        return true;
+    }
+
+    public int findPosition(String id) {
+        int found = -1;
+
+        int p = 0;
+        for (UniversalModel model : expo.getStore().getModels()) {
+            if (model.getId().equals(id)) {
+
+                if (found < 0) { // find first
+                    found = p;
+                }
+            }
+            p++;
+        }
+
+        return found;
+    }
 
 
 

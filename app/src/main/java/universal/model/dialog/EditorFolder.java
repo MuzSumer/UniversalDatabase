@@ -24,6 +24,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -182,10 +183,30 @@ public class EditorFolder extends DialogFragment {
         builder.setPositiveButton(okay, (dialog, id) -> {
 
             if (create) {
+                String folder = edit_content.getText().toString();
+
+                // check folder
+                if (folder.length() < 5) {
+                    Toast.makeText(getContext(), getContext().getString(R.string.report_location_format_error), Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+
+
+                File dir = new File(diagram.getContext().getFilesDir(), folder);
+
+                if (dir.exists()) {
+                    Toast.makeText(getContext(), getContext().getString(R.string.report_location_exist_error), Toast.LENGTH_LONG).show();
+                    return;
+                }
+                dir.mkdirs();
+
+
                 model = new DiagramModel();
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
-
+                model.setSymbol("1");
+                edit_symbol.setText("1");
                 diagram.getStore().addModel(model);
 
 
@@ -209,7 +230,7 @@ public class EditorFolder extends DialogFragment {
             model.setDate(diagram.getStore().today());
 
 
-            diagram.getStore().saveLocalModel(diagram, model.getTargets());
+            diagram.getStore().saveLocalModel(diagram, "");
 
 
             // redraw diagram

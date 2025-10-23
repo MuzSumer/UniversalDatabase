@@ -240,7 +240,7 @@ public class EditorProperties extends DialogFragment {
 
                 edit_targets.setText("");
 
-                edit_symbol.setText("");
+                edit_symbol.setText("1");
                 edit_title.setText("");
                 edit_subject.setText("");
 
@@ -347,7 +347,7 @@ public class EditorProperties extends DialogFragment {
 
 
 
-            diagram.getStore().saveLocalModel(diagram, model.getTargets());
+            diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
 
 
             // redraw diagram
