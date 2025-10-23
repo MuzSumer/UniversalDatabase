@@ -30,7 +30,6 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import universal.database.report.Diagram1ArchiveReport;
-import universal.database.report.ReportsUtil;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveFolder;
@@ -39,7 +38,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInitListener {
+public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
@@ -52,7 +51,7 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab_app);
+        setContentView(R.layout.tab_universal);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -90,7 +89,7 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);
 
-        if (expo().getStore().size() < 0) {
+        if (expo().getStore().size() < 1) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }

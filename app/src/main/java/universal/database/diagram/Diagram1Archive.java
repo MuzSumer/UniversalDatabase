@@ -25,7 +25,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Locale;
 
-import universal.database.AppDiagram;
+import universal.database.UniversalDiagram;
 import universal.database.R;
 import universal.database.report.ReportsUtil;
 import universal.database.report.Diagram1ArchiveReport;
@@ -615,7 +615,7 @@ public class Diagram1Archive extends Fragment implements ResponsiveModel, TextTo
             return;
         }
 
-        Intent intent = new Intent(getActivity(), AppDiagram.class);
+        Intent intent = new Intent(getActivity(), UniversalDiagram.class);
         intent.putExtra("namespace", "model.xml");
         intent.putExtra("folder", model.getContent());
         intent.putExtra("title", model.getSubject());
