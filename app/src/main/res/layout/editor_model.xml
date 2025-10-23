@@ -39,6 +39,7 @@
             android:id="@+id/imageView"
             android:layout_width="64dp"
             android:layout_height="64dp"
+            android:background="@color/ic_color_day"
             android:visibility="gone"
             app:srcCompat="@drawable/database_icon" />
 
@@ -179,6 +180,7 @@
                 android:id="@+id/symbol_view"
                 android:layout_width="64dp"
                 android:layout_height="64dp"
+                android:background="@color/ic_color_day"
                 app:srcCompat="@drawable/database_icon" />
 
 
