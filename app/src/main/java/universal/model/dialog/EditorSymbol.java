@@ -22,7 +22,7 @@ import universal.model.meta.Diagram;
 
 public class EditorSymbol extends DialogFragment {
 
-    final static int ISIZE = 100;
+    final static int ISIZE = 104;
 
     String selected_symbol = "1";
 
@@ -110,10 +110,10 @@ public class EditorSymbol extends DialogFragment {
         ImageView iv = new ImageView(getContext());
         iv.setContentDescription(selected_symbol);
 
-        iv.setMinimumWidth(80);
-        iv.setMinimumHeight(80);
-        iv.setMaxWidth(80);
-        iv.setMaxHeight(80);
+        iv.setMinimumWidth(ISIZE);
+        iv.setMinimumHeight(ISIZE);
+        iv.setMaxWidth(ISIZE);
+        iv.setMaxHeight(ISIZE);
 
         diagram.getStore().loadLocalImage(diagram.getContext(), iv, selected_symbol);
 

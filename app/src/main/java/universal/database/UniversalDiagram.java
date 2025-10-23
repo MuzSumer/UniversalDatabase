@@ -89,7 +89,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);
 
-        if (expo().getStore().size() < 0) {
+        if (expo().getStore().size() < 1) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
