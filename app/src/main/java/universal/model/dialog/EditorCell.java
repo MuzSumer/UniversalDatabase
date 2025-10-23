@@ -16,7 +16,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
-import universal.database.ui.ResponsiveModel;
+import universal.database.diagram.ResponsiveModel;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 

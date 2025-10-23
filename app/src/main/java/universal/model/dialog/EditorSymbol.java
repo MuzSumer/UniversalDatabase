@@ -22,6 +22,7 @@ import universal.model.meta.Diagram;
 
 public class EditorSymbol extends DialogFragment {
 
+    final static int ISIZE = 100;
 
     String selected_symbol = "1";
 
@@ -61,7 +62,7 @@ public class EditorSymbol extends DialogFragment {
 
 
         symbols = view.findViewById(R.id.grid_symbols);
-        symbols.setColumnCount(9);
+        symbols.setColumnCount(8);
 
 
         String sid = symbol_text.getText().toString();
@@ -126,7 +127,7 @@ public class EditorSymbol extends DialogFragment {
         for (int i=1; i<1000; i++) {
             String ii = Integer.toString(i);
 
-            ImageView iv = createImage(ii);
+            ImageView iv = createImage(ii, ISIZE, ISIZE);
 
             diagram.getStore().loadLocalImage(diagram.getContext(), iv, ii);
 
@@ -136,7 +137,7 @@ public class EditorSymbol extends DialogFragment {
         }//next
 
 
-        ImageView iv = createImage("1000");
+        ImageView iv = createImage("1000", ISIZE, ISIZE);
 
         diagram.getStore().loadLocalImage(diagram.getContext(), iv, "1000");
 
@@ -146,12 +147,12 @@ public class EditorSymbol extends DialogFragment {
 
     }
 
-    private ImageView createImage(String image_id) {
+    private ImageView createImage(String image_id, int width, int height) {
         ImageView iv = new ImageView(getContext());
         iv.setContentDescription(image_id);
 
-        iv.setMinimumWidth(80);
-        iv.setMinimumHeight(80);
+        iv.setMinimumWidth(width);
+        iv.setMinimumHeight(height);
 
         return iv;
     }

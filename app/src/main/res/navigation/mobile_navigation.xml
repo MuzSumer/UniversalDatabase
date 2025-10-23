@@ -7,18 +7,18 @@
 
     <fragment
         android:id="@+id/nav_tab0"
-        android:name="universal.database.ui.Diagram0Pool"
+        android:name="universal.database.diagram.Diagram0Pool"
         android:label="@string/title_tab0"
         tools:layout="@layout/tab0_pool" />
 
     <fragment
         android:id="@+id/nav_tab1"
-        android:name="universal.database.ui.Diagram1Archive"
+        android:name="universal.database.diagram.Diagram1Archive"
         android:label="@string/title_tab1"
         tools:layout="@layout/tab1_archive" />
 
     <fragment
         android:id="@+id/nav_tab2"
-        android:name="universal.database.ui.Diagram2Network"
+        android:name="universal.database.diagram.Diagram2Network"
         android:label="@string/title_tab2" />
 </navigation>

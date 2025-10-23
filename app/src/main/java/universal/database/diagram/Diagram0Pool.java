@@ -1,4 +1,4 @@
-package universal.database.ui;
+package universal.database.diagram;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -29,8 +29,8 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.ui.reports.Diagram0PoolReport;
-import universal.database.ui.reports.ReportsUtil;
+import universal.database.report.Diagram0PoolReport;
+import universal.database.report.ReportsUtil;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;

@@ -1,4 +1,9 @@
-package universal.database.ui.network;
+/*
+    This file is part of windvolt.
+
+    created 2020 by Max Sumer
+*/
+package universal.database.diagram.network;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -6,25 +11,29 @@ import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Point;
-import android.widget.AbsoluteLayout;
+import android.widget.RelativeLayout;
 
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
-public class NetworkLayout extends AbsoluteLayout {
 
-    final int REL_DISTANCE = 360;
+public class NetworkLayoutRelative extends RelativeLayout {
+
+    final int REL_DISTANCE = 280;
     Paint paint = new Paint();
 
 
-    public NetworkLayout(Context context) {
+
+
+    public NetworkLayoutRelative(Context context) {
         super(context);
     }
 
     Diagram diagram;
     public void setDiagram(Diagram set_diagram, int width, int height) {
         diagram = set_diagram;
+
 
         /*
         LayoutParams params = new LayoutParams(width, height);
@@ -38,9 +47,9 @@ public class NetworkLayout extends AbsoluteLayout {
          */
 
         mid_x = width/2;
-        mid_y = height/2 - 240;
+        mid_y = height/2;
 
-        relay_x = mid_x/2;
+        relay_x = mid_x/2 + mid_x/4;
         relay_y = 0;
     }
 
@@ -48,40 +57,22 @@ public class NetworkLayout extends AbsoluteLayout {
 
     protected void dispatchDraw(Canvas canvas) {
 
-        UniversalModel model = diagram.getRootModel();
-        if (model != null) {
-            Cell root = findCell(model);
-            if (root != null) {
-                pinCell(root, 0, 0);
 
-                dispatchSources(canvas, root);
-                dispatchTargets(canvas, root);
-            }
+        Cell root = diagram.findCell(diagram.getRootModel());
+        if (root != null) {
+            pinCell(root, 0, 0);
+
+            dispatchSources(canvas, root);
+            dispatchTargets(canvas, root);
         }
-
 
         super.dispatchDraw(canvas);
     }
 
-    private Cell findCell(UniversalModel model) {
-        Cell found = null;
-
-        for (int i=0; i<getChildCount(); i++) {
-            Cell cell = (AbstractCell) getChildAt(i);
-
-            if (cell.getModel().getId().equals(model.getId())) {
-                if (found == null) { found = cell; }
-                else { found = cell; }
-            }
-        }
-        return found;
-    }
-
-
     private void dispatchTargets(Canvas canvas, Cell source) {
 
         int angle = 0;
-        int stepangle = 48;
+        int stepangle = 38;
 
         boolean first = false;
 
@@ -91,7 +82,7 @@ public class NetworkLayout extends AbsoluteLayout {
             if (!target_id.isEmpty()) {
                 UniversalModel model = diagram.getStore().findModel(target_id);
 
-                Cell target = findCell(model);
+                Cell target = diagram.findCell(model);
                 if (target != null) {
 
                     if (first) {
@@ -136,18 +127,18 @@ public class NetworkLayout extends AbsoluteLayout {
     /* --------------------------------windvolt-------------------------------- */
 
     private void pinCell(Cell cell, int x, int y) {
-        cell.set_xy(x, y);
+        cell.set_x(x);
+        cell.set_y(y);
 
+        LayoutParams params = new LayoutParams(cell.w(), cell.h());
         int cw = cell.w();
         int ch = cell.h();
-        AbsoluteLayout.LayoutParams params = new LayoutParams(cw, ch, x, y);
-
-
-        params.x = mid_x() + x - cw;
-        params.y = mid_y() + y - ch;
 
         params.width = 2 * cw;
         params.height = 2 * ch;
+
+        params.leftMargin = mid_x() + x - cw;
+        params.topMargin = mid_y() + y - ch;
 
         cell.setLayoutParams(params);
     }
@@ -236,5 +227,4 @@ public class NetworkLayout extends AbsoluteLayout {
         canvas.drawLine(linePts [0], linePts [1], linePts [2], linePts [3], paint);
         canvas.drawLine(linePts2 [0], linePts2 [1], linePts2 [2], linePts2 [3], paint);
     }
-
 }

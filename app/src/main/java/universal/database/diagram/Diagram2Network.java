@@ -1,4 +1,4 @@
-package universal.database.ui;
+package universal.database.diagram;
 
 import android.graphics.Point;
 import android.os.Bundle;
@@ -17,9 +17,9 @@ import androidx.fragment.app.Fragment;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.ui.network.AbstractCell;
-import universal.database.ui.network.NetworkCell;
-import universal.database.ui.network.NetworkLayout;
+import universal.database.diagram.network.AbstractCell;
+import universal.database.diagram.network.NetworkCell;
+import universal.database.diagram.network.NetworkLayout;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;

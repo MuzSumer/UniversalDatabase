@@ -1,4 +1,4 @@
-package universal.database.ui;
+package universal.database.diagram;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -27,8 +27,8 @@ import java.util.Locale;
 
 import universal.database.AppDiagram;
 import universal.database.R;
-import universal.database.ui.reports.ReportsUtil;
-import universal.database.ui.reports.Diagram1ArchiveReport;
+import universal.database.report.ReportsUtil;
+import universal.database.report.Diagram1ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;

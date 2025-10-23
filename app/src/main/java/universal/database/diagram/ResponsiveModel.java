@@ -1,7 +1,4 @@
-package universal.database.ui;
-
-import universal.model.impl.DiagramExpose;
-import universal.model.meta.UniversalModel;
+package universal.database.diagram;
 
 public interface ResponsiveModel {
 

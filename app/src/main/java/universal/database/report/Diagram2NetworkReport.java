@@ -1,4 +1,4 @@
-package universal.database.ui.reports;
+package universal.database.report;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -17,14 +17,14 @@ import android.widget.Toast;
 import androidx.appcompat.app.ActionBar;
 import androidx.core.view.MenuCompat;
 
-
 import universal.database.R;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Diagram0PoolReport extends ReportsUtil {
+
+public class Diagram2NetworkReport extends ReportsUtil {
 
 
     WebView web;
@@ -35,6 +35,9 @@ public class Diagram0PoolReport extends ReportsUtil {
 
     DiagramExpose expo;
 
+
+    long order = 33;
+    long emergency = 11;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,22 +67,25 @@ public class Diagram0PoolReport extends ReportsUtil {
         web.getSettings().setAllowFileAccess(true);
 
 
+        loadPreferences();
+
         // >>> expose model
         createBrowser();
     }
 
+    private void loadPreferences() {
+        order = ReportsUtil.order(getApplicationContext());
+        emergency = ReportsUtil.emergency(getApplicationContext());
+    }
 
 
     /* --------------------------------ExpoDrive-------------------------------- */
-
-
 
     private void createBrowser() {
         String base = "file:///data/user/0/med.prep/files/";
 
 
         String html = ltrPage();
-
 
         web.loadDataWithBaseURL(base, html, "text/html", "UTF-8", null);
 
@@ -88,49 +94,18 @@ public class Diagram0PoolReport extends ReportsUtil {
 
 
 
-    String newline = "<br>";
-
     private String ltrPage() {
 
         // >>> header
-        String html = createHeader("Tagesplan");
+        String html = createHeader("Bestellung");
+
+        // >>> model
+        for (UniversalModel model : expo.getStore().getModels()) {
+
+            html = append(html, ltrModel(model));
 
 
-
-        // add medication
-
-        for(int hour=0; hour<24; hour++) {
-
-
-            html += "<table width='100%' border='1' valign='top'><tr>";
-
-            String timeslot = Integer.toString(hour);
-            if (timeslot.length() < 2) timeslot = "0" + timeslot;
-            timeslot += ":00";
-
-
-            //html += "<th style='padding:2px' valign='top'>";
-            //html += "<table width='100%' border='0'>";
-
-            String meds = "";
-            for (UniversalModel model : expo.getStore().getModels()) {
-                if (model.getTags().contains(timeslot)) {
-                    if (meds.isEmpty()) {
-                        meds = meds + model.getSubject();
-                    } else {
-                        meds = meds + newline + model.getSubject();
-                    }
-                }
-            }// model
-
-            html += "<tr>";
-            html += "<th style='text-align:left'>" + timeslot + "</th>";
-            html += "<th style='text-align:right'>" + meds + "</th>";
-            html += "</tr>";
-
-            html += "</table>";
-        }
-
+        }//next model
 
 
 
@@ -142,7 +117,7 @@ public class Diagram0PoolReport extends ReportsUtil {
         return html;
     }
 
-    private String unused_ltrModel(UniversalModel model) {
+    private String ltrModel(UniversalModel model) {
         String html = "";
 
         {// outline table
@@ -171,7 +146,8 @@ public class Diagram0PoolReport extends ReportsUtil {
 
                     html += "<tr>";
                     html += "<th style='text-align:left'>" + model.getTitle() + "</th>";
-                    html += "<th style='text-align:right;font-size:9'>" + model.getDate() + "</th>";
+                    //html += "<th style='text-align:left'>noch " + restdays + " Tage</th>";
+                    //html += "<th style='text-align:right;font-size:9'>" + model.getDate() + "</th>";
                     html += "</tr>";
 
 
@@ -191,36 +167,38 @@ public class Diagram0PoolReport extends ReportsUtil {
                     //html += "</tr>";
 
 
-
+                    // *** subject ***
+                    html += "<tr>";
+                    html += "<th colspan='2' style='text-align:left;font-size:19'><br>";
+                    html += model.getSubject() + " " + model.getContent() + "</th>";
+                    html += "</tr>";
 
                     // *** title ***
 
-                    //html += "<tr>";
-                    //html += "<th colspan='2' style='text-align:left;font-size:17;color:darkgreen'><br>" + model.getTitle() + "</th>";
-                    //html += "</tr>";
-
-                    // *** subject ***
                     html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left;font-size:19'><br>" + model.getSubject() + "</th>";
+                    html += "<th colspan='2' style='text-align:left;font-size:17;color:red'><br>";
+                    html += model.getTitle() + "</th>";
                     html += "</tr>";
+
+
 
 
 
 
                     // *** content ***
-                    html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left'><br><br>" + model.getContent() + "</th>";
-                    html += "</tr>";
+                    //html += "<tr>";
+                    //html += "<th colspan='2' style='text-align:left'><br><br>" + model.getContent() + "</th>";
+                    //html += "</tr>";
 
                     // *** specs ***
-                    html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left'>" + model.getSpecs() + "</th>";
-                    html += "</tr>";
+                    //html += "<tr>";
+                    //html += "<th colspan='2' style='text-align:left'>" + model.getSpecs() + "</th>";
+                    //html += "</tr>";
 
                     // *** tags ***
-                    html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left;color:darkblue'>" + model.getTags() + "</th>";
-                    html += "</tr>";
+                    //html += "<tr>";
+                    //html += "<th colspan='2' style='text-align:left;color:darkblue'>" + model.getTags() + "</th>";
+                    //html += "</tr>";
 
 
                     html += "</table>";
@@ -230,9 +208,9 @@ public class Diagram0PoolReport extends ReportsUtil {
 
                 // *** bottom ***
 
-                html += "<tr>";
-                html += "<th style='text-align:right;vertical-align:bottom'>" + model.getTags() + "</th>";
-                html += "</tr>";
+                //html += "<tr>";
+                //html += "<th style='text-align:right;vertical-align:bottom'>" + model.getTags() + "</th>";
+                //html += "</tr>";
 
                 html += "</table>";
             }// inner table
@@ -345,5 +323,4 @@ public class Diagram0PoolReport extends ReportsUtil {
 
         return super.onOptionsItemSelected(item);
     }//menu
-
 }

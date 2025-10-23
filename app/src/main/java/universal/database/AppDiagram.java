@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
+import universal.database.report.Diagram1ArchiveReport;
+import universal.database.report.ReportsUtil;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveFolder;
@@ -148,7 +150,10 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
                     Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
+                    Intent intent = new Intent(getApplicationContext(), Diagram1ArchiveReport.class);
+                    intent.putExtra("namespace", namespace);
 
+                    startActivity(intent);
                 }
         );
 
@@ -161,11 +166,33 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    intent.putExtra(Intent.EXTRA_TEXT, body());
 
-
+                    startActivity(Intent.createChooser(intent, "Send Email"));
                 }
         );
     }
+
+    private String body() {
+
+        String body = "<username>\n\n";
+
+        for (UniversalModel model : expo().getStore().getModels()) {
+
+            //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
+
+            body = body + "\n" + model.getSubject();
+
+
+        }
+        return body;
+    }
+
+
+
+
 
     public void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
 
@@ -506,6 +533,13 @@ public class AppDiagram extends AppCompatActivity implements TextToSpeech.OnInit
 
         return false;
     }
+
+
+
+
+
+
+
 
 
     @Override

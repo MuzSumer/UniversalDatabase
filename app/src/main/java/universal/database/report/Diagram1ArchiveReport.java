@@ -1,4 +1,4 @@
-package universal.database.ui.reports;
+package universal.database.report;
 
 import android.content.Context;
 import android.os.Bundle;

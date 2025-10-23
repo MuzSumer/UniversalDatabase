@@ -406,13 +406,13 @@ public class DiagramStore extends XMLStore implements Store {
         }
 
         String ii = name;
-        while (ii.length() < 3) {
+        while (ii.length() < 4) {
             ii = concat0(ii);
         }
 
         try {
-            int image_id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
-            //int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
+            //int image_id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
+            int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
             if (image_id != 0) {
                 //Drawable d = r.getDrawable(id);
                 //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
@@ -434,13 +434,13 @@ public class DiagramStore extends XMLStore implements Store {
         }
 
         String ii = name;
-        while (ii.length() < 3) {
+        while (ii.length() < 4) {
             ii = concat0(ii);
         }
 
         try {
-            int image_id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
-            //int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
+            //int image_id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
+            int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
             if (image_id != 0) {
                 //Drawable d = r.getDrawable(id);
                 //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
