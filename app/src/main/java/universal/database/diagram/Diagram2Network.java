@@ -191,6 +191,7 @@ public class Diagram2Network extends Fragment implements ResponsiveModel, TextTo
         );
 
 
+        view.findViewById(R.id.record_share).setTooltipText("view model");
         view.findViewById(R.id.record_share).setOnClickListener(
                 v -> {
 
