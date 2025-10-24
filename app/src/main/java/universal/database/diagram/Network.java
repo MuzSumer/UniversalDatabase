@@ -88,28 +88,10 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
 
-        if (expo().getStore().size() < 1) {
+        if (expo().getStore().size() < 0) {
 
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
             root.setSymbol("1");
-
-            if (false) {
-                UniversalModel child0 = expo().getStore().createDefaultModel("child0", "Child0");
-                child0.setSymbol("2");
-                UniversalModel child1 = expo().getStore().createDefaultModel("child1", "Child1");
-                child1.setSymbol("3");
-
-                String targets = child0.getId() + "," + child1.getId();
-                root.setTargets(targets);
-
-                UniversalModel child10 = expo().getStore().createDefaultModel("child10", "Child10");
-                child10.setSymbol("4");
-                UniversalModel child11 = expo().getStore().createDefaultModel("child11", "Child11");
-                child11.setSymbol("6");
-
-                child1.setTargets(child10.getId() + "," + child11.getId());
-
-            }
 
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
