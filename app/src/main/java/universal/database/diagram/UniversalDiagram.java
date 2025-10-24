@@ -29,9 +29,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-import universal.database.report.ReportBrowser;
 import universal.database.R;
 import universal.database.report.ArchiveReport;
+import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -63,7 +63,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
-            //actionBar.setTitle(folder + "/" + namespace + ": " + title);
             actionBar.setTitle(title);
         }
 
@@ -79,7 +78,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
         ModelAdapter adapter = new ModelAdapter(expo().getContext());
         expo().getDiagram().setAdapter(adapter);
-
     }
 
 
@@ -95,7 +93,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
-
     }
 
 

@@ -17,7 +17,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.ActionBar;
 import androidx.core.view.MenuCompat;
 
-
 import universal.database.R;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
