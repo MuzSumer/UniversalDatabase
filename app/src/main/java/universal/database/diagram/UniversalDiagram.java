@@ -31,7 +31,7 @@ import java.util.Locale;
 
 import universal.database.report.ReportBrowser;
 import universal.database.R;
-import universal.database.report.Diagram1ArchiveReport;
+import universal.database.report.ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -151,7 +151,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
                     Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getApplicationContext(), Diagram1ArchiveReport.class);
+                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
                     intent.putExtra("namespace", namespace);
 
                     startActivity(intent);
@@ -515,8 +515,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
 
         String content = model.getContent();
-
-
 
         // open url
         if (isRemote(content)) {

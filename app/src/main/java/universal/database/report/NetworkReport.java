@@ -24,7 +24,7 @@ import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 
-public class Diagram1ArchiveReport extends Report {
+public class NetworkReport extends Report {
 
 
     WebView web;
@@ -34,6 +34,7 @@ public class Diagram1ArchiveReport extends Report {
     String namespace;
 
     DiagramExpose expo;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,7 +89,7 @@ public class Diagram1ArchiveReport extends Report {
     private String ltrPage() {
 
         // >>> header
-        String html = createHeader("Analyse");
+        String html = createHeader("Bestellung");
 
         // >>> model
         for (UniversalModel model : expo.getStore().getModels()) {
@@ -160,14 +161,14 @@ public class Diagram1ArchiveReport extends Report {
 
                     // *** subject ***
                     html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left;font-size:19'><br>" + model.getSubject() + " " + model.getContent() + "</th>";
+                    html += "<th colspan='2' style='text-align:left;font-size:19'><br>";
+                    html += model.getSubject() + " " + model.getContent() + "</th>";
                     html += "</tr>";
 
                     // *** title ***
 
                     html += "<tr>";
                     html += "<th colspan='2' style='text-align:left;font-size:17;color:red'><br>";
-
                     html += model.getTitle() + "</th>";
                     html += "</tr>";
 

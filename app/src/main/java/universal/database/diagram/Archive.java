@@ -26,7 +26,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.report.Diagram1ArchiveReport;
+import universal.database.report.ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;
@@ -35,7 +35,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Diagram1Archive extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
     final static String namespace = "archive.xml";
@@ -141,7 +141,7 @@ public class Diagram1Archive extends Fragment implements ResponsiveModel, TextTo
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getContext(), Diagram1ArchiveReport.class);
+                    Intent intent = new Intent(getContext(), ArchiveReport.class);
                     intent.putExtra("namespace", namespace);
 
                     view.getContext().startActivity(intent);

@@ -81,14 +81,10 @@ public class ReportBrowser extends AppCompatActivity {
 
     private void createPrintJob() {
 
-        // Get a PrintManager instance
         PrintManager printManager = (PrintManager) this.getSystemService(Context.PRINT_SERVICE);
 
-
-        String jobName = "Analyse";
-
-        PrintDocumentAdapter printAdapter = webView.createPrintDocumentAdapter(jobName);
-        PrintJob printJob = printManager.print(jobName, printAdapter, new PrintAttributes.Builder().build());
+        PrintDocumentAdapter printAdapter = webView.createPrintDocumentAdapter(title);
+        PrintJob printJob = printManager.print(title, printAdapter, new PrintAttributes.Builder().build());
 
         if (printJob.isBlocked() || printJob.isFailed()) {
             Toast.makeText(this, "error", Toast.LENGTH_SHORT).show();
@@ -121,24 +117,7 @@ public class ReportBrowser extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.menu_report, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
-        /*
 
-        MenuItem mode = menu.findItem(R.id.mode_switch);
-        if (mode != null) {
-
-            mode.setChecked(true);
-            if (mode.isChecked()) message("on");
-            else message("off");
-        }
-
-        mode.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(@NonNull MenuItem item) {
-                beep();
-                return false;
-            }
-        });
-         */
         return true;
     }
 
@@ -154,9 +133,6 @@ public class ReportBrowser extends AppCompatActivity {
 
             return true;
         }
-
-
-
 
         return super.onOptionsItemSelected(item);
     }//menu

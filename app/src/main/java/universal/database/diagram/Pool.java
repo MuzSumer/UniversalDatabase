@@ -29,7 +29,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.report.Diagram0PoolReport;
+import universal.database.report.PoolReport;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
@@ -39,7 +39,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
     final static String namespace = "pool.xml";
@@ -167,7 +167,7 @@ public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpe
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getContext(), Diagram0PoolReport.class);
+                    Intent intent = new Intent(getContext(), PoolReport.class);
                     intent.putExtra("namespace", namespace);
 
                     view.getContext().startActivity(intent);

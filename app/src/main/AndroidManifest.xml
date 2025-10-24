@@ -19,9 +19,9 @@
         <activity android:name=".AppAbout" />
         <activity android:name=".AppGuide" />
 
-        <activity android:name=".report.Diagram0PoolReport" />
-        <activity android:name=".report.Diagram1ArchiveReport" />
-        <activity android:name=".report.Diagram2NetworkReport" />
+        <activity android:name=".report.PoolReport" />
+        <activity android:name=".report.ArchiveReport" />
+        <activity android:name=".report.NetworkReport" />
 
         <activity android:name=".diagram.UniversalDiagram" />
 

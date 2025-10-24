@@ -30,7 +30,7 @@ import universal.model.meta.Cell;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Diagram2Network extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Network extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
 
 
     final static String namespace = "network.xml";
@@ -47,7 +47,7 @@ public class Diagram2Network extends Fragment implements ResponsiveModel, TextTo
 
         View view = inflater.inflate(R.layout.tab2_network, container, false);
 
-        createStore(view);
+        createStore();
         registerActions(view);
 
         tts = new TextToSpeech(getContext(), this);
@@ -79,11 +79,10 @@ public class Diagram2Network extends Fragment implements ResponsiveModel, TextTo
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
 
-        UniversalModel model = expo().getRootModel();
         setFocus(null, false);
     }
 
-    private void createStore(View view) {
+    private void createStore() {
         expo = new DiagramExpose(getContext(), null, null);
 
         Store store = new DiagramStore(expo(), namespace);
@@ -457,7 +456,7 @@ public class Diagram2Network extends Fragment implements ResponsiveModel, TextTo
 
             if (model.getId() == focused_id) {
 
-                EditorCell editor = new EditorCell(Diagram2Network.this, expo(), model);
+                EditorCell editor = new EditorCell(Network.this, expo(), model);
                 editor.show(getChildFragmentManager(), "");
 
                 return;
