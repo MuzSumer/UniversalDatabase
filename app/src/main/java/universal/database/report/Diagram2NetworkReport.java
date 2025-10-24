@@ -24,7 +24,7 @@ import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 
-public class Diagram2NetworkReport extends ReportsUtil {
+public class Diagram2NetworkReport extends Report {
 
 
     WebView web;
@@ -35,9 +35,6 @@ public class Diagram2NetworkReport extends ReportsUtil {
 
     DiagramExpose expo;
 
-
-    long order = 33;
-    long emergency = 11;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,16 +64,11 @@ public class Diagram2NetworkReport extends ReportsUtil {
         web.getSettings().setAllowFileAccess(true);
 
 
-        loadPreferences();
-
         // >>> expose model
         createBrowser();
     }
 
-    private void loadPreferences() {
-        order = ReportsUtil.order(getApplicationContext());
-        emergency = ReportsUtil.emergency(getApplicationContext());
-    }
+
 
 
     /* --------------------------------ExpoDrive-------------------------------- */

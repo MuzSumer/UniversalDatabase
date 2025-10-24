@@ -131,6 +131,9 @@ public class EditorSymbol extends DialogFragment {
 
             diagram.getStore().loadLocalImage(diagram.getContext(), iv, ii);
 
+            if (selected_symbol.equals(ii)) {
+                iv.setBackgroundResource(R.drawable.app_rbox_focused);
+            }
             symbols.addView(iv);
 
             iv.setOnClickListener(click_symbol);
@@ -172,14 +175,15 @@ public class EditorSymbol extends DialogFragment {
             }
 
 
+            v.setBackgroundResource(R.drawable.app_rbox_focused);
             ImageView iv = new ImageView(getContext());
             iv.setContentDescription(id);
 
-            iv.setMinimumWidth(80);
-            iv.setMinimumHeight(80);
+            iv.setMinimumWidth(ISIZE);
+            iv.setMinimumHeight(ISIZE);
 
-            iv.setMaxWidth(80);
-            iv.setMaxHeight(80);
+            iv.setMaxWidth(ISIZE);
+            iv.setMaxHeight(ISIZE);
 
             diagram.getStore().loadLocalImage(diagram.getContext(), iv, id);
 

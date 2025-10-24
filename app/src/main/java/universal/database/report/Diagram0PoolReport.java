@@ -24,7 +24,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Diagram0PoolReport extends ReportsUtil {
+public class Diagram0PoolReport extends Report {
 
 
     WebView web;

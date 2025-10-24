@@ -30,7 +30,6 @@ import java.util.Locale;
 
 import universal.database.R;
 import universal.database.report.Diagram0PoolReport;
-import universal.database.report.ReportsUtil;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -100,7 +99,7 @@ public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpe
 
     private String body() {
 
-        String body = ReportsUtil.UserName(getContext()) + "\n\n";
+        String body = "<username>\n\n";
 
         for (UniversalModel model : expo().getStore().getModels()) {
 
@@ -247,17 +246,7 @@ public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpe
         // stock up
         mv.getDate().setOnClickListener(v -> {
 
-            if (ReportsUtil.quickMode(getContext())) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
-                speak(model.getSubject());
 
-                //StockUpDialog dialog = new StockUpDialog(expo(), model);
-                //dialog.show(getChildFragmentManager(), "");
-                expo().redraw(true);
-
-                return;
-            }
 
             UniversalModel focused = expo().getSelectedModel();
 
@@ -606,27 +595,7 @@ public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpe
 
         speak(model.getSubject());
 
-        if (ReportsUtil.quickMode(getContext())) {
 
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
-
-
-
-            Resources res = getContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
-            editor.show(getChildFragmentManager(), "");
-
-            return;
-        }
 
         UniversalModel focused = expo().getSelectedModel();
 

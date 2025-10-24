@@ -25,9 +25,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Locale;
 
-import universal.database.UniversalDiagram;
 import universal.database.R;
-import universal.database.report.ReportsUtil;
 import universal.database.report.Diagram1ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorFolder;
@@ -85,7 +83,7 @@ public class Diagram1Archive extends Fragment implements ResponsiveModel, TextTo
 
     private String body() {
 
-        String body = ReportsUtil.UserName(getContext()) + "\n\n";
+        String body = "<username>\n\n";
 
         for (UniversalModel model : expo().getStore().getModels()) {
 
@@ -216,17 +214,7 @@ public class Diagram1Archive extends Fragment implements ResponsiveModel, TextTo
         // stock up
         mv.getDate().setOnClickListener(v -> {
 
-            if (ReportsUtil.quickMode(getContext())) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
-                speak(model.getSubject());
 
-                //StockUpDialog dialog = new StockUpDialog(expo(), model);
-                //dialog.show(getChildFragmentManager(), "");
-                expo().redraw(true);
-
-                return;
-            }
 
             UniversalModel focused = expo().getSelectedModel();
 
@@ -561,11 +549,15 @@ public class Diagram1Archive extends Fragment implements ResponsiveModel, TextTo
     private final View.OnClickListener cellSelect = view -> {
         String id = view.getContentDescription().toString();
 
+        boolean focused = id.equals(expo().getSelected());
+
         expo().setFocus(id, false);
 
-        UniversalModel m = expo().getStore().findModel(id);
+        if (!focused) {
+            UniversalModel m = expo().getStore().findModel(id);
+            speak(m.getSubject());
+        }
 
-        speak(m.getSubject());
 
     };
 
@@ -614,6 +606,7 @@ public class Diagram1Archive extends Fragment implements ResponsiveModel, TextTo
             speak(subject);
             return;
         }
+
 
         Intent intent = new Intent(getActivity(), UniversalDiagram.class);
         intent.putExtra("namespace", "model.xml");

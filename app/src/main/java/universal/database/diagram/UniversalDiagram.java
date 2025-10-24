@@ -1,4 +1,4 @@
-package universal.database;
+package universal.database.diagram;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
+import universal.database.report.ReportBrowser;
+import universal.database.R;
 import universal.database.report.Diagram1ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
@@ -89,7 +91,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);
 
-        if (expo().getStore().size() < 1) {
+        if (expo().getStore().size() < 0) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
@@ -515,13 +517,27 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         String content = model.getContent();
 
         if (isRemote(content)) {
-            Intent intent = new Intent(getApplicationContext(), Browser.class);
+            Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", model.getContent());
 
 
             startActivity(intent);
+
+            return;
         }
+
+        Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
+        intent.putExtra("title", model.getSubject());
+        intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
+
+
+
+        startActivity(intent);
 
     };
 

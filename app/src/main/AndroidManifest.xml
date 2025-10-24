@@ -23,9 +23,9 @@
         <activity android:name=".report.Diagram1ArchiveReport" />
         <activity android:name=".report.Diagram2NetworkReport" />
 
-        <activity android:name=".UniversalDiagram" />
+        <activity android:name=".diagram.UniversalDiagram" />
 
-        <activity android:name=".Browser" />
+        <activity android:name=".report.ReportBrowser" />
 
 
         <activity

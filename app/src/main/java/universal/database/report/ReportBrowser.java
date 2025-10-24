@@ -1,4 +1,4 @@
-package universal.database;
+package universal.database.report;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -20,7 +20,9 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.MenuCompat;
 
-public class Browser extends AppCompatActivity {
+import universal.database.R;
+
+public class ReportBrowser extends AppCompatActivity {
 
     String  title;
     String content;
