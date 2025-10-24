@@ -30,6 +30,7 @@ import java.util.Locale;
 
 import universal.database.R;
 import universal.database.report.Diagram0PoolReport;
+import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -633,30 +634,57 @@ public class Diagram0Pool extends Fragment implements ResponsiveModel, TextToSpe
 
     private final View.OnClickListener cellOpen = view -> {
         String id = view.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
+
+
 
         if (!expo().getSelected().equals(id)) {
 
+            speak(model.getSubject());
             expo().setFocus(id, false);
-
-            UniversalModel model = expo().getStore().findModel(id);
-            String subject = model.getSubject();
-
-            speak(subject);
+            return;
         }
 
 
-        /*
-        Intent intent = new Intent(getActivity(), ViewPlace.class);
-        intent.putExtra("namespace", expo().getNamespace());
-        intent.putExtra("folder", expo().getFolder());
-        intent.putExtra("id", id);
+        String content = model.getContent();
 
-        startActivity(intent);
-         */
+
+
+        // open url
+        if (isRemote(content)) {
+            Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(getContext(), ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", model.getContent());
+
+            startActivity(intent);
+
+            return;
+        }
+
+        // search content
+        {
+            if (content.isEmpty()) return;
+
+            Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(getContext(), ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
+
+            startActivity(intent);
+        }//search
 
     };
 
+    private boolean isRemote(String value) {
 
+        if (value.startsWith("https://")) return true;
+        if (value.startsWith("http://")) return true;
+
+        return false;
+    }
 
 
 

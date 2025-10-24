@@ -171,6 +171,7 @@ public class AbstractCell extends LinearLayout implements Cell {
     public int h() {
 
         int rht = bestTextHeight(title.getText().toString());
+
         int rhs = bestTextHeight(subject.getText().toString());
 
 

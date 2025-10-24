@@ -516,6 +516,9 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
         String content = model.getContent();
 
+
+
+        // open url
         if (isRemote(content)) {
             Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 
@@ -523,22 +526,23 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", model.getContent());
 
-
             startActivity(intent);
 
             return;
         }
 
-        Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+        // search content
+        {
+            if (content.isEmpty()) return;
 
-        Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
-        intent.putExtra("title", model.getSubject());
-        intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
+            Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 
+            Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
 
-
-        startActivity(intent);
-
+            startActivity(intent);
+        }//search
     };
 
     private boolean isRemote(String value) {
@@ -548,7 +552,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
         return false;
     }
-
 
 
 

@@ -1,5 +1,8 @@
 package universal.database.diagram;
 
+import static android.view.View.GONE;
+
+import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
@@ -192,6 +195,14 @@ public class Diagram2Network extends Fragment implements ResponsiveModel, TextTo
                 v -> {
 
 
+                    Intent intent = new Intent(getActivity(), UniversalDiagram.class);
+                    intent.putExtra("namespace", "network.xml");
+                    intent.putExtra("folder", "");
+                    intent.putExtra("title", "network");
+                    //intent.putExtra("id", id);
+
+                    startActivity(intent);
+
                 }
         );
 
@@ -327,6 +338,7 @@ public class Diagram2Network extends Fragment implements ResponsiveModel, TextTo
 
         cell.getTitle().setContentDescription(model.getId());
         cell.getTitle().setOnClickListener(editCell());
+        cell.getTitle().setVisibility(GONE);
 
         cell.getSubject().setContentDescription(model.getId());
         cell.getSubject().setOnClickListener(editCell());
