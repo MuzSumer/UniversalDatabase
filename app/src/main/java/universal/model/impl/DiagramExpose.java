@@ -141,8 +141,21 @@ public class DiagramExpose implements Diagram {
     public void scrollToTop() {
         scroll.smoothScrollTo(0, 0);
     }
+
+
+
     public void scrollBy(int x, int y) {
         scroll.smoothScrollBy(x, y);
+    }
+
+
+    public void scrollToView(View view) {
+        scroll.post(new Runnable() {
+            @Override
+            public void run() {
+                scroll.scrollTo(0, view.getTop());
+            }
+        });
     }
 
 
@@ -218,22 +231,6 @@ public class DiagramExpose implements Diagram {
             } catch (Exception e) {}
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     @SuppressLint("NotificationPermission")

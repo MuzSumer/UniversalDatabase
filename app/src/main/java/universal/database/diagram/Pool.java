@@ -8,7 +8,6 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -26,9 +25,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Locale;
 
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.report.PoolReport;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
@@ -39,7 +38,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Pool extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "pool.xml";
@@ -49,7 +48,17 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
 
+    public void submitModel(UniversalModel model) {
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    }
 
+    public void submitNewModel(UniversalModel model) {
+        expo().getStore().addModel(model);
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+        expo().scrollToEnd();
+    }
 
 
 
@@ -62,9 +71,6 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         createStore(view);
 
         registerActions(view);
-
-
-        tts = new TextToSpeech(getContext(), this);
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
@@ -134,7 +140,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                     ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                    EditorProperties editor = new EditorProperties(expo(), Pool.this, types, states, model);
                     editor.show(getChildFragmentManager(), "");
 
                     
@@ -162,10 +168,10 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                 v -> {
 
                     Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
+                    Welcome.speak(getString(R.string.report_generation));
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(getContext(), PoolReport.class);
                     intent.putExtra("namespace", namespace);
@@ -180,7 +186,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                 v -> {
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/html");
@@ -195,10 +201,6 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
     }
 
 
-    @Override
-    public void refresh() {
-
-    }
 
     public void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
 
@@ -255,7 +257,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
-                speak(model.getSubject());
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -263,7 +265,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
-                speak(model.getSubject());
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -271,7 +273,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
-                speak(model.getSubject());
+                Welcome.speak(model.getSubject());
                 //StockUpDialog dialog = new StockUpDialog(expo(), model);
                 //dialog.show(getChildFragmentManager(), "");
                 expo().redraw(true);
@@ -579,14 +581,34 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
 
+    public void scrollToView(UniversalModel model) {
+        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
+
+            View view = expo().getDiagram().getChildAt(p);
+            String id = view.getContentDescription().toString();
+
+            if (id == model.getId()) {
+                expo().scrollToView(view);
+            }
+        }
+    }
+
+    private void selectAndFocusCell(UniversalModel model) {
+
+        Welcome.speak(model.getSubject());
+
+        expo().setFocus(model.getId(), false);
+        expo().redraw(false);
+
+        scrollToView(model);
+    }
+
+
     private final View.OnClickListener cellSelect = view -> {
         String id = view.getContentDescription().toString();
-
-        expo().setFocus(id, false);
-
         UniversalModel m = expo().getStore().findModel(id);
 
-        speak(m.getSubject());
+        selectAndFocusCell(m);
 
     };
 
@@ -594,22 +616,17 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         String id = view.getContentDescription().toString();
         UniversalModel model = expo().getStore().findModel(id);
 
-        speak(model.getSubject());
-
-
 
         UniversalModel focused = expo().getSelectedModel();
 
         if (focused == null) {
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
+            selectAndFocusCell(model);
 
             return;
         }
 
         if (model.getId() != focused.getId()) {
-            expo().setFocus(model.getId(), false);
-            expo().redraw(true);
+            selectAndFocusCell(model);
 
             return;
         }
@@ -625,7 +642,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), Pool.this, types, states, model);
             editor.show(getChildFragmentManager(), "");
         }
 
@@ -639,19 +656,16 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
 
         if (!expo().getSelected().equals(id)) {
-
-            speak(model.getSubject());
-            expo().setFocus(id, false);
+            selectAndFocusCell(model);
             return;
         }
 
 
         String content = model.getContent();
-
-
+        if (content.isEmpty()) return;
 
         // open url
-        if (isRemote(content)) {
+        if (DiagramUtil.isRemote(content)) {
             Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(getContext(), ReportBrowser.class);
@@ -665,8 +679,6 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
         // search content
         {
-            if (content.isEmpty()) return;
-
             Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(getContext(), ReportBrowser.class);
@@ -678,32 +690,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
 
     };
 
-    private boolean isRemote(String value) {
-
-        if (value.startsWith("https://")) return true;
-        if (value.startsWith("http://")) return true;
-
-        return false;
-    }
 
 
 
-    TextToSpeech tts;
-    @Override
-    public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.GERMAN);
-
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Toast.makeText(getContext(), "error tts", Toast.LENGTH_LONG).show();
-            }
-
-        }
-    }
-    private void speak(String subject) {
-
-        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
-        //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
-
-    }
 }

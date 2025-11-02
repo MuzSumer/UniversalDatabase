@@ -3,21 +3,18 @@ package universal.database.diagram;
 import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
-import java.util.Locale;
-
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.diagram.network.AbstractCell;
 import universal.database.diagram.network.NetworkCell;
 import universal.database.diagram.network.NetworkLayout;
@@ -28,7 +25,7 @@ import universal.model.meta.Cell;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Network extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Network extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "network.xml";
@@ -47,8 +44,6 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
 
         createStore();
         registerActions(view);
-
-        tts = new TextToSpeech(getContext(), this);
 
 
         network = new NetworkLayout(getContext());
@@ -164,7 +159,7 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
                             if (expo().getStore().removeModel(selected.getId())) {
                                 expo().getStore().saveLocalModel(expo(), expo.getFolder());
 
-                                refresh();
+                                setFocus(null, true);
                             }
 
 
@@ -248,6 +243,31 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
         }
     }
 
+
+
+
+    public void submitModel(UniversalModel model) {
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        //expo().redraw(true);
+
+        for (int p=0; p<network.getChildCount(); p++) {
+            Cell cell = (Cell) network.getChildAt(p);
+
+            cell.redraw();
+        }
+    }
+
+    public void submitNewModel(UniversalModel model) {
+        expo().getStore().addModel(model);
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        //expo().redraw(true);
+
+        for (int p=0; p<network.getChildCount(); p++) {
+            Cell cell = (Cell) network.getChildAt(p);
+
+            cell.redraw();
+        }
+    }
 
     /* --------------------------------windvolt-------------------------------- */
 
@@ -339,7 +359,7 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
                     setFocus(id, true);
 
                     UniversalModel model = expo().getStore().findModel(id);
-                    if (model != null) speak(model.getSubject());
+                    if (model != null) Welcome.speak(model.getSubject());
 
                     return;
                 }
@@ -405,11 +425,6 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
 
     /* --------------------------------windvolt-------------------------------- */
 
-    @Override
-    public void refresh() {
-        setFocus(null, true);
-    }
-
 
     public View.OnClickListener selectCell() { return setFocus; }
     private final SetFocus setFocus = new SetFocus();
@@ -419,11 +434,12 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
         @Override
         public void onClick(View view) {
             String id = view.getContentDescription().toString();
-
-            setFocus(id, true);
-
             UniversalModel model = expo().getStore().findModel(id);
-            if (model != null) speak(model.getSubject());
+
+            Welcome.speak(model.getSubject());
+
+            expo().setFocus(model.getId(), false);
+            expo().redraw(false);
         }
     }//SetFocus
 
@@ -438,17 +454,18 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
             UniversalModel model = expo().getStore().findModel(id);
             if (model == null) return;
 
-            speak(model.getSubject());
+            if (model.getId() != focused_id) {
 
-            if (model.getId() == focused_id) {
+                Welcome.speak(model.getSubject());
 
-                EditorCell editor = new EditorCell(Network.this, expo(), model);
-                editor.show(getChildFragmentManager(), "");
+                expo().setFocus(model.getId(), false);
+                expo().redraw(false);
 
                 return;
             }
 
-            setFocus(id, true);
+            EditorCell dialog = new EditorCell(expo(), Network.this, model);
+            dialog.show(getChildFragmentManager(), "cell");
 
         }
     }
@@ -457,24 +474,4 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
     /* --------------------------------windvolt-------------------------------- */
 
 
-
-
-    TextToSpeech tts;
-    @Override
-    public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.GERMAN);
-
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Toast.makeText(getContext(), "error tts", Toast.LENGTH_LONG).show();
-            }
-
-        }
-    }
-    private void speak(String subject) {
-
-        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
-        //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
-
-    }
 }

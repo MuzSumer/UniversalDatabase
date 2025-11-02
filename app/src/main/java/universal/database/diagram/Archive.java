@@ -7,7 +7,6 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -23,9 +22,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Locale;
-
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.report.ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorFolder;
@@ -35,7 +33,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.OnInitListener {
+public class Archive extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "archive.xml";
@@ -57,8 +55,6 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
         registerActions(view);
 
 
-        tts = new TextToSpeech(getContext(), this);
-
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
@@ -79,7 +75,17 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
     }
 
 
+    public void submitModel(UniversalModel model) {
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    }
 
+    public void submitNewModel(UniversalModel model) {
+        expo().getStore().addModel(model);
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+        expo().scrollToEnd();
+    }
 
     private String body() {
 
@@ -108,7 +114,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
                     UniversalModel model = null;
 
 
-                    EditorFolder editor = new EditorFolder(expo(), model);
+                    EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
                     editor.show(getChildFragmentManager(), "");
 
                     
@@ -136,10 +142,10 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
                 v -> {
 
                     Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
+                    Welcome.speak(getString(R.string.report_generation));
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(getContext(), ArchiveReport.class);
                     intent.putExtra("namespace", namespace);
@@ -156,7 +162,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
 
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/html");
@@ -171,11 +177,6 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
         );
     }
 
-
-    @Override
-    public void refresh() {
-
-    }
 
     public void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
 
@@ -222,7 +223,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
-                speak(model.getSubject());
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -230,7 +231,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
-                speak(model.getSubject());
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -238,7 +239,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
-                speak(model.getSubject());
+                Welcome.speak(model.getSubject());
                 //StockUpDialog dialog = new StockUpDialog(expo(), model);
                 //dialog.show(getChildFragmentManager(), "");
                 expo().redraw(true);
@@ -545,7 +546,27 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
     public View.OnClickListener editCell() { return cellEdit; }
 
 
+    public void scrollToView(UniversalModel model) {
+        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
 
+            View view = expo().getDiagram().getChildAt(p);
+            String id = view.getContentDescription().toString();
+
+            if (id == model.getId()) {
+                expo().scrollToView(view);
+            }
+        }
+    }
+
+    private void selectAndFocusCell(UniversalModel model) {
+
+        Welcome.speak(model.getSubject());
+
+        expo().setFocus(model.getId(), false);
+        expo().redraw(false);
+
+        scrollToView(model);
+    }
     private final View.OnClickListener cellSelect = view -> {
         String id = view.getContentDescription().toString();
 
@@ -555,7 +576,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
 
         if (!focused) {
             UniversalModel m = expo().getStore().findModel(id);
-            speak(m.getSubject());
+            Welcome.speak(m.getSubject());
         }
 
 
@@ -565,7 +586,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
         String id = view.getContentDescription().toString();
         UniversalModel model = expo().getStore().findModel(id);
 
-        speak(model.getSubject());
+        Welcome.speak(model.getSubject());
 
 
 
@@ -587,7 +608,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
 
         if (model.getId() == focused.getId()) {
 
-            EditorFolder editor = new EditorFolder(expo(), model);
+            EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
             editor.show(getChildFragmentManager(), "");
         }
 
@@ -603,7 +624,7 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
             expo().setFocus(id, false);
             String subject = model.getSubject();
 
-            speak(subject);
+            Welcome.speak(subject);
             return;
         }
 
@@ -616,27 +637,5 @@ public class Archive extends Fragment implements ResponsiveModel, TextToSpeech.O
 
         startActivity(intent);
     };
-
-
-
-
-    TextToSpeech tts;
-    @Override
-    public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.GERMAN);
-
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Toast.makeText(getContext(), "error tts", Toast.LENGTH_LONG).show();
-            }
-
-        }
-    }
-    private void speak(String subject) {
-
-        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
-        //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
-
-    }
 
 }

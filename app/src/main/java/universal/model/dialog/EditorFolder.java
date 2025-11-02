@@ -33,6 +33,7 @@ import androidx.fragment.app.DialogFragment;
 import java.io.File;
 
 import universal.database.R;
+import universal.database.diagram.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
@@ -43,12 +44,14 @@ public class EditorFolder extends DialogFragment {
 
     Diagram diagram;
 
+    ResponsiveModel parent;
     UniversalModel model;
 
 
 
-    public EditorFolder(Diagram set_diagram, UniversalModel set_model) {
+    public EditorFolder(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
+        parent = set_parent;
         model = set_model;
     }
 
@@ -201,15 +204,15 @@ public class EditorFolder extends DialogFragment {
                 model.setDate(diagram.getStore().today());
                 model.setSymbol("1");
                 edit_symbol.setText("1");
-                diagram.getStore().addModel(model);
+
+                parent.submitNewModel(model);
+                //diagram.getStore().addModel(model);
 
 
                 UniversalModel source = diagram.getSelectedModel();
                 if (source != null) {
                     //diagram.getStore().makeTarget(source, model);
                 }
-
-                diagram.addCell(model);
             }
 
 
@@ -223,12 +226,11 @@ public class EditorFolder extends DialogFragment {
 
             model.setDate(diagram.getStore().today());
 
+            parent.submitModel(model);
 
-            diagram.getStore().saveLocalModel(diagram, "");
+            //diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+            //diagram.redraw(true);
 
-
-            // redraw diagram
-            diagram.setFocus(model.getId(), false);
         });
 
 

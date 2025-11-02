@@ -2,7 +2,6 @@ package universal.database;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -20,11 +19,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-
 import universal.model.DiagramUtil;
-import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
@@ -382,17 +377,6 @@ public class AppGuide extends AppCompatActivity {
 
         if (model.getId() == focused.getId()) {
 
-            Resources res = getApplicationContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
-            editor.show(getSupportFragmentManager(), "");
         }
 
 

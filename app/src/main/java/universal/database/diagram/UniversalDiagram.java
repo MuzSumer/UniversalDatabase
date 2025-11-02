@@ -8,7 +8,6 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -29,9 +28,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.Locale;
 
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
@@ -41,7 +40,7 @@ import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.OnInitListener {
+public class UniversalDiagram extends AppCompatActivity implements ResponsiveModel {
 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
@@ -71,9 +70,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         createStore();
         registerActions();
 
-        tts = new TextToSpeech(getApplicationContext(), this);
-
-
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
@@ -100,6 +96,19 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
     }
 
 
+
+    public void submitModel(UniversalModel model) {
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    }
+
+    public void submitNewModel(UniversalModel model) {
+        expo().getStore().addModel(model);
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+        expo().scrollToEnd();
+    }
+
     private void registerActions() {
 
 
@@ -119,7 +128,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
                     ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                    EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
                     editor.show(getSupportFragmentManager(), "");
 
 
@@ -172,7 +181,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
                 v -> {
 
                     Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/html");
@@ -506,16 +515,36 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
     public View.OnClickListener editCell() { return cellEdit; }
 
 
+    public void scrollToView(UniversalModel model) {
+        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
+
+            View view = expo().getDiagram().getChildAt(p);
+            String id = view.getContentDescription().toString();
+
+            if (id == model.getId()) {
+                expo().scrollToView(view);
+            }
+        }
+    }
+
+    private void selectAndFocusCell(UniversalModel model) {
+
+        Welcome.speak(model.getSubject());
+
+        expo().setFocus(model.getId(), false);
+        expo().redraw(false);
+
+        scrollToView(model);
+    }
 
     private final View.OnClickListener cellSelect = view -> {
         String id = view.getContentDescription().toString();
         UniversalModel model = expo().getStore().findModel(id);
 
         if (!expo().getSelected().equals(id)) {
-            speak(model.getSubject());
+            selectAndFocusCell(model);
         }
 
-        expo().setFocus(id, false);
     };
 
     private final View.OnClickListener cellEdit = view -> {
@@ -526,19 +555,13 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         UniversalModel focused = expo().getSelectedModel();
 
         if (focused == null) {
-            expo().setFocus(model.getId(), false);
-            speak(model.getSubject());
-
-            expo().redraw(false);
+            selectAndFocusCell(model);
 
             return;
         }
 
         if (model.getId() != focused.getId()) {
-            expo().setFocus(model.getId(), false);
-
-            speak(model.getSubject());
-            expo().redraw(true);
+            selectAndFocusCell(model);
 
             return;
         }
@@ -554,7 +577,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
             editor.show(getSupportFragmentManager(), "");
         }
 
@@ -567,8 +590,8 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
         if (!expo().getSelected().equals(id)) {
 
-            speak(model.getSubject());
-            expo().setFocus(id, false);
+            selectAndFocusCell(model);
+
             return;
         }
 
@@ -577,7 +600,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         if (content.isEmpty()) return;
 
         // open url
-        if (isRemote(content)) {
+        if (DiagramUtil.isRemote(content)) {
             Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
@@ -603,13 +626,6 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         }//search
     };
 
-    private boolean isRemote(String value) {
-
-        if (value.startsWith("https://")) return true;
-        if (value.startsWith("http://")) return true;
-
-        return false;
-    }
 
 
 
@@ -691,25 +707,4 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
     }
 
 
-
-
-
-    TextToSpeech tts;
-    @Override
-    public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.GERMAN);
-
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Toast.makeText(getApplicationContext(), "error tts", Toast.LENGTH_LONG).show();
-            }
-
-        }
-    }
-    private void speak(String subject) {
-
-        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
-        //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
-
-    }
 }

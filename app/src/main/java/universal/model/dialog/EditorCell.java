@@ -17,19 +17,20 @@ import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
 import universal.database.diagram.ResponsiveModel;
+import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
 public class EditorCell extends DialogFragment {
 
-    ResponsiveModel parent;
+
     Diagram diagram;
+    ResponsiveModel parent;
 
     UniversalModel model;
-    public EditorCell(ResponsiveModel set_parent, Diagram set_diagram, UniversalModel set_model) {
-
-        parent = set_parent;
+    public EditorCell(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
+        parent = set_parent;
         model = set_model;
     }
 
@@ -60,6 +61,14 @@ public class EditorCell extends DialogFragment {
         symbol_id = view.findViewById(R.id.symbol_id);
 
 
+        boolean create = model == null;
+
+        if (create) {
+            model = new DiagramModel();
+            model.setId(diagram.getStore().getNewId());
+            model.setSymbol("1");
+        }
+
 
         title.setText(model.getTitle());
         subject.setText(model.getSubject());
@@ -88,8 +97,12 @@ public class EditorCell extends DialogFragment {
             model.setSymbol(symbol_id.getText().toString());
 
 
-            diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
-            parent.refresh();
+            if (create) parent.submitNewModel(model);
+            else parent.submitModel(model);
+
+            //diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+            //diagram.redraw(true);
+
         });
 
 

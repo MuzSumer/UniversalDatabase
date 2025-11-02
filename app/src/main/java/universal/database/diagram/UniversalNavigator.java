@@ -8,8 +8,6 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
-import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -28,21 +26,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Locale;
 
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class UniversalNavigator extends AppCompatActivity implements TextToSpeech.OnInitListener {
+public class UniversalNavigator extends AppCompatActivity implements ResponsiveModel {
 
     DiagramExpose expo;
     public DiagramExpose expo() { return expo; }
@@ -76,8 +72,6 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
 
         createStore();
         registerActions();
-
-        tts = new TextToSpeech(getApplicationContext(), this);
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
@@ -125,9 +119,29 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
     }
 
+    public void submitModel(UniversalModel model) {
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    }
 
+    public void submitNewModel(UniversalModel model) {
+        expo().getStore().addModel(model);
 
+        UniversalModel source = expo().getSelectedModel();
+        if (source != null) {
+            String targets = source.getTargets();
 
+            if (targets.isEmpty()) targets = model.getId();
+            else targets += "," + model.getId();
+
+            source.setTargets(targets);
+        }
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+
+        selectAndFocusCell(model);
+        expo().redraw(true);
+    }
 
     private void registerActions() {
 
@@ -148,7 +162,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
                     ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), types, states, model);
+                    EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
                     editor.show(getSupportFragmentManager(), "");
 
 
@@ -176,22 +190,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
                 v -> {
 
 
-                    // sort
 
-                    sortSubject();
-
-                    /*
-                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    startActivity(intent);
-                     */
                 }
         );
 
@@ -201,7 +200,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
                 v -> {
 
                     Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/html");
@@ -231,56 +230,6 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
 
 
 
-    private void sortSubject() {
-        Comparator comparator = new Comparator<String>() {
-            @Override
-            public int compare(String s0, String s1) {
-                return s0.compareTo(s1);
-            }
-        };
-
-        boolean sort = true;
-
-        int loop = 0;
-        while (sort && loop<8) {
-            loop++;
-
-
-            boolean sorted = true;
-
-            for (int p=0; p<expo().getStore().size()-1; p++) {
-
-                UniversalModel m0 = expo().getStore().getModelAt(p);
-                UniversalModel m1 = expo().getStore().getModelAt(p+1);
-
-                String s0 = expo().getStore().getModelAt(p).getSubject().toUpperCase();
-                String s1 = expo().getStore().getModelAt(p+1).getSubject().toUpperCase();
-
-                if (comparator.compare(m0.getSubject(), m1.getSubject()) > 0) {
-                    Log.i("sort", s0 + "," + s1);
-
-                    sorted = false;
-                    expo().getStore().swapModel(m0, m1);
-                }
-
-            }//next
-
-
-            if (sorted) sort = false;
-        }//while
-
-
-
-        // rebuid index
-        int i = 100;
-        for (UniversalModel model : expo().getStore().getModels()) {
-            model.setId(Integer.toString(i++));
-        }
-
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-        expo().setFocus(null, false);
-    }
-
 
     private void showTargets(UniversalModel model) {
 
@@ -298,20 +247,20 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UniversalModel target = master().getStore().findModel(target_id);
+                UniversalModel master = master().getStore().findModel(target_id);
 
-                UniversalModel m = new DiagramModel();
+                if (master != null) {
+                    UniversalModel newmodel = expo().getStore().createDefaultModel("", "");
 
-                expo().getStore().copyModel(target, m);
-                m.setId(target.getId());
+                    expo().getStore().copyModel(master, newmodel);
+                    newmodel.setId(master.getId());
 
-                m.setLocation("");
-                if (!m.getTargets().isEmpty()) m.setLocation("+");
+                    expo().getStore().insertModel(position++, newmodel);
+                }
 
-                expo().getStore().insertModel(position++, m);
             }//empty
         }//list
-        model.setLocation("-");
+
     }
 
     private void hideTargets(UniversalModel model) {
@@ -324,15 +273,15 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
 
 
                 UniversalModel target = expo().getStore().findModel(target_id);
-                hideTargets(target);
+                if (target != null) {
+                    hideTargets(target);
 
-                //expo().getStore().removeModel(target_id); removes references
-                expo().getStore().getModels().remove(target);
+                    //expo().getStore().removeModel(target_id); removes references
+                    expo().getStore().getModels().remove(target);
+                }
 
             }//empty
         }//list
-
-        model.setLocation("+");
 
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
@@ -441,6 +390,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
         @SuppressLint("UseCompatLoadingForDrawables")
         @Override
+        /* copy data to view model */
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             UniversalModel model = expo().getStore().getModelAt(position);
             String id = model.getId();
@@ -643,7 +593,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
 
 
 
-    public View.OnClickListener navigateCell() { return navigateCell; }
+    public View.OnClickListener navigateCell() { return cellNavigate; }
 
     public View.OnClickListener selectCell() { return cellSelect; }
 
@@ -654,7 +604,34 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
     public View.OnClickListener editCell() { return cellEdit; }
 
 
-    private final View.OnClickListener navigateCell = v -> {
+
+    public void scrollToView(UniversalModel model) {
+        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
+
+            View view = expo().getDiagram().getChildAt(p);
+            String id = view.getContentDescription().toString();
+
+            if (id == model.getId()) {
+                expo().scrollToView(view);
+            }
+        }
+    }
+
+    private void selectAndFocusCell(UniversalModel model) {
+
+        Welcome.speak(model.getSubject());
+        //speak(model.getSubject());
+
+        expo().setFocus(model.getId(), false);
+        expo().redraw(false);
+
+        scrollToView(model);
+    }
+
+
+
+
+    private final View.OnClickListener cellNavigate = v -> {
 
         String id = v.getContentDescription().toString();
         UniversalModel model = expo().getStore().findModel(id);
@@ -662,19 +639,13 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         UniversalModel focused = expo().getSelectedModel();
 
         if (focused == null) {
-            expo().setFocus(model.getId(), false);
-            speak(model.getSubject());
-
-            expo().redraw(false);
+            selectAndFocusCell(model);
 
             return;
         }
 
         if (model.getId() != focused.getId()) {
-            expo().setFocus(model.getId(), false);
-
-            speak(model.getSubject());
-            expo().redraw(true);
+            selectAndFocusCell(model);
 
             return;
         }
@@ -695,7 +666,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         UniversalModel model = expo().getStore().findModel(id);
 
         if (!expo().getSelected().equals(id)) {
-            speak(model.getSubject());
+            Welcome.speak(model.getSubject());
         }
 
         expo().setFocus(id, false);
@@ -709,19 +680,13 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         UniversalModel focused = expo().getSelectedModel();
 
         if (focused == null) {
-            expo().setFocus(model.getId(), false);
-            speak(model.getSubject());
-
-            expo().redraw(false);
+            selectAndFocusCell(model);
 
             return;
         }
 
         if (model.getId() != focused.getId()) {
-            expo().setFocus(model.getId(), false);
-
-            speak(model.getSubject());
-            expo().redraw(true);
+            selectAndFocusCell(model);
 
             return;
         }
@@ -737,7 +702,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
             editor.show(getSupportFragmentManager(), "");
         }
 
@@ -750,8 +715,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
 
         if (!expo().getSelected().equals(id)) {
 
-            speak(model.getSubject());
-            expo().setFocus(id, false);
+            selectAndFocusCell(model);
             return;
         }
 
@@ -760,7 +724,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         if (content.isEmpty()) return;
 
         // open url
-        if (isRemote(content)) {
+        if (DiagramUtil.isRemote(content)) {
             Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
@@ -786,13 +750,9 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         }//search
     };
 
-    private boolean isRemote(String value) {
 
-        if (value.startsWith("https://")) return true;
-        if (value.startsWith("http://")) return true;
 
-        return false;
-    }
+
 
 
 
@@ -819,7 +779,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         }
 
 
-        int p0 = findPosition(expo.getSelected());
+        int p0 = findModelPosition(expo.getSelected());
 
 
         if (item.getTitle() == getString(R.string.dialog_selected_up)) {
@@ -856,7 +816,7 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         return true;
     }
 
-    public int findPosition(String id) {
+    private int findModelPosition(String id) {
         int found = -1;
 
         int p = 0;
@@ -873,26 +833,4 @@ public class UniversalNavigator extends AppCompatActivity implements TextToSpeec
         return found;
     }
 
-
-
-
-
-    TextToSpeech tts;
-    @Override
-    public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.GERMAN);
-
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Toast.makeText(getApplicationContext(), "error tts", Toast.LENGTH_LONG).show();
-            }
-
-        }
-    }
-    private void speak(String subject) {
-
-        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
-        //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
-
-    }
 }

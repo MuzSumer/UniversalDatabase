@@ -1,9 +1,11 @@
 package universal.database.diagram;
 
+import universal.model.meta.UniversalModel;
+
 public interface ResponsiveModel {
 
-    void refresh();
 
-    //void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model);
+    void submitModel(UniversalModel model);
+    void submitNewModel(UniversalModel model);
 
 }

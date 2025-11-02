@@ -6,6 +6,7 @@
 package universal.model.meta;
 
 import android.content.Context;
+import android.view.View;
 
 public interface Diagram {
 
@@ -49,12 +50,11 @@ public interface Diagram {
     void redraw(boolean full_redraw);
 
 
-
     void scrollToEnd();
     void scrollToTop();
     void scrollBy(int x, int y);
 
-
+    void scrollToView(View view);
 
     String getSelected();
     void setSelected(String id);

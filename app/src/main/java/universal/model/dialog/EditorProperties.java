@@ -33,6 +33,7 @@ import java.util.ArrayList;
 
 
 import universal.database.R;
+import universal.database.diagram.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
@@ -43,14 +44,16 @@ public class EditorProperties extends DialogFragment {
 
     Diagram diagram;
 
+    ResponsiveModel parent;
     UniversalModel model;
 
     ArrayList<String> types, states;
 
 
 
-    public EditorProperties(Diagram set_diagram, ArrayList<String> set_types, ArrayList<String> set_states, UniversalModel set_model) {
+    public EditorProperties(Diagram set_diagram, ResponsiveModel set_parent, ArrayList<String> set_types, ArrayList<String> set_states, UniversalModel set_model) {
         diagram = set_diagram;
+        parent = set_parent;
         types = set_types;
         states = set_states;
         model = set_model;
@@ -305,8 +308,8 @@ public class EditorProperties extends DialogFragment {
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
 
-                diagram.getStore().addModel(model);
-
+                //diagram.getStore().addModel(model);
+                parent.submitNewModel(model);
 
                 UniversalModel source = diagram.getSelectedModel();
                 if (source != null) {
@@ -344,14 +347,10 @@ public class EditorProperties extends DialogFragment {
                 model.setState(s);
             }
 
+            parent.submitModel(model);
+            //diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+            //diagram.redraw(true);
 
-
-
-            diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
-
-
-            // redraw diagram
-            diagram.setFocus(model.getId(), false);
         });
 
 

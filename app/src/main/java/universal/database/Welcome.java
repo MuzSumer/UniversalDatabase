@@ -2,8 +2,10 @@ package universal.database;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.MenuCompat;
@@ -14,7 +16,9 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-public class Welcome extends AppCompatActivity {
+import java.util.Locale;
+
+public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
 
     @Override
@@ -34,6 +38,9 @@ public class Welcome extends AppCompatActivity {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(navView, navController);
+
+        tts = new TextToSpeech(getApplicationContext(), this);
+
     }
 
 
@@ -83,4 +90,24 @@ public class Welcome extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }//menu
+
+
+    public static void speak(String subject) {
+        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
+        //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
+    }
+
+    static TextToSpeech tts;
+    @Override
+    public void onInit(int status) {
+        if (status == TextToSpeech.SUCCESS) {
+            int result = tts.setLanguage(Locale.GERMAN);
+
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                Toast.makeText(getApplicationContext(), "error tts", Toast.LENGTH_LONG).show();
+            }
+
+        }
+    }
+
 }
