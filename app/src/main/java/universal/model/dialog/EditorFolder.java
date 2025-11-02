@@ -14,7 +14,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -107,12 +106,7 @@ public class EditorFolder extends DialogFragment {
 
 
             TextView set_id = view.findViewById(R.id.set_id);
-
-
             TextView set_symbol = view.findViewById(R.id.set_symbol);
-
-
-
 
 
             image.setOnClickListener(new View.OnClickListener() {

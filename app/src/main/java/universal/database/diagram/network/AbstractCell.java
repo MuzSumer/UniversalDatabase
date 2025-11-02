@@ -48,8 +48,14 @@ public class AbstractCell extends LinearLayout implements Cell {
 
         setSelected(false);
 
-        setOrientation(LinearLayout.HORIZONTAL);
+        setOrientation(LinearLayout.VERTICAL);
         setPadding(4, 2, 4, 4);
+
+        navigator = new ImageView(diagram.getContext());
+        navigator.setMinimumWidth(100);
+        navigator.setMinimumHeight(100);
+        navigator.setMaxWidth(100);
+        navigator.setMaxHeight(100);
 
 
         image = new ImageView(diagram.getContext());
@@ -89,8 +95,11 @@ public class AbstractCell extends LinearLayout implements Cell {
     public ImageView getImage() { return image; }
     ImageView image;
 
+    ImageView navigator;
+    public ImageView getNavigator() { return navigator; }
 
-
+    @Override
+    public void setSpace(int value) {}
 
     public void setSelected(boolean is_selected) {
         if (is_selected) {

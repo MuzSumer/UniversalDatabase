@@ -65,7 +65,7 @@
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toStartOf="@id/control"
             app:layout_constraintTop_toTopOf="@id/control"
-            app:srcCompat="@drawable/baseline_backup_24" />
+            app:srcCompat="@drawable/i0097" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/record_search"
@@ -76,12 +76,12 @@
             android:contentDescription="@string/app_name"
             android:focusable="true"
             android:tooltipText="@string/action_analyse"
-            android:visibility="visible"
+            android:visibility="invisible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toEndOf="@id/record_share"
             app:layout_constraintTop_toTopOf="@id/control"
-            app:srcCompat="@drawable/app_progress_notification" />
+            app:srcCompat="@drawable/i0789" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/record_remove"
@@ -115,7 +115,7 @@
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/diagram_notice2"
+            android:text="@string/diagram_notice1"
             android:textColor="@color/lightblue"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"

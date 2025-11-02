@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -27,10 +28,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Locale;
 
 import universal.database.R;
-import universal.database.report.ArchiveReport;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
@@ -77,6 +78,9 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         expo().getDiagram().setLayoutManager(manager);
 
         ModelAdapter adapter = new ModelAdapter(expo().getContext());
+
+        // sort adapater ?
+
         expo().getDiagram().setAdapter(adapter);
     }
 
@@ -142,6 +146,12 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         findViewById(R.id.record_share).setOnClickListener(
                 v -> {
 
+
+                    // sort
+
+                    sortSubject();
+
+                    /*
                     Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
                     speak(getString(R.string.report_generation));
 
@@ -152,10 +162,12 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
                     intent.putExtra("namespace", namespace);
 
                     startActivity(intent);
+                     */
                 }
         );
 
 
+        //hidden
         findViewById(R.id.record_search).setOnClickListener(
                 v -> {
 
@@ -190,6 +202,55 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
 
 
+    private void sortSubject() {
+        Comparator comparator = new Comparator<String>() {
+            @Override
+            public int compare(String s0, String s1) {
+                return s0.compareTo(s1);
+            }
+        };
+
+        boolean sort = true;
+
+        int loop = 0;
+        while (sort && loop<8) {
+            loop++;
+
+
+            boolean sorted = true;
+
+            for (int p=0; p<expo().getStore().size()-1; p++) {
+
+                UniversalModel m0 = expo().getStore().getModelAt(p);
+                UniversalModel m1 = expo().getStore().getModelAt(p+1);
+
+                String s0 = expo().getStore().getModelAt(p).getSubject().toUpperCase();
+                String s1 = expo().getStore().getModelAt(p+1).getSubject().toUpperCase();
+
+                if (comparator.compare(m0.getSubject(), m1.getSubject()) > 0) {
+                    Log.i("sort", s0 + "," + s1);
+
+                    sorted = false;
+                    expo().getStore().swapModel(m0, m1);
+                }
+
+            }//next
+
+
+            if (sorted) sort = false;
+        }//while
+
+
+
+        // rebuid index
+        int i = 100;
+        for (UniversalModel model : expo().getStore().getModels()) {
+            model.setId(Integer.toString(i++));
+        }
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().setFocus(null, false);
+    }
 
 
     public void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
@@ -428,6 +489,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
         }
 
 
+
     }//ModelAdapter
 
 
@@ -512,6 +574,7 @@ public class UniversalDiagram extends AppCompatActivity implements TextToSpeech.
 
 
         String content = model.getContent();
+        if (content.isEmpty()) return;
 
         // open url
         if (isRemote(content)) {

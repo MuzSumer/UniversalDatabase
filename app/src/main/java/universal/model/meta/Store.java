@@ -52,11 +52,15 @@ public interface Store {
 
 
 
+    void copyModel(UniversalModel source, UniversalModel target);
 
     /**
      * adds a specified model
      */
     void addModel(UniversalModel model);
+
+    void insertModel(int position, UniversalModel model);
+
 
     /**
      * returns the model at position or null

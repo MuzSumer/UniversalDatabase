@@ -62,14 +62,14 @@
 
     <!-- diagram -->
     <string name="diagram_notice1">image > edit\n
-        text > select</string>
+        text > open</string>
 
     <string name="diagram_notice2">image > edit\n
-        date > load</string>
+        text  >  edit</string>
 
-    <string name="diagram_notice3">image > load</string>
+    <string name="diagram_notice3">image > browse</string>
 
-    <string name="diagram_notice4">date > edit\n
+    <string name="diagram_notice4">image > browse\n
         text > focus
         \ntext double > open</string>
 

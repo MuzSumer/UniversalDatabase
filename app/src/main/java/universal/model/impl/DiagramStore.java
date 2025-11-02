@@ -475,26 +475,18 @@ public class DiagramStore extends XMLStore implements Store {
             DocumentBuilder builder = factory.newDocumentBuilder();
 
             if (stream instanceof FileInputStream) {
-
-                // no conversion
                 build = builder.parse(stream);
-
 
             } else { // online-diagram
 
                 // conversion to byte array
                 ByteArrayOutputStream output = new ByteArrayOutputStream();
 
-                int b;
-                while ((b = stream.read()) != -1) {
-                    output.write(b);
-                }
+                int value;
+                while ((value = stream.read()) != -1) { output.write(value); }
 
                 ByteArrayInputStream input = new ByteArrayInputStream(output.toByteArray());
-
-                // build and parse
                 build = builder.parse(input);
-
             }
 
             stream.close();
@@ -618,6 +610,7 @@ public class DiagramStore extends XMLStore implements Store {
 
     private Document buildDocument() {
 
+        // DOM DocumentBuilder liefert für Menschen sehr gut lesbare outputs
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();

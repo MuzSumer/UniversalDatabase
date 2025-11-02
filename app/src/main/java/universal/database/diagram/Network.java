@@ -1,7 +1,5 @@
 package universal.database.diagram;
 
-import static android.view.View.GONE;
-
 import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
@@ -60,8 +58,12 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
         getActivity().getWindowManager().getDefaultDisplay().getRealSize(displaySize);
 
 
+
         int w = displaySize.x;
+        //w = network.getMeasuredWidth();
+
         int h = displaySize.y;
+        //h = network.getMeasuredHeight();
 
         //w = 400;
         //h = 700;
@@ -70,8 +72,11 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
 
 
 
+
         LinearLayout content = view.findViewById(R.id.network_content);
         content.addView(network);
+
+
 
 
         return view;
@@ -88,7 +93,7 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
 
-        if (expo().getStore().size() < 0) {
+        if (expo().getStore().size() < 1) {
 
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
             root.setSymbol("1");
@@ -112,7 +117,7 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
                     if (focused == null) return;
 
                     UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
-                    model.setSymbol("77");
+                    model.setSymbol("1");
 
                     String targets = focused.getTargets();
                     if (targets.isEmpty()) targets = model.getId();
@@ -162,8 +167,8 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
                                 refresh();
                             }
 
-                            focused_id = expo().getStore().getRootId();
-                            setFocus(focused_id, false);
+
+                            setFocus(null, false);
                         }
                     });
 
@@ -177,7 +182,7 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
                 v -> {
 
 
-                    Intent intent = new Intent(getActivity(), UniversalDiagram.class);
+                    Intent intent = new Intent(getActivity(), UniversalNavigator.class);
                     intent.putExtra("namespace", "network.xml");
                     intent.putExtra("folder", "");
                     intent.putExtra("title", "network");
@@ -314,13 +319,12 @@ public class Network extends Fragment implements ResponsiveModel, TextToSpeech.O
     /* --------------------------------windvolt-------------------------------- */
 
     public Cell addCell(UniversalModel model) {
-        Cell cell = new NetworkCell(expo(), model, 48, 48);
+        Cell cell = new NetworkCell(expo(), model, 64, 64);
         network.addView(cell.getView());
 
 
         cell.getTitle().setContentDescription(model.getId());
         cell.getTitle().setOnClickListener(editCell());
-        cell.getTitle().setVisibility(GONE);
 
         cell.getSubject().setContentDescription(model.getId());
         cell.getSubject().setOnClickListener(editCell());

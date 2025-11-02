@@ -90,6 +90,8 @@ public class DiagramExpose implements Diagram {
     public void setFocus(String id, boolean expand) {
         setSelected(id);
         redraw(false);
+
+        //Toast.makeText(getContext(), selected, Toast.LENGTH_SHORT).show();
     }
 
 
@@ -181,6 +183,12 @@ public class DiagramExpose implements Diagram {
         ImageView openLocation;
         public ImageView getOpenLocation() { return openLocation; }
 
+        ImageView section;
+        public ImageView getSection() { return section; }
+
+
+        TextView spacer;
+        public TextView getSpacer() { return spacer; }
 
         public UniversalModelViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -203,6 +211,11 @@ public class DiagramExpose implements Diagram {
             location = itemView.findViewById(R.id.item_location);
             openLocation = itemView.findViewById(R.id.open_location);
 
+            try {
+                section = itemView.findViewById(R.id.section);
+                spacer = itemView.findViewById(R.id.spacer);
+
+            } catch (Exception e) {}
         }
     }
 

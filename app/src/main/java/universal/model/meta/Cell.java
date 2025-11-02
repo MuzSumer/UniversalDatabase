@@ -8,9 +8,7 @@ package universal.model.meta;
 
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AbsoluteLayout;
 import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 public interface Cell {
@@ -21,6 +19,8 @@ public interface Cell {
      */
     UniversalModel getModel();
 
+    ImageView getNavigator();
+    void setSpace(int value);
     ImageView getImage();
 
     TextView getTitle();

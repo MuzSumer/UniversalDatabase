@@ -16,6 +16,7 @@ import universal.model.meta.UniversalModel;
 public class NetworkCell extends AbstractCell {
 
 
+
     public NetworkCell(Context context) {
         super(context);
     }
@@ -24,15 +25,17 @@ public class NetworkCell extends AbstractCell {
         super(diagram, model, iw, ih);
 
 
+        setOrientation(LinearLayout.VERTICAL);
         createBody();
         redraw();
+
     }
 
 
     private void createBody() {
         setSelected(false);
 
-        setOrientation(LinearLayout.VERTICAL);
+
         setPadding(4, 2, 4, 4);
 
 
@@ -50,7 +53,6 @@ public class NetworkCell extends AbstractCell {
         addView(getTitle());
         addView(getImage());
         addView(getSubject());
-
     }
 
 }

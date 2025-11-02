@@ -474,7 +474,7 @@ public class Pool extends Fragment implements ResponsiveModel, TextToSpeech.OnIn
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_with_date, parent, false));
+            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_date, parent, false));
         }
 
         @Override

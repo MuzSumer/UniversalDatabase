@@ -24,14 +24,14 @@
         <activity android:name=".report.NetworkReport" />
 
         <activity android:name=".diagram.UniversalDiagram" />
+        <activity android:name=".diagram.UniversalNavigator" />
 
         <activity android:name=".report.ReportBrowser" />
 
 
         <activity
             android:name=".Welcome"
-            android:exported="true"
-            android:label="@string/app_name">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

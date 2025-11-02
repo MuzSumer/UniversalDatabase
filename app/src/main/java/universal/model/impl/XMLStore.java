@@ -116,6 +116,23 @@ public class XMLStore {
 
     /* --------------------------------windvolt-------------------------------- */
 
+
+    public void copyModel(UniversalModel source, UniversalModel target) {
+        //target.setId(source.getId());
+        target.setSymbol(source.getSymbol());
+        target.setDate(source.getDate());
+        target.setType(source.getType());
+        target.setState(source.getState());
+        target.setTitle(source.getTitle());
+        target.setSubject(source.getSubject());
+        target.setContent(source.getContent());
+        target.setSpecs(source.getSpecs());
+        target.setTags(source.getTags());
+        target.setLocation(source.getLocation());
+        target.setCoordinates(source.getCoordinates());
+
+        target.setTargets(source.getTargets());
+    }
     public void swapModel(UniversalModel s, UniversalModel t) {
 
 
@@ -175,6 +192,10 @@ public class XMLStore {
     public void addModel(UniversalModel model) {
         store.add(model);
     }//addModel
+
+    public void insertModel(int position, UniversalModel model) {
+        store.add(position, model);
+    }
 
 
     public boolean removeModelPosition(int position) {

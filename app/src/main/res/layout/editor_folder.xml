@@ -37,14 +37,6 @@
         android:orientation="horizontal"
         android:visibility="visible">
 
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@color/ic_color_day"
-            android:visibility="gone"
-            app:srcCompat="@drawable/database_icon" />
-
         <LinearLayout
             android:id="@+id/id"
             android:layout_width="match_parent"
@@ -209,7 +201,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
-                android:text="@string/model_folder" />
+                android:text="@string/model_folder"
+                android:textColor="@color/red_pure" />
 
             <EditText
                 android:id="@+id/edit_content"
@@ -220,60 +213,7 @@
                 android:ems="8"
                 android:inputType="textUri"
                 android:text="ABCDE"
-                android:textSize="14sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/specs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:visibility="gone">
-
-            <TextView
-                android:id="@+id/record_specs"
-                android:layout_width="84dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@string/model_specs" />
-
-            <EditText
-                android:id="@+id/edit_specs"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:ems="8"
-                android:inputType="textUri"
-                android:textSize="14sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/tags"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:visibility="gone">
-
-            <TextView
-                android:id="@+id/record_tags"
-                android:layout_width="84dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@string/model_tags" />
-
-            <EditText
-                android:id="@+id/edit_tags"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:ems="8"
-                android:inputType="text"
+                android:textColor="@color/red_pure"
                 android:textSize="14sp" />
 
         </LinearLayout>

@@ -27,6 +27,7 @@
             android:adjustViewBounds="true"
             android:background="@color/ic_color_day"
             android:contentDescription="@string/model_id"
+            android:padding="2dp"
             app:srcCompat="@drawable/database_icon" />
 
         <LinearLayout
