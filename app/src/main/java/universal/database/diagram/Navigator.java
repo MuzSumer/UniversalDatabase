@@ -340,11 +340,9 @@ public class Navigator extends Fragment implements ResponsiveModel {
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             UniversalModel model = expo().getStore().getModelAt(position);
-
             DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
 
             expo().writeModelToView(mv, model);
-
             customizeModelView(mv, model);
         }
 

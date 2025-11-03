@@ -258,12 +258,9 @@ public class Archive extends Fragment implements ResponsiveModel {
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             UniversalModel model = expo().getStore().getModelAt(position);
-            String id = model.getId();
-
             DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
 
             expo().writeModelToView(mv, model);
-
             customizeModelView(mv, model);
         }
 

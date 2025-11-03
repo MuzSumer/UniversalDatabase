@@ -496,7 +496,6 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             UniversalModel model = expo().getStore().getModelAt(position);
             DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
 
-
             expo().writeModelToView(mv, model);
             customizeModelView(mv, model);
         }
