@@ -19,6 +19,7 @@
     <string name="title_tab0">Bestand</string>
     <string name="title_tab1">Archiv</string>
     <string name="title_tab2">Netzwerk</string>
+    <string name="title_tab3">Navigator</string>
 
     <string name="analyze_ok">okay</string>
     <string name="analyze_stockup">stock up</string>
@@ -67,7 +68,8 @@
     <string name="diagram_notice2">image > edit\n
         text  >  edit</string>
 
-    <string name="diagram_notice3">image > browse</string>
+    <string name="diagram_notice3">image > navigate\n
+        text    >    edit</string>
 
     <string name="diagram_notice4">image > browse\n
         text > focus

@@ -1,11 +1,9 @@
 package universal.database.diagram;
 
 import android.annotation.SuppressLint;
-import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
@@ -17,8 +15,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.content.res.AppCompatResources;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -57,7 +53,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         expo().getStore().addModel(model);
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
-        expo().scrollToEnd();
+        selectAndFocusCell(model);
     }
 
 
@@ -76,7 +72,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        ModelAdapter adapter = new ModelAdapter(expo().getContext());
+        ModelAdapter adapter = new ModelAdapter();
         expo().getDiagram().setAdapter(adapter);
 
 
@@ -202,7 +198,7 @@ public class Pool extends Fragment implements ResponsiveModel {
 
 
 
-    public void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
+    public void customizeModelView(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -214,6 +210,8 @@ public class Pool extends Fragment implements ResponsiveModel {
         mv.getLocation().setOnClickListener(wrongLocation());
         mv.getImage().setOnClickListener(editCell());
          */
+
+        mv.itemView.setOnClickListener(selectCell());
 
 
         {
@@ -245,13 +243,13 @@ public class Pool extends Fragment implements ResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
         expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
 
+        UniversalModel focused = expo().getSelectedModel();
+
+        unregisterForContextMenu(mv.getImage());
+        if (focused != null) if (model.getId() == focused.getId()) registerForContextMenu(mv.getImage());
 
         // stock up
         mv.getDate().setOnClickListener(v -> {
-
-
-
-            UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
@@ -271,6 +269,7 @@ public class Pool extends Fragment implements ResponsiveModel {
 
             if (model.getId() == focused.getId()) {
                 expo().setFocus(model.getId(), false);
+                registerForContextMenu(mv.getImage());
                 expo().redraw(true);
 
                 Welcome.speak(model.getSubject());
@@ -284,8 +283,10 @@ public class Pool extends Fragment implements ResponsiveModel {
 
     }//custom
 
-
     class ModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+        int item_layout = R.layout.diagram_item_date;
+
 
         @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
         @SuppressLint("UseCompatLoadingForDrawables")
@@ -297,186 +298,17 @@ public class Pool extends Fragment implements ResponsiveModel {
             DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
 
 
-            mv.itemView.setContentDescription(id);
-            mv.itemView.setOnClickListener(openCell());
+            expo().writeModelToView(mv, model);
 
-
-
-            ConstraintLayout layout = mv.getLayout();
-            layout.setContentDescription(id);
-
-
-            // hovering
-            /*
-            mv.getLayout().setOnFocusChangeListener(new View.OnFocusChangeListener() {
-                @Override
-                public void onFocusChange(View v, boolean hasFocus) {
-                    String id1 = v.getContentDescription().toString();
-
-                    message(id);
-                }
-            });
-
-            mv.getLayout().setOnHoverListener((view1, event) -> {
-
-                String id1 = view1.getContentDescription().toString();
-
-
-                switch (event.getAction()) {
-                    case MotionEvent.ACTION_HOVER_ENTER:
-                        message("enter " + id1);
-                        break;
-                    case MotionEvent.ACTION_HOVER_MOVE:
-                        message("move " + id1);
-                        break;
-                    case MotionEvent.ACTION_HOVER_EXIT:
-                        message("exit " + id1);
-                        break;
-                }
-                return false;
-            });
-             */
-
-
-            {
-                if (id.equals(expo().getSelected())) {
-                    mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_selected));
-                    registerForContextMenu(mv.getImage());
-                } else {
-                    mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background));
-                    unregisterForContextMenu(mv.getImage());
-                }
-            }// selection
-
-
-            {
-                if (id.equals(expo().getSelected())) {
-                    layout.post(() -> {
-                        int l = layout.getMeasuredWidth()*3/5;
-                        // select
-                        Drawable d = getContext().getDrawable(R.drawable.item_dot_green);
-                        int t = 23;
-                        DiagramUtil.setDBounds(d, 16, l, t);
-
-                        // edit
-                        Drawable e = getContext().getDrawable(R.drawable.item_dot_blue);
-                        t = 77;
-                        DiagramUtil.setDBounds(e, 16, l, t);
-
-                        // location
-                        Drawable f = getContext().getDrawable(R.drawable.item_dot_red);
-                        t = layout.getMeasuredHeight() - 23;
-                        DiagramUtil.setDBounds(f, 16, l, t);
-
-
-                        // image
-                        Drawable g = getContext().getDrawable(R.drawable.item_dot_white);
-                        l = mv.getImage().getMeasuredWidth()/2;
-                        t = mv.itemView.getMeasuredHeight()/2;
-                        DiagramUtil.setDBounds(g, 32, l, t);
-
-
-
-                        layout.getOverlay().clear();
-                        layout.getOverlay().add(d);
-                        layout.getOverlay().add(e);
-                        layout.getOverlay().add(f);
-                        //layout.getOverlay().add(g);
-                    });
-                } else {
-                    layout.post(() -> {
-                        int l = layout.getMeasuredWidth()*3/5;
-
-                        Drawable d = getContext().getDrawable(R.drawable.item_dot_yellow);
-                        int t = 23;
-
-                        DiagramUtil.setDBounds(d, 16, t, l);
-
-
-                        layout.getOverlay().clear();
-                        layout.getOverlay().add(d);
-                        //layout.getOverlay().add(e);
-                    });
-                }
-            }// overlay
-
-
-
-            {
-
-                mv.getDate().setText(model.getDate() + " \uD83D\uDCB1");
-                mv.getDate().setContentDescription(id);
-
-
-
-                try {
-                    mv.getType().setText(model.getType());
-                    mv.getState().setText(model.getState());
-                } catch (Exception e) {
-                    mv.getType().setText(model.getType());
-                    mv.getState().setText(model.getState());
-                }
-
-
-                mv.getType().setContentDescription(id);
-                mv.getState().setContentDescription(id);
-
-                //mv.getType().setOnClickListener(editCell());
-                //mv.getState().setOnClickListener(editCell());
-
-            }// date, type, state
-
-
-            {
-                mv.getTitle().setContentDescription(id);
-                mv.getTitle().setText(model.getTitle());
-
-                mv.getSubject().setContentDescription(id);
-                mv.getSubject().setText(model.getSubject());
-
-            }// title, subject
-
-
-            {
-                mv.getContent().setText(model.getContent());
-                mv.getSpecs().setText(model.getSpecs());
-                mv.getTags().setText(model.getTags());
-            }// content, specs, tags
-
-
-            {
-                mv.getOpenLocation().setContentDescription(id);
-                mv.getLocation().setContentDescription(id);
-
-                mv.getLocation().setText(model.getLocation());
-            }// location
-
-
-            {
-                mv.getImage().setContentDescription(id);
-                //expo().setImage(mv.getImage(), model.getSymbol(), getResources().getInteger(R.integer.cell_size_small));
-
-            }// image
-
-
-            customViewItem(mv, model);
-        }
-
-
-
-
-
-
-
-        Context context;
-        public ModelAdapter(Context classContext) {
-            context = classContext;
+            customizeModelView(mv, model);
         }
 
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_date, parent, false));
+            return expo().createViewHolder(
+                    LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
+            );
         }
 
         @Override

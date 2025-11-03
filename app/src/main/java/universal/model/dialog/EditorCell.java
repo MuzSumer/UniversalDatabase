@@ -15,6 +15,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
+import java.util.Random;
+
 import universal.database.R;
 import universal.database.diagram.ResponsiveModel;
 import universal.model.impl.DiagramModel;
@@ -87,7 +89,22 @@ public class EditorCell extends DialogFragment {
 
         diagram.getStore().loadScaledImage(getContext(), symbol, model.getSymbol(), 80, 80);
 
+        Button button = view.findViewById(R.id.button);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Random random = new Random();
+                int n = random.nextInt(1000);
 
+                String ns = Integer.toString(n + 1);
+
+                //set_symbol.setText(ns);
+                symbol_id.setText(ns);
+
+                //diagram.getStore().loadLocalImage(getContext(), symbol, ns);
+                diagram.getStore().loadScaledImage(getContext(), symbol, ns, 80, 80);
+            }
+        });
 
         String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
         builder.setPositiveButton(okay, (dialog, id) -> {

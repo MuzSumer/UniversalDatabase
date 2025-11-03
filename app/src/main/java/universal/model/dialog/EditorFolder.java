@@ -31,6 +31,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import java.io.File;
+import java.util.Random;
 
 import universal.database.R;
 import universal.database.diagram.ResponsiveModel;
@@ -123,6 +124,22 @@ public class EditorFolder extends DialogFragment {
 
             });
 
+            Button button = view.findViewById(R.id.button);
+            button.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Random random = new Random();
+                    int n = random.nextInt(1000);
+
+                    String ns = Integer.toString(n + 1);
+
+                    //set_symbol.setText(ns);
+                    edit_symbol.setText(ns);
+
+                    diagram.getStore().loadLocalImage(getContext(), image, ns);
+                }
+            });
+
         }// fields
 
         if (!create) {
@@ -202,8 +219,6 @@ public class EditorFolder extends DialogFragment {
                 model = new DiagramModel();
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
-                model.setSymbol("1");
-                edit_symbol.setText("1");
 
                 parent.submitNewModel(model);
                 //diagram.getStore().addModel(model);

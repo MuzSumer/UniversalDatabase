@@ -8,6 +8,7 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.view.View;
@@ -15,14 +16,15 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.io.File;
 
-
 import universal.database.R;
+import universal.model.DiagramUtil;
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
@@ -158,6 +160,169 @@ public class DiagramExpose implements Diagram {
         });
     }
 
+    @Override
+    public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+        UniversalModelViewHolder mv = (UniversalModelViewHolder) set_mv;
+
+        mv.itemView.setContentDescription(model.getId());
+
+        ConstraintLayout layout = mv.getLayout();
+        layout.setContentDescription(model.getId());
+
+        // hovering
+            /*
+            mv.getLayout().setOnFocusChangeListener(new View.OnFocusChangeListener() {
+                @Override
+                public void onFocusChange(View v, boolean hasFocus) {
+                    String id1 = v.getContentDescription().toString();
+
+                    message(id);
+                }
+            });
+
+            mv.getLayout().setOnHoverListener((view1, event) -> {
+
+                String id1 = view1.getContentDescription().toString();
+
+
+                switch (event.getAction()) {
+                    case MotionEvent.ACTION_HOVER_ENTER:
+                        message("enter " + id1);
+                        break;
+                    case MotionEvent.ACTION_HOVER_MOVE:
+                        message("move " + id1);
+                        break;
+                    case MotionEvent.ACTION_HOVER_EXIT:
+                        message("exit " + id1);
+                        break;
+                }
+                return false;
+            });
+             */
+
+
+        {
+            if (model.getId().equals(getSelected())) {
+                mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_selected));
+                //registerForContextMenu(mv.getImage());
+            } else {
+                mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background));
+                //unregisterForContextMenu(mv.getImage());
+            }
+        }// selection
+
+        {
+            if (model.getId().equals(getSelected())) {
+                layout.post(() -> {
+                    int l = layout.getMeasuredWidth()*3/5;
+                    // select
+                    Drawable d = getContext().getDrawable(R.drawable.item_dot_green);
+                    int t = 23;
+                    DiagramUtil.setDBounds(d, 16, l, t);
+
+                    // edit
+                    Drawable e = getContext().getDrawable(R.drawable.item_dot_blue);
+                    t = 77;
+                    DiagramUtil.setDBounds(e, 16, l, t);
+
+                    // location
+                    Drawable f = getContext().getDrawable(R.drawable.item_dot_red);
+                    t = layout.getMeasuredHeight() - 23;
+                    DiagramUtil.setDBounds(f, 16, l, t);
+
+
+                    // image
+                    Drawable g = getContext().getDrawable(R.drawable.item_dot_white);
+                    l = mv.getImage().getMeasuredWidth()/2;
+                    t = mv.itemView.getMeasuredHeight()/2;
+                    DiagramUtil.setDBounds(g, 32, l, t);
+
+
+
+                    layout.getOverlay().clear();
+                    layout.getOverlay().add(d);
+                    layout.getOverlay().add(e);
+                    layout.getOverlay().add(f);
+                    //layout.getOverlay().add(g);
+                });
+            } else {
+                layout.post(() -> {
+                    int l = layout.getMeasuredWidth()*3/5;
+
+                    Drawable d = getContext().getDrawable(R.drawable.item_dot_yellow);
+                    int t = 23;
+
+                    DiagramUtil.setDBounds(d, 16, t, l);
+
+
+                    layout.getOverlay().clear();
+                    layout.getOverlay().add(d);
+                    //layout.getOverlay().add(e);
+                });
+            }
+        }// overlay
+
+
+
+
+        {
+
+            mv.getDate().setText(model.getDate() + " \uD83D\uDCB1");
+            mv.getDate().setContentDescription(model.getId());
+
+
+
+            try {
+                mv.getType().setText(model.getType());
+                mv.getState().setText(model.getState());
+            } catch (Exception e) {
+                //mv.getType().setText(model.getType());
+                //mv.getState().setText(model.getState());
+            }
+
+
+            mv.getType().setContentDescription(model.getId());
+            mv.getState().setContentDescription(model.getId());
+
+            //mv.getType().setOnClickListener(editCell());
+            //mv.getState().setOnClickListener(editCell());
+
+        }// date, type, state
+
+
+        {
+            mv.getTitle().setContentDescription(model.getId());
+            mv.getTitle().setText(model.getTitle());
+
+            mv.getSubject().setContentDescription(model.getId());
+            mv.getSubject().setText(model.getSubject());
+
+        }// title, subject
+
+
+        {
+            mv.getContent().setText(model.getContent());
+            mv.getSpecs().setText(model.getSpecs());
+            mv.getTags().setText(model.getTags());
+        }// content, specs, tags
+
+
+        {
+            mv.getOpenLocation().setContentDescription(model.getId());
+            mv.getLocation().setContentDescription(model.getId());
+
+            mv.getLocation().setText(model.getLocation());
+        }// location
+
+
+        {
+            mv.getImage().setContentDescription(model.getId());
+            //expo().setImage(mv.getImage(), model.getSymbol(), getResources().getInteger(R.integer.cell_size_small));
+
+        }// image
+
+
+    }
 
 
     public RecyclerView.ViewHolder createViewHolder(View itemView) {
@@ -231,6 +396,16 @@ public class DiagramExpose implements Diagram {
             } catch (Exception e) {}
         }
     }
+
+
+    public class UniversalModelAdapter {
+        /*
+        dont move the adapter here.
+        function registerContextView is not available here.
+        customize item view not available
+         */
+    }
+
 
 
     @SuppressLint("NotificationPermission")

@@ -1,0 +1,676 @@
+package universal.database.diagram;
+
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.LayoutInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import universal.database.R;
+import universal.database.Welcome;
+import universal.database.report.ArchiveReport;
+import universal.model.dialog.EditorFolder;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramModel;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
+
+public class Navigator extends Fragment implements ResponsiveModel {
+
+
+    final static String namespace = "navigator.xml";
+
+    DiagramExpose expo;
+    public DiagramExpose expo() { return expo; }
+
+
+    DiagramExpose master;
+    public DiagramExpose master() { return master; }
+
+
+
+
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
+        View view = inflater.inflate(R.layout.tab_universal, container, false);
+
+
+        createStore(view);
+
+        registerActions(view);
+
+
+
+        LinearLayoutManager manager = new LinearLayoutManager(getActivity());
+        expo().getDiagram().setLayoutManager(manager);
+
+        ModelAdapter adapter = new ModelAdapter();
+        expo().getDiagram().setAdapter(adapter);
+
+
+        return view;
+    }
+
+
+    private void createStore(View view) {
+        expo = new DiagramExpose(getContext(), view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
+        Store store = new DiagramStore(expo(), namespace);
+        expo().createStore(store, namespace, "");
+
+        master = new DiagramExpose(getContext(), null, null);
+
+        store = new DiagramStore(master(), "network.xml");
+        master().createStore(store, "network.xml", "");
+    }
+
+
+    public void submitModel(UniversalModel model) {
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+
+        UniversalModel master = master().getStore().findModel(model.getId());
+
+        if (master != null) {
+            expo().getStore().copyModel(model, master);
+            master().getStore().saveLocalModel(master(), master().getFolder());
+        }
+    }
+
+    public void submitNewModel(UniversalModel model) {
+
+        UniversalModel home = null;
+
+        model.setId(master().getStore().getNewId());
+        expo().getStore().addModel(model);
+
+
+        UniversalModel source = expo().getSelectedModel();
+        if (source != null) {
+
+            // the source diagram parent
+            home = master().getStore().findModel(source.getId());
+
+            // add new target
+            String targets = source.getTargets();
+            if (targets.isEmpty()) targets = model.getId();
+            else targets += "," + model.getId();
+            source.setTargets(targets);
+        }
+
+        // create a new model for the source diagram
+        UniversalModel master = new DiagramModel();
+        master.setId(model.getId());
+
+        // copy the new model
+        expo().getStore().copyModel(model, master);
+        master().getStore().addModel(master);
+
+        // add new target to source diagram
+        if (home != null) {
+            String targets = home.getTargets();
+            if (targets.isEmpty()) targets = model.getId();
+            else targets += "," + model.getId();
+            home.setTargets(targets);
+        }
+
+        // save changes
+        master().getStore().saveLocalModel(master(), master().getFolder());
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+
+        if (source != null) {
+            hideTargets(source);
+            showTargets(source);
+        }
+
+        selectAndFocusCell(model);
+        expo().redraw(true);
+    }
+
+    private String body() {
+
+        String body = "<username>\n\n";
+
+        for (UniversalModel model : expo().getStore().getModels()) {
+
+            //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
+
+            body = body + "\n" + model.getSubject();
+
+
+        }
+        return body;
+    }
+
+
+    private void registerActions(View view) {
+
+        //FloatingActionButton b = view.findViewById(R.id.record_add);
+        //b.setTooltipText("test");
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> {
+
+                    UniversalModel model = new DiagramModel();
+                    model.setSymbol("1");
+                    model.setTitle("title");
+                    model.setSubject("subject");
+
+                    submitNewModel(model);
+                }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> {
+
+                    UniversalModel model = expo().getSelectedModel();
+                    if (model == null) return;
+
+                    removeChildren(model);
+
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                    master().getStore().saveLocalModel(master(), master().getFolder());
+
+                    expo().redraw(true);
+                }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> {
+
+                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    Welcome.speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(getContext(), ArchiveReport.class);
+                    intent.putExtra("namespace", namespace);
+
+                    view.getContext().startActivity(intent);
+
+                }
+        );
+
+
+        view.findViewById(R.id.record_search).setOnClickListener(
+                v -> {
+
+
+
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    intent.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(intent, "Send Email"));
+
+
+                }
+        );
+    }
+
+
+    private void removeChildren(UniversalModel model) {
+
+        String targets = model.getTargets();
+        model.setTargets("");
+
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+
+                UniversalModel target = expo().getStore().findModel(target_id);
+                removeChildren(target);
+
+
+                UniversalModel master = master().getStore().findModel(target_id);
+
+                if (master != null) {
+                    master().getStore().removeModel(target_id);
+                }
+
+                expo().getStore().removeModel(target_id);
+            }//empty
+        }//list
+
+        //UniversalModel source = expo().getStore().findSource(model.getId());
+        //if (source != null) source.setTargets("");
+
+    }
+
+
+
+
+    int more = R.drawable.navigator_more;
+    int less = R.drawable.navigator_less;
+
+    public void customizeModelView(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
+
+        /*
+        mv.getTitle().setOnClickListener(selectCell());
+        mv.getSubject().setOnClickListener(selectCell());
+        mv.getDate().setOnClickListener(editCell());
+        mv.getType().setOnClickListener(editCell());
+        mv.getState().setOnClickListener(editCell());
+        mv.getOpenLocation().setOnClickListener(openMap());
+        mv.getLocation().setOnClickListener(wrongLocation());
+        mv.getImage().setOnClickListener(editCell());
+         */
+
+        int level = modelLevel(model);
+
+        //String space = "·".repeat(2*level);
+        String space = " ".repeat(2*level);
+
+        mv.getSpacer().setText(space);
+        //mv.getSpacer().setWidth(16*level);
+
+
+        String targets = model.getTargets();
+
+        if (targets.isEmpty()) {
+            mv.getSection().setImageResource(0);
+        } else {
+
+
+            if (isExpanded(model)) mv.getSection().setImageResource(less);
+            else mv.getSection().setImageResource(more);
+
+        }
+
+        mv.getSection().setContentDescription(model.getId());
+        mv.getSection().setOnClickListener(navigateCell());
+
+
+        mv.itemView.setOnClickListener(openCell());
+
+
+        {
+            mv.getTitle().setText(model.getTitle());
+            mv.getSubject().setTooltipText(model.getContent());
+            mv.getSubject().setOnClickListener(openCell());
+
+        }//subject
+
+        {
+            mv.getTags().setTextColor(Color.GRAY);
+            //mv.getTags().setTextColor(getColor(getContext(), android.R.color.system_primary_light));
+
+            //mv.getTags().setText(model.getTags());
+        }//tags
+
+
+
+
+        // model editor
+        mv.getImage().setOnClickListener(editCell());
+        expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
+
+    }//custom
+
+
+
+    class ModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+        int item_layout = R.layout.diagram_item_section;
+
+        @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+        @SuppressLint("UseCompatLoadingForDrawables")
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+            UniversalModel model = expo().getStore().getModelAt(position);
+
+            DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
+
+            expo().writeModelToView(mv, model);
+
+            customizeModelView(mv, model);
+        }
+
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            return expo().createViewHolder(
+                    LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
+            );
+        }
+
+        @Override
+        public int getItemCount() {
+            return expo().getStore().size();
+        }
+
+
+    }//ModelAdapter
+
+
+
+
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+
+        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
+        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_down));
+    }
+
+    @Override
+    public boolean onContextItemSelected(MenuItem item) {
+
+        UniversalModel source = expo.getStore().findModel(expo.getSelected());
+        if (source == null) {
+            Toast.makeText(getContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+
+        int p0 = findPosition(expo.getSelected());
+
+
+        if (item.getTitle() == getString(R.string.dialog_selected_up)) {
+
+            int p1 = p0 - 1;
+            if (p1 < 0) { return false; }
+
+            UniversalModel older = expo.getStore().getModelAt(p1);
+            expo.getStore().swapModel(source, older);
+            expo.setSelected(older.getId());
+
+            expo.getStore().saveLocalModel(expo, expo.getFolder());
+
+            expo.redraw(true);
+            expo.setFocus(expo.getSelected(), false);
+        }
+
+        if (item.getTitle() == getString(R.string.dialog_selected_down)) {
+
+            int p1 = p0 + 1;
+            if (p1 > expo.getStore().size() - 1) { return false; }
+
+
+            UniversalModel younger = expo.getStore().getModelAt(p1);
+            expo.getStore().swapModel(source, younger);
+            expo.setSelected(younger.getId());
+
+            expo.getStore().saveLocalModel(expo, expo.getFolder());
+
+            expo.redraw(true);
+            expo.setFocus(expo.getSelected(), false);
+        }
+
+        return true;
+    }
+
+    public int findPosition(String id) {
+        int found = -1;
+
+        int p = 0;
+        for (UniversalModel model : expo.getStore().getModels()) {
+            if (model.getId().equals(id)) {
+
+                if (found < 0) { // find first
+                    found = p;
+                }
+            }
+            p++;
+        }
+
+        return found;
+    }
+
+
+
+
+
+    private void showTargets(UniversalModel model) {
+
+        int position = 0;
+
+        // find position
+        int i = 0;
+        for (UniversalModel im : expo().getStore().getModels()) {
+            if (im.getId() == model.getId()) position = i+1;
+            i++;
+        }
+
+        // add target
+        String targets = model.getTargets();
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                UniversalModel master = master().getStore().findModel(target_id);
+
+                if (master != null) {
+                    UniversalModel newmodel = new DiagramModel();
+
+                    expo().getStore().copyModel(master, newmodel);
+                    newmodel.setId(target_id);
+
+                    expo().getStore().insertModel(position++, newmodel);
+                }
+
+            }//empty
+        }//list
+
+    }
+
+    private void hideTargets(UniversalModel model) {
+        String targets = model.getTargets();
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+
+
+                UniversalModel target = expo().getStore().findModel(target_id);
+                if (target != null) {
+                    hideTargets(target);
+
+                    //expo().getStore().removeModel(target_id); removes references
+                    expo().getStore().getModels().remove(target);
+                }
+
+            }//empty
+        }//list
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    }
+
+
+
+    public View.OnClickListener navigateCell() { return cellNavigate; }
+
+    public View.OnClickListener selectCell() { return cellSelect; }
+
+
+    public View.OnClickListener openCell() { return cellOpen; }
+
+
+    public View.OnClickListener editCell() { return cellEdit; }
+
+
+
+    public void scrollToView(UniversalModel model) {
+        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
+
+            View view = expo().getDiagram().getChildAt(p);
+            String id = view.getContentDescription().toString();
+
+            if (id == model.getId()) {
+                expo().scrollToView(view);
+            }
+        }
+    }
+
+    private void selectAndFocusCell(UniversalModel model) {
+
+        Welcome.speak(model.getSubject());
+
+        expo().setFocus(model.getId(), false);
+        expo().redraw(false);
+
+        scrollToView(model);
+    }
+
+
+    private final View.OnClickListener cellNavigate = v -> {
+
+        String id = v.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
+
+        UniversalModel focused = expo().getSelectedModel();
+
+        if (focused == null) {
+            selectAndFocusCell(model);
+
+            return;
+        }
+
+        if (model.getId() != focused.getId()) {
+            selectAndFocusCell(model);
+
+            return;
+        }
+
+
+        String targets = model.getTargets();
+        if (targets.isEmpty()) return;
+
+        if (isExpanded(model)) hideTargets(model);
+        else showTargets(model);
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    };
+    private final View.OnClickListener cellSelect = view -> {
+        String id = view.getContentDescription().toString();
+
+        boolean focused = id.equals(expo().getSelected());
+
+        expo().setFocus(id, false);
+
+        if (!focused) {
+            UniversalModel m = expo().getStore().findModel(id);
+            Welcome.speak(m.getSubject());
+        }
+
+
+    };
+
+    private final View.OnClickListener cellEdit = view -> {
+        String id = view.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
+
+        Welcome.speak(model.getSubject());
+
+
+
+        UniversalModel focused = expo().getSelectedModel();
+
+        if (focused == null) {
+            expo().setFocus(model.getId(), false);
+            expo().redraw(false);
+
+            return;
+        }
+
+        if (model.getId() != focused.getId()) {
+            expo().setFocus(model.getId(), false);
+            expo().redraw(true);
+
+            return;
+        }
+
+        if (model.getId() == focused.getId()) {
+
+            EditorFolder editor = new EditorFolder(expo(), Navigator.this, model);
+            editor.show(getChildFragmentManager(), "");
+        }
+
+
+    };
+
+    private final View.OnClickListener cellOpen = view -> {
+        String id = view.getContentDescription().toString();
+        UniversalModel model = expo().getStore().findModel(id);
+
+        if (!expo().getSelected().equals(id)) {
+
+            expo().setFocus(id, false);
+            String subject = model.getSubject();
+
+            Welcome.speak(subject);
+            return;
+        }
+
+
+        Intent intent = new Intent(getActivity(), UniversalDiagram.class);
+        intent.putExtra("namespace", "model.xml");
+        intent.putExtra("folder", model.getContent());
+        intent.putExtra("title", model.getSubject());
+        //intent.putExtra("id", id);
+
+        startActivity(intent);
+    };
+
+
+    private boolean isExpanded(UniversalModel model) {
+
+        String targets = model.getTargets();
+
+        if (targets.isEmpty()) return false;
+
+        boolean expanded = true;
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                UniversalModel target = expo().getStore().findModel(target_id);
+
+                if (target == null) expanded = false;
+            }//empty
+        }//list
+
+        return expanded;
+    }
+
+    private int modelLevel(UniversalModel model) {
+        int level = 0;
+
+        UniversalModel source = expo().getStore().findSource(model.getId());
+
+        while (source != null) {
+            level++;
+            source = expo().getStore().findSource(source.getId());
+        }
+
+        return level;
+    }
+}

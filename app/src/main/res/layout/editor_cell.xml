@@ -30,6 +30,15 @@
         app:layout_constraintTop_toBottomOf="@+id/model_title"
         app:srcCompat="@drawable/actn010" />
 
+    <Button
+        android:id="@+id/button"
+        android:layout_width="32dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/model_symbol" />
+
     <EditText
         android:id="@+id/symbol_id"
         android:layout_width="wrap_content"

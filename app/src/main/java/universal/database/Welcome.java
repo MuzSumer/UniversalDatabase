@@ -32,7 +32,8 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
         AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_tab0,
                 R.id.nav_tab1,
-                R.id.nav_tab2)
+                R.id.nav_tab2,
+                R.id.nav_tab3)
                 .build();
 
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);

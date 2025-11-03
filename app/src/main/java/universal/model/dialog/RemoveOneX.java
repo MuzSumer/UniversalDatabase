@@ -20,7 +20,6 @@ import androidx.fragment.app.DialogFragment;
 import java.io.File;
 import java.util.ArrayList;
 
-
 import universal.database.R;
 import universal.model.meta.Command;
 import universal.model.meta.UniversalModel;

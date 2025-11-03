@@ -114,6 +114,7 @@
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:text="@string/diagram_notice1"
             android:textColor="@color/lightblue"
             android:textSize="12sp"

@@ -30,7 +30,7 @@ import androidx.fragment.app.DialogFragment;
 
 import java.io.File;
 import java.util.ArrayList;
-
+import java.util.Random;
 
 import universal.database.R;
 import universal.database.diagram.ResponsiveModel;
@@ -198,15 +198,26 @@ public class EditorProperties extends DialogFragment {
 
 
 
-            image.setOnClickListener(new View.OnClickListener() {
+            image.setOnClickListener(v -> {
 
+                EditorSymbol d = new EditorSymbol(diagram, edit_symbol, image);
+                d.show(getChildFragmentManager(), "");
+            });
+
+            Button button = view.findViewById(R.id.button);
+            button.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    Random random = new Random();
+                    int n = random.nextInt(1000);
 
-                    EditorSymbol d = new EditorSymbol(diagram, edit_symbol, image);
-                    d.show(getChildFragmentManager(), "");
+                    String ns = Integer.toString(n + 1);
+
+                    //set_symbol.setText(ns);
+                    edit_symbol.setText(ns);
+
+                    diagram.getStore().loadLocalImage(getContext(), image, ns);
                 }
-
             });
 
         }// fields

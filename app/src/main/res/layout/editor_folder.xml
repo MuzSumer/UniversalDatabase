@@ -177,6 +177,12 @@
                 android:background="@color/ic_color_day"
                 app:srcCompat="@drawable/database_icon" />
 
+            <Button
+                android:id="@+id/button"
+                android:layout_width="32dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp" />
+
 
         </LinearLayout>
 

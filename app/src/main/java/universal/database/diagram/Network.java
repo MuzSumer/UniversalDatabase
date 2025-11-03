@@ -131,8 +131,6 @@ public class Network extends Fragment implements ResponsiveModel {
         view.findViewById(R.id.record_remove).setOnClickListener(
                 v -> {
 
-                    expo().getStore().close();
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
                     AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
@@ -150,20 +148,14 @@ public class Network extends Fragment implements ResponsiveModel {
                         dialog.dismiss();
 
                         UniversalModel selected = expo().getStore().findModel(focused_id);
+
                         if (selected != null) {
                             collapseTargets(selected, null);
 
                             /*
                             TODO entwurf
                              */
-                            if (expo().getStore().removeModel(selected.getId())) {
-                                expo().getStore().saveLocalModel(expo(), expo.getFolder());
-
-                                setFocus(null, true);
-                            }
-
-
-                            setFocus(null, false);
+                            removeChildren(selected);
                         }
                     });
 
@@ -189,6 +181,31 @@ public class Network extends Fragment implements ResponsiveModel {
         );
 
     }
+
+    private void removeChildren(UniversalModel model) {
+
+        String targets = model.getTargets();
+        model.setTargets("");
+
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+
+                UniversalModel target = expo().getStore().findModel(target_id);
+                removeChildren(target);
+
+
+                expo().getStore().removeModel(target_id);
+            }//empty
+        }//list
+
+        //UniversalModel source = expo().getStore().findSource(model.getId());
+        //if (source != null) source.setTargets("");
+
+    }
+
 
 
     public void setFocus(String id, boolean expand) {
@@ -472,6 +489,7 @@ public class Network extends Fragment implements ResponsiveModel {
 
 
     /* --------------------------------windvolt-------------------------------- */
+
 
 
 }
