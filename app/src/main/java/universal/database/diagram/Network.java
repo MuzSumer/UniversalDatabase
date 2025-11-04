@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
@@ -284,6 +285,11 @@ public class Network extends Fragment implements ResponsiveModel {
 
             cell.redraw();
         }
+    }
+
+    @Override
+    public void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model) {
+
     }
 
     /* --------------------------------windvolt-------------------------------- */

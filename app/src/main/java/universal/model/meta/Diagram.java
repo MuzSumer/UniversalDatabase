@@ -8,8 +8,6 @@ package universal.model.meta;
 import android.content.Context;
 import android.view.View;
 
-import androidx.recyclerview.widget.RecyclerView;
-
 public interface Diagram {
 
     Context getContext();
@@ -58,7 +56,6 @@ public interface Diagram {
 
     void scrollToView(View view);
 
-    void writeModelToView(RecyclerView.ViewHolder mv, UniversalModel model);
 
     String getSelected();
     void setSelected(String id);

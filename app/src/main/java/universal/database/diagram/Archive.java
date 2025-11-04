@@ -1,9 +1,7 @@
 package universal.database.diagram;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -13,7 +11,6 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -54,9 +51,8 @@ public class Archive extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        ModelAdapter adapter = new ModelAdapter();
+        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(Archive.this, R.layout.diagram_item);
         expo().getDiagram().setAdapter(adapter);
-
 
         return view;
     }
@@ -173,7 +169,9 @@ public class Archive extends Fragment implements ResponsiveModel {
     }
 
 
-    public void customizeModelView(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -247,42 +245,6 @@ public class Archive extends Fragment implements ResponsiveModel {
 
     }//custom
 
-
-
-    class ModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-
-        int item_layout = R.layout.diagram_item;
-
-        @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-        @SuppressLint("UseCompatLoadingForDrawables")
-        @Override
-        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            UniversalModel model = expo().getStore().getModelAt(position);
-            DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
-
-            expo().writeModelToView(mv, model);
-            customizeModelView(mv, model);
-        }
-
-
-        public ModelAdapter() {
-        }
-
-        @NonNull
-        @Override
-        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createModelView(
-                    LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
-            );
-        }
-
-        @Override
-        public int getItemCount() {
-            return expo().getStore().size();
-        }
-
-
-    }//ModelAdapter
 
 
 

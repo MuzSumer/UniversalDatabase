@@ -1,15 +1,9 @@
 package universal.database;
 
-import android.annotation.SuppressLint;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -50,7 +44,7 @@ public class AppGuide extends AppCompatActivity {
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        ModelAdapter adapter = new ModelAdapter();
+        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(null, R.layout.diagram_item_content);
         expo().getDiagram().setAdapter(adapter);
 
     }
@@ -59,6 +53,7 @@ public class AppGuide extends AppCompatActivity {
 
     private void addGuideTopic(String title, String subject, String content) {
         UniversalModel model = expo().getStore().createDefaultModel(title, subject);
+        model.setSymbol("1");
         model.setContent(content);
     }
 
@@ -91,7 +86,7 @@ public class AppGuide extends AppCompatActivity {
     }
 
 
-    public void customizeModelView(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -104,6 +99,7 @@ public class AppGuide extends AppCompatActivity {
         mv.getImage().setOnClickListener(editCell());
          */
 
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
 
         {
             mv.getSubject().setTooltipText(model.getContent());
@@ -125,35 +121,6 @@ public class AppGuide extends AppCompatActivity {
         expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
 
     }//custom
-
-    class ModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-
-        @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-        @SuppressLint("UseCompatLoadingForDrawables")
-        @Override
-        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            UniversalModel model = expo().getStore().getModelAt(position);
-            DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
-
-            expo().writeModelToView(mv, model);
-            customizeModelView(mv, model);
-        }
-
-        @NonNull
-        @Override
-        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createModelView(LayoutInflater.from(expo().getContext()).inflate(R.layout.diagram_item_content, parent, false));
-        }
-
-        @Override
-        public int getItemCount() {
-            return expo().getStore().size();
-        }
-
-
-    }//ModelAdapter
-
-
 
 
 
