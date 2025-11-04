@@ -26,5 +26,5 @@
         android:id="@+id/nav_tab3"
         android:name="universal.database.diagram.Navigator"
         android:label="@string/title_tab3"
-        tools:layout="@layout/tab_universal" />
+        tools:layout="@layout/tab3_navigator" />
 </navigation>

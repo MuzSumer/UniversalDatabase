@@ -29,7 +29,7 @@
             android:background="@color/ic_color_day"
             android:contentDescription="@string/model_id"
             android:padding="2dp"
-            app:srcCompat="@drawable/database_icon" />
+            app:srcCompat="@drawable/ic_app_icon" />
 
         <LinearLayout
             android:id="@+id/model"

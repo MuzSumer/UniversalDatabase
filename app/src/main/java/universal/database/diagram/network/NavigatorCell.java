@@ -62,8 +62,8 @@ public class NavigatorCell extends AbstractCell {
         addView(spacer);
 
 
-        int more = R.drawable.actn113;
-        int less = R.drawable.actn114;
+        int more = android.R.drawable.ic_media_play;
+        int less = android.R.drawable.ic_media_pause;
 
 
         getNavigator().setBackgroundResource(more);

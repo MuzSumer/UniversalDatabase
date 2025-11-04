@@ -133,12 +133,7 @@ public class DiagramExpose implements Diagram {
 
 
     public void scrollToEnd() {
-        scroll.post(new Runnable() {
-            @Override
-            public void run() {
-                scroll.smoothScrollTo(0, diagram.getMeasuredHeight());
-            }
-        });
+        scroll.post(() -> scroll.smoothScrollTo(0, diagram.getMeasuredHeight()));
     }
     public void scrollToTop() {
         scroll.smoothScrollTo(0, 0);
@@ -152,12 +147,7 @@ public class DiagramExpose implements Diagram {
 
 
     public void scrollToView(View view) {
-        scroll.post(new Runnable() {
-            @Override
-            public void run() {
-                scroll.scrollTo(0, view.getTop());
-            }
-        });
+        scroll.post(() -> scroll.scrollTo(0, view.getTop()));
     }
 
     @Override
@@ -170,7 +160,7 @@ public class DiagramExpose implements Diagram {
         layout.setContentDescription(model.getId());
 
         // hovering
-            /*
+        /*
             mv.getLayout().setOnFocusChangeListener(new View.OnFocusChangeListener() {
                 @Override
                 public void onFocusChange(View v, boolean hasFocus) {
@@ -216,47 +206,48 @@ public class DiagramExpose implements Diagram {
                 layout.post(() -> {
                     int l = layout.getMeasuredWidth()*3/5;
                     // select
-                    Drawable d = getContext().getDrawable(R.drawable.item_dot_green);
+                    Drawable green = getContext().getDrawable(R.drawable.item_dot_green);
                     int t = 23;
-                    DiagramUtil.setDBounds(d, 16, l, t);
+                    DiagramUtil.setDBounds(green, 16, l, t);
 
                     // edit
-                    Drawable e = getContext().getDrawable(R.drawable.item_dot_blue);
+                    Drawable blue = getContext().getDrawable(R.drawable.item_dot_blue);
                     t = 77;
-                    DiagramUtil.setDBounds(e, 16, l, t);
+                    int il = mv.getImage().getRight() + 16;
+                    DiagramUtil.setDBounds(blue, 16, il, t);
 
                     // location
-                    Drawable f = getContext().getDrawable(R.drawable.item_dot_red);
+                    Drawable red = getContext().getDrawable(R.drawable.item_dot_red);
                     t = layout.getMeasuredHeight() - 23;
-                    DiagramUtil.setDBounds(f, 16, l, t);
+                    DiagramUtil.setDBounds(red, 16, l, t);
 
 
                     // image
-                    Drawable g = getContext().getDrawable(R.drawable.item_dot_white);
+                    Drawable white = getContext().getDrawable(R.drawable.item_dot_white);
                     l = mv.getImage().getMeasuredWidth()/2;
                     t = mv.itemView.getMeasuredHeight()/2;
-                    DiagramUtil.setDBounds(g, 32, l, t);
+                    DiagramUtil.setDBounds(white, 32, l, t);
 
 
 
                     layout.getOverlay().clear();
-                    layout.getOverlay().add(d);
-                    layout.getOverlay().add(e);
-                    layout.getOverlay().add(f);
+                    layout.getOverlay().add(green);
+                    layout.getOverlay().add(blue);
+                    layout.getOverlay().add(red);
                     //layout.getOverlay().add(g);
                 });
             } else {
                 layout.post(() -> {
                     int l = layout.getMeasuredWidth()*3/5;
 
-                    Drawable d = getContext().getDrawable(R.drawable.item_dot_yellow);
+                    Drawable yellow = getContext().getDrawable(R.drawable.item_dot_yellow);
                     int t = 23;
 
-                    DiagramUtil.setDBounds(d, 16, t, l);
+                    DiagramUtil.setDBounds(yellow, 16, t, l);
 
 
                     layout.getOverlay().clear();
-                    layout.getOverlay().add(d);
+                    layout.getOverlay().add(yellow);
                     //layout.getOverlay().add(e);
                 });
             }
@@ -325,7 +316,7 @@ public class DiagramExpose implements Diagram {
     }
 
 
-    public RecyclerView.ViewHolder createViewHolder(View itemView) {
+    public RecyclerView.ViewHolder createModelView(View itemView) {
         return new UniversalModelViewHolder(itemView);
     }
 
@@ -432,7 +423,7 @@ public class DiagramExpose implements Diagram {
     public void setImage(ImageView image, String image_path, int size) {
 
         if (image_path.isEmpty()) {
-            image.setImageDrawable(getContext().getDrawable(R.drawable.database_icon));
+            image.setImageDrawable(getContext().getDrawable(R.drawable.ic_app_icon));
             return;
         }
 

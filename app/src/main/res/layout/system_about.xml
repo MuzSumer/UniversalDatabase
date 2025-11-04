@@ -34,7 +34,7 @@
         android:layout_width="128dp"
         android:layout_height="128dp"
         android:layout_marginBottom="32dp"
-        android:src="@drawable/database_icon"
+        android:src="@drawable/ic_app_icon"
         app:layout_constraintBottom_toTopOf="@+id/textView2"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

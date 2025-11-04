@@ -1,9 +1,7 @@
 package universal.database;
 
 import android.annotation.SuppressLint;
-import android.content.Context;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,12 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.content.res.AppCompatResources;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import universal.model.DiagramUtil;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Store;
@@ -55,7 +50,7 @@ public class AppGuide extends AppCompatActivity {
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        ModelAdapter adapter = new ModelAdapter(expo().getContext());
+        ModelAdapter adapter = new ModelAdapter();
         expo().getDiagram().setAdapter(adapter);
 
     }
@@ -96,7 +91,7 @@ public class AppGuide extends AppCompatActivity {
     }
 
 
-    public void customViewItem(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
+    public void customizeModelView(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -138,191 +133,16 @@ public class AppGuide extends AppCompatActivity {
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             UniversalModel model = expo().getStore().getModelAt(position);
-            String id = model.getId();
-
             DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
 
-
-            mv.itemView.setContentDescription(id);
-            mv.itemView.setOnClickListener(openCell());
-
-
-
-            ConstraintLayout layout = mv.getLayout();
-            layout.setContentDescription(id);
-
-
-            // hovering
-            /*
-            mv.getLayout().setOnFocusChangeListener(new View.OnFocusChangeListener() {
-                @Override
-                public void onFocusChange(View v, boolean hasFocus) {
-                    String id1 = v.getContentDescription().toString();
-
-                    message(id);
-                }
-            });
-
-            mv.getLayout().setOnHoverListener((view1, event) -> {
-
-                String id1 = view1.getContentDescription().toString();
-
-
-                switch (event.getAction()) {
-                    case MotionEvent.ACTION_HOVER_ENTER:
-                        message("enter " + id1);
-                        break;
-                    case MotionEvent.ACTION_HOVER_MOVE:
-                        message("move " + id1);
-                        break;
-                    case MotionEvent.ACTION_HOVER_EXIT:
-                        message("exit " + id1);
-                        break;
-                }
-                return false;
-            });
-             */
-
-
-            {
-                if (id.equals(expo().getSelected())) {
-                    mv.itemView.setBackground(AppCompatResources.getDrawable(getApplicationContext(), R.drawable.app_rbox_selected));
-                    registerForContextMenu(mv.getImage());
-                } else {
-                    mv.itemView.setBackground(AppCompatResources.getDrawable(getApplicationContext(), R.drawable.app_rbox_background));
-                    unregisterForContextMenu(mv.getImage());
-                }
-            }// selection
-
-
-            {
-                if (id.equals(expo().getSelected())) {
-                    layout.post(() -> {
-                        int l = layout.getMeasuredWidth()*3/5;
-                        // select
-                        Drawable d = getApplicationContext().getDrawable(R.drawable.item_dot_green);
-                        int t = 23;
-                        DiagramUtil.setDBounds(d, 16, l, t);
-
-                        // edit
-                        Drawable e = getApplicationContext().getDrawable(R.drawable.item_dot_blue);
-                        t = 77;
-                        DiagramUtil.setDBounds(e, 16, l, t);
-
-                        // location
-                        Drawable f = getApplicationContext().getDrawable(R.drawable.item_dot_red);
-                        t = layout.getMeasuredHeight() - 23;
-                        DiagramUtil.setDBounds(f, 16, l, t);
-
-
-                        // image
-                        Drawable g = getApplicationContext().getDrawable(R.drawable.item_dot_white);
-                        l = mv.getImage().getMeasuredWidth()/2;
-                        t = mv.itemView.getMeasuredHeight()/2;
-                        DiagramUtil.setDBounds(g, 32, l, t);
-
-
-
-                        layout.getOverlay().clear();
-                        layout.getOverlay().add(d);
-                        layout.getOverlay().add(e);
-                        layout.getOverlay().add(f);
-                        //layout.getOverlay().add(g);
-                    });
-                } else {
-                    layout.post(() -> {
-                        int l = layout.getMeasuredWidth()*3/5;
-
-                        Drawable d = getApplicationContext().getDrawable(R.drawable.item_dot_yellow);
-                        int t = 23;
-
-                        DiagramUtil.setDBounds(d, 16, t, l);
-
-
-                        layout.getOverlay().clear();
-                        layout.getOverlay().add(d);
-                        //layout.getOverlay().add(e);
-                    });
-                }
-            }// overlay
-
-
-
-            {
-
-                mv.getDate().setText(model.getDate() + " \uD83D\uDCB1");
-                mv.getDate().setContentDescription(id);
-
-
-
-                try {
-                    mv.getType().setText(model.getType());
-                    mv.getState().setText(model.getState());
-                } catch (Exception e) {
-                    mv.getType().setText(model.getType());
-                    mv.getState().setText(model.getState());
-                }
-
-
-                mv.getType().setContentDescription(id);
-                mv.getState().setContentDescription(id);
-
-                //mv.getType().setOnClickListener(editCell());
-                //mv.getState().setOnClickListener(editCell());
-
-            }// date, type, state
-
-
-            {
-                mv.getTitle().setContentDescription(id);
-                mv.getTitle().setText(model.getTitle());
-
-                mv.getSubject().setContentDescription(id);
-                mv.getSubject().setText(model.getSubject());
-
-            }// title, subject
-
-
-            {
-                mv.getContent().setText(model.getContent());
-                mv.getSpecs().setText(model.getSpecs());
-                mv.getTags().setText(model.getTags());
-            }// content, specs, tags
-
-
-            {
-                mv.getOpenLocation().setContentDescription(id);
-                mv.getLocation().setContentDescription(id);
-
-                mv.getLocation().setText(model.getLocation());
-            }// location
-
-
-            {
-                mv.getImage().setContentDescription(id);
-                //expo().setImage(mv.getImage(), model.getSymbol(), getResources().getInteger(R.integer.cell_size_small));
-
-            }// image
-
-
-            customViewItem(mv, model);
-        }
-
-
-
-
-
-
-
-        Context context;
-        public ModelAdapter(Context classContext) {
-            context = classContext;
+            expo().writeModelToView(mv, model);
+            customizeModelView(mv, model);
         }
 
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(LayoutInflater.from(context).inflate(R.layout.diagram_item_content, parent, false));
+            return expo().createModelView(LayoutInflater.from(expo().getContext()).inflate(R.layout.diagram_item_content, parent, false));
         }
 
         @Override

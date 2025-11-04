@@ -49,7 +49,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab_universal);
+        setContentView(R.layout.tab3_navigator_action);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -323,7 +323,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(
+            return expo().createModelView(
                     LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
             );
         }

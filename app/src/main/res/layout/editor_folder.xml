@@ -175,7 +175,7 @@
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:background="@color/ic_color_day"
-                app:srcCompat="@drawable/database_icon" />
+                app:srcCompat="@drawable/ic_app_icon" />
 
             <Button
                 android:id="@+id/button"

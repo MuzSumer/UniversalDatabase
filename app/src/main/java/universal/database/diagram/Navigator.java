@@ -2,6 +2,7 @@ package universal.database.diagram;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -18,10 +19,13 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import universal.database.R;
 import universal.database.Welcome;
 import universal.database.report.ArchiveReport;
-import universal.model.dialog.EditorFolder;
+import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
@@ -45,7 +49,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.tab_universal, container, false);
+        View view = inflater.inflate(R.layout.tab3_navigator, container, false);
 
 
         createStore(view);
@@ -262,8 +266,8 @@ public class Navigator extends Fragment implements ResponsiveModel {
 
 
 
-    int more = R.drawable.navigator_more;
-    int less = R.drawable.navigator_less;
+    int more = android.R.drawable.ic_media_play;
+    int less = android.R.drawable.ic_media_previous;
 
     public void customizeModelView(DiagramExpose.UniversalModelViewHolder mv, UniversalModel model) {
 
@@ -350,7 +354,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(
+            return expo().createModelView(
                     LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
             );
         }
@@ -608,7 +612,16 @@ public class Navigator extends Fragment implements ResponsiveModel {
 
         if (model.getId() == focused.getId()) {
 
-            EditorFolder editor = new EditorFolder(expo(), Navigator.this, model);
+            Resources res = getContext().getResources();
+
+            String[] array_type = res.getStringArray(R.array.type_speak);
+            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+            String[] array_state = res.getStringArray(R.array.state);
+            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+            EditorProperties editor = new EditorProperties(expo(), Navigator.this, types, states, model);
             editor.show(getChildFragmentManager(), "");
         }
 

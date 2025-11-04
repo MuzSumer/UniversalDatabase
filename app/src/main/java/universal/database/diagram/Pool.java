@@ -302,7 +302,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(
+            return expo().createModelView(
                     LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
             );
         }

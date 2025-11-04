@@ -32,7 +32,7 @@
             android:id="@+id/section"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            app:srcCompat="@drawable/actn113" />
+            app:srcCompat="@android:drawable/ic_media_play" />
 
         <ImageView
             android:id="@+id/item_image"
@@ -44,7 +44,7 @@
             android:background="@color/ic_color_day"
             android:contentDescription="@string/model_id"
             android:padding="2dp"
-            app:srcCompat="@drawable/database_icon" />
+            app:srcCompat="@drawable/ic_app_icon" />
 
         <LinearLayout
             android:id="@+id/model"

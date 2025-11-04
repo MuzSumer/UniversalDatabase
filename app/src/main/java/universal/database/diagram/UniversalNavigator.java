@@ -120,7 +120,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab_universal);
+        setContentView(R.layout.tab3_navigator_action);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -157,6 +157,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
         if (expo().getStore().size() < 0) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
+            model.setSymbol("1");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
 
@@ -380,8 +381,8 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
 
 
-    int more = R.drawable.navigator_more;
-    int less = R.drawable.navigator_less;
+    int more = android.R.drawable.ic_media_play;
+    int less = android.R.drawable.ic_media_previous;
 
 
     private boolean isExpanded(UniversalModel model) {
@@ -506,7 +507,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return expo().createViewHolder(
+            return expo().createModelView(
                     LayoutInflater.from(expo().getContext()).inflate(item_layout, parent, false)
             );
         }
