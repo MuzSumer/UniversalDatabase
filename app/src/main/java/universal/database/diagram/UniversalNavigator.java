@@ -257,7 +257,37 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
                     UniversalModel model = expo().getSelectedModel();
                     if (model == null) return;
 
+
                     removeChildren(model);
+
+                    UniversalModel source = expo().getStore().findSource(model.getId());
+                    if (source != null) {
+                        String targets = source.getTargets();
+
+                        String[] list = targets.split(",");
+                        targets = "";
+
+                        for (String target_id : list) {
+                            if (!target_id.isEmpty()) {
+                                if (target_id.equals(model.getId())) {
+                                    if (targets.isEmpty()) targets = target_id;
+                                    else targets += "," + target_id;
+                                }
+                            }//empty
+                        }//list
+
+                        source.setTargets(targets);
+
+                        UniversalModel master = master().getStore().findModel(source.getId());
+                        if (master != null) master.setTargets(targets);
+                    }
+                    if (!model.getId().equals(expo().getStore().getRootId())) {
+                        expo().getStore().removeModel(model.getId());
+                        master().getStore().removeModel(model.getId());
+                    }
+
+
+
 
                     expo().getStore().saveLocalModel(expo(), expo().getFolder());
                     master().getStore().saveLocalModel(master(), master().getFolder());

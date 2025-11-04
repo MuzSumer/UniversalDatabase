@@ -89,6 +89,8 @@ public class Network extends Fragment implements ResponsiveModel {
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
 
+        //expo().getStore().close();
+
         if (expo().getStore().size() < 1) {
 
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");

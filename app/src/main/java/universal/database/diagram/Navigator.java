@@ -71,10 +71,25 @@ public class Navigator extends Fragment implements ResponsiveModel {
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
 
+        expo().getStore().close();
+
         master = new DiagramExpose(getContext(), null, null);
 
         store = new DiagramStore(master(), "network.xml");
         master().createStore(store, "network.xml", "");
+
+        UniversalModel master = master().getStore().findModel(expo().getStore().getRootId());
+
+        if (master != null) {
+            UniversalModel root = new DiagramModel();
+
+            expo().getStore().copyModel(master, root);
+            root.setId(master.getId());
+
+            expo().getStore().addModel(root);
+        }
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
     }
 
 
@@ -180,6 +195,33 @@ public class Navigator extends Fragment implements ResponsiveModel {
                     if (model == null) return;
 
                     removeChildren(model);
+
+                    UniversalModel source = expo().getStore().findSource(model.getId());
+                    if (source != null) {
+                        String targets = source.getTargets();
+
+                        String[] list = targets.split(",");
+                        targets = "";
+
+                        for (String target_id : list) {
+                            if (!target_id.isEmpty()) {
+                                if (target_id.equals(model.getId())) {
+                                    if (targets.isEmpty()) targets = target_id;
+                                    else targets += "," + target_id;
+                                }
+                            }//empty
+                        }//list
+
+                        source.setTargets(targets);
+
+                        UniversalModel master = master().getStore().findModel(source.getId());
+                        if (master != null) master.setTargets(targets);
+                    }
+                    if (!model.getId().equals(expo().getStore().getRootId())) {
+                        expo().getStore().removeModel(model.getId());
+                        master().getStore().removeModel(model.getId());
+                    }
+
 
                     expo().getStore().saveLocalModel(expo(), expo().getFolder());
                     master().getStore().saveLocalModel(master(), master().getFolder());
