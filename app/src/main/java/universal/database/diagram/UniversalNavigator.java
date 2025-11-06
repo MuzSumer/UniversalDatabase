@@ -135,7 +135,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(UniversalNavigator.this, R.layout.diagram_item_section);
+        RecyclerView.Adapter adapter = expo().createModelAdapter(UniversalNavigator.this, R.layout.diagram_item_section);
         expo().getDiagram().setAdapter(adapter);
 
     }
@@ -510,7 +510,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             String id = view.getContentDescription().toString();
 
             if (id == model.getId()) {
-                expo().scrollToView(view);
+                //expo().scrollToView(view);
             }
         }
     }

@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "universal.database"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "universal.database"
         minSdk = 26
         targetSdk = 35
-        versionCode = 110
-        versionName = "1.1"
+        versionCode = 111
+        versionName = "1.11"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

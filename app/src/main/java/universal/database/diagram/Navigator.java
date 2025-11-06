@@ -64,7 +64,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(Navigator.this, R.layout.diagram_item_section);
+        RecyclerView.Adapter adapter = expo().createModelAdapter(Navigator.this, R.layout.diagram_item_section);
         expo().getDiagram().setAdapter(adapter);
 
         return view;

@@ -44,7 +44,7 @@ public class AppGuide extends AppCompatActivity {
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(null, R.layout.diagram_item_content);
+        RecyclerView.Adapter adapter = expo().createModelAdapter(null, R.layout.diagram_item_content);
         expo().getDiagram().setAdapter(adapter);
 
     }

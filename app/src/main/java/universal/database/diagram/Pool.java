@@ -69,7 +69,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(Pool.this, R.layout.diagram_item_date);
+        RecyclerView.Adapter adapter = expo().createModelAdapter(Pool.this, R.layout.diagram_item_date);
         expo().getDiagram().setAdapter(adapter);
 
         return view;
@@ -378,7 +378,7 @@ public class Pool extends Fragment implements ResponsiveModel {
             String id = view.getContentDescription().toString();
 
             if (id == model.getId()) {
-                expo().scrollToView(view);
+                //expo().scrollToView(view);
             }
         }
     }

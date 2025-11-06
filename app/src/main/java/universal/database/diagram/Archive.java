@@ -51,7 +51,7 @@ public class Archive extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(Archive.this, R.layout.diagram_item);
+        RecyclerView.Adapter adapter = expo().createModelAdapter(Archive.this, R.layout.diagram_item);
         expo().getDiagram().setAdapter(adapter);
 
         return view;

@@ -352,7 +352,7 @@ public class DiagramExpose implements Diagram {
 
 
 
-    public UniversalModelAdapter createAdapter(ResponsiveModel parent, int layout) {
+    public RecyclerView.Adapter createModelAdapter(ResponsiveModel parent, int layout) {
         return new UniversalModelAdapter(parent, layout);
     }
     public RecyclerView.ViewHolder createModelView(View itemView) {

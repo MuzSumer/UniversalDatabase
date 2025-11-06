@@ -63,7 +63,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        DiagramExpose.UniversalModelAdapter adapter = expo().createAdapter(UniversalDiagram.this, R.layout.diagram_item_content);
+        RecyclerView.Adapter adapter = expo().createModelAdapter(UniversalDiagram.this, R.layout.diagram_item_content);
         expo().getDiagram().setAdapter(adapter);
 
     }
@@ -315,7 +315,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             String id = view.getContentDescription().toString();
 
             if (id == model.getId()) {
-                expo().scrollToView(view);
+                //expo().scrollToView(view);
             }
         }
     }
