@@ -69,8 +69,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        RecyclerView.Adapter adapter = expo().createModelAdapter(Pool.this, R.layout.diagram_item_date);
-        expo().getDiagram().setAdapter(adapter);
+        expo().getDiagram().setAdapter(expo().createModelAdapter(Pool.this, R.layout.diagram_item_date));
 
         return view;
     }
@@ -243,7 +242,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         UniversalModel focused = expo().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
-        if (focused != null) if (model.getId() == focused.getId()) registerForContextMenu(mv.getImage());
+        if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
 
         // stock up
         mv.getDate().setOnClickListener(v -> {
@@ -256,7 +255,9 @@ public class Pool extends Fragment implements ResponsiveModel {
                 return;
             }
 
-            if (model.getId() != focused.getId()) {
+            boolean isFocused = model.getId().equals(focused.getId());
+
+            if (!isFocused) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
@@ -264,16 +265,16 @@ public class Pool extends Fragment implements ResponsiveModel {
                 return;
             }
 
-            if (model.getId() == focused.getId()) {
-                expo().setFocus(model.getId(), false);
-                registerForContextMenu(mv.getImage());
-                expo().redraw(true);
 
-                Welcome.speak(model.getSubject());
-                //StockUpDialog dialog = new StockUpDialog(expo(), model);
-                //dialog.show(getChildFragmentManager(), "");
-                expo().redraw(true);
-            }
+            expo().setFocus(model.getId(), false);
+            registerForContextMenu(mv.getImage());
+            expo().redraw(true);
+
+            Welcome.speak(model.getSubject());
+            //StockUpDialog dialog = new StockUpDialog(expo(), model);
+            //dialog.show(getChildFragmentManager(), "");
+            expo().redraw(true);
+
 
         });
 
@@ -377,7 +378,7 @@ public class Pool extends Fragment implements ResponsiveModel {
             View view = expo().getDiagram().getChildAt(p);
             String id = view.getContentDescription().toString();
 
-            if (id == model.getId()) {
+            if (id.equals(model.getId())) {
                 //expo().scrollToView(view);
             }
         }
@@ -415,27 +416,27 @@ public class Pool extends Fragment implements ResponsiveModel {
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+
+        if (!isFocused) {
             selectAndFocusCell(model);
 
             return;
         }
 
-        if (model.getId() == focused.getId()) {
 
-            Resources res = getContext().getResources();
+        Resources res = getContext().getResources();
 
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+        String[] array_type = res.getStringArray(R.array.type_speak);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+        String[] array_state = res.getStringArray(R.array.state);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), Pool.this, types, states, model);
-            editor.show(getChildFragmentManager(), "");
-        }
-
+        EditorProperties editor = new EditorProperties(expo(), Pool.this, types, states, model);
+        editor.show(getChildFragmentManager(), "");
 
     };
 

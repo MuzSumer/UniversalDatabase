@@ -51,8 +51,8 @@ public class Archive extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        RecyclerView.Adapter adapter = expo().createModelAdapter(Archive.this, R.layout.diagram_item);
-        expo().getDiagram().setAdapter(adapter);
+
+        expo().getDiagram().setAdapter(expo().createModelAdapter(Archive.this, R.layout.diagram_item));
 
         return view;
     }
@@ -208,7 +208,7 @@ public class Archive extends Fragment implements ResponsiveModel {
         UniversalModel focused = expo().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
-        if (focused != null) if (model.getId() == focused.getId()) registerForContextMenu(mv.getImage());
+        if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
 
 
         // stock up
@@ -222,7 +222,9 @@ public class Archive extends Fragment implements ResponsiveModel {
                 return;
             }
 
-            if (model.getId() != focused.getId()) {
+            boolean isFocused = model.getId().equals(focused.getId());
+
+            if (!isFocused) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
 
@@ -230,15 +232,13 @@ public class Archive extends Fragment implements ResponsiveModel {
                 return;
             }
 
-            if (model.getId() == focused.getId()) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
+            expo().setFocus(model.getId(), false);
+            expo().redraw(true);
 
-                Welcome.speak(model.getSubject());
-                //StockUpDialog dialog = new StockUpDialog(expo(), model);
-                //dialog.show(getChildFragmentManager(), "");
-                expo().redraw(true);
-            }
+            Welcome.speak(model.getSubject());
+            //StockUpDialog dialog = new StockUpDialog(expo(), model);
+            //dialog.show(getChildFragmentManager(), "");
+            expo().redraw(true);
 
         });
 
@@ -392,19 +392,17 @@ public class Archive extends Fragment implements ResponsiveModel {
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+        if (!isFocused) {
             expo().setFocus(model.getId(), false);
             expo().redraw(true);
 
             return;
         }
 
-        if (model.getId() == focused.getId()) {
-
-            EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
-            editor.show(getChildFragmentManager(), "");
-        }
-
+        EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
+        editor.show(getChildFragmentManager(), "");
 
     };
 

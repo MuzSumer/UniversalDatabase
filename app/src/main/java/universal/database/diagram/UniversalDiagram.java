@@ -63,8 +63,8 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        RecyclerView.Adapter adapter = expo().createModelAdapter(UniversalDiagram.this, R.layout.diagram_item_content);
-        expo().getDiagram().setAdapter(adapter);
+
+        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalDiagram.this, R.layout.diagram_item_content));
 
     }
 
@@ -314,7 +314,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             View view = expo().getDiagram().getChildAt(p);
             String id = view.getContentDescription().toString();
 
-            if (id == model.getId()) {
+            if (id.equals(model.getId())) {
                 //expo().scrollToView(view);
             }
         }
@@ -356,27 +356,26 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+        if (!isFocused) {
             selectAndFocusCell(model);
 
             return;
         }
 
-        if (model.getId() == focused.getId()) {
 
-            Resources res = getApplicationContext().getResources();
+        Resources res = getApplicationContext().getResources();
 
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+        String[] array_type = res.getStringArray(R.array.type_speak);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+        String[] array_state = res.getStringArray(R.array.state);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
-            editor.show(getSupportFragmentManager(), "");
-        }
-
+        EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
+        editor.show(getSupportFragmentManager(), "");
 
     };
 
@@ -410,7 +409,6 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
 
         // search content
         {
-            if (content.isEmpty()) return;
 
             Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 

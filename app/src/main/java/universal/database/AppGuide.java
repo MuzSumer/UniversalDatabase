@@ -44,8 +44,8 @@ public class AppGuide extends AppCompatActivity {
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        RecyclerView.Adapter adapter = expo().createModelAdapter(null, R.layout.diagram_item_content);
-        expo().getDiagram().setAdapter(adapter);
+
+        expo().getDiagram().setAdapter(expo().createModelAdapter(null, R.layout.diagram_item_content));
 
     }
 
@@ -155,15 +155,11 @@ public class AppGuide extends AppCompatActivity {
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+        if (!isFocused) {
             expo().setFocus(model.getId(), false);
             expo().redraw(true);
-
-            return;
-        }
-
-        if (model.getId() == focused.getId()) {
-
         }
 
 

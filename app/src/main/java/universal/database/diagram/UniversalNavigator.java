@@ -135,8 +135,8 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
-        RecyclerView.Adapter adapter = expo().createModelAdapter(UniversalNavigator.this, R.layout.diagram_item_section);
-        expo().getDiagram().setAdapter(adapter);
+
+        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalNavigator.this, R.layout.diagram_item_section));
 
     }
 
@@ -331,7 +331,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         // find position
         int i = 0;
         for (UniversalModel im : expo().getStore().getModels()) {
-            if (im.getId() == model.getId()) position = i+1;
+            if (im.getId().equals(model.getId())) position = i+1;
             i++;
         }
 
@@ -509,7 +509,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             View view = expo().getDiagram().getChildAt(p);
             String id = view.getContentDescription().toString();
 
-            if (id == model.getId()) {
+            if (id.equals(model.getId())) {
                 //expo().scrollToView(view);
             }
         }
@@ -542,7 +542,9 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+        if (!isFocused) {
             selectAndFocusCell(model);
 
             return;
@@ -583,26 +585,25 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+        if (!isFocused) {
             selectAndFocusCell(model);
 
             return;
         }
 
-        if (model.getId() == focused.getId()) {
+        Resources res = getApplicationContext().getResources();
 
-            Resources res = getApplicationContext().getResources();
-
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+        String[] array_type = res.getStringArray(R.array.type_speak);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+        String[] array_state = res.getStringArray(R.array.state);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
-            editor.show(getSupportFragmentManager(), "");
-        }
+        EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
+        editor.show(getSupportFragmentManager(), "");
 
 
     };
@@ -636,7 +637,6 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
         // search content
         {
-            if (content.isEmpty()) return;
 
             Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
 

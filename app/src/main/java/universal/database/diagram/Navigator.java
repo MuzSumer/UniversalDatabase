@@ -64,8 +64,8 @@ public class Navigator extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        RecyclerView.Adapter adapter = expo().createModelAdapter(Navigator.this, R.layout.diagram_item_section);
-        expo().getDiagram().setAdapter(adapter);
+
+        expo().getDiagram().setAdapter(expo().createModelAdapter(Navigator.this, R.layout.diagram_item_section));
 
         return view;
     }
@@ -457,7 +457,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
         // find position
         int i = 0;
         for (UniversalModel im : expo().getStore().getModels()) {
-            if (im.getId() == model.getId()) position = i+1;
+            if (im.getId().equals(model.getId())) position = i+1;
             i++;
         }
 
@@ -528,7 +528,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
             View view = expo().getDiagram().getChildAt(p);
             String id = view.getContentDescription().toString();
 
-            if (id == model.getId()) {
+            if (id.equals(model.getId())) {
                 expo().scrollToView(view);
             }
         }
@@ -558,7 +558,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        if (model.getId().equals(focused.getId())) {
             selectAndFocusCell(model);
 
             return;
@@ -606,28 +606,28 @@ public class Navigator extends Fragment implements ResponsiveModel {
             return;
         }
 
-        if (model.getId() != focused.getId()) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+
+        if (!isFocused) {
             expo().setFocus(model.getId(), false);
             expo().redraw(true);
 
             return;
         }
 
-        if (model.getId() == focused.getId()) {
 
-            Resources res = getContext().getResources();
+        Resources res = getContext().getResources();
 
-            String[] array_type = res.getStringArray(R.array.type_speak);
-            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+        String[] array_type = res.getStringArray(R.array.type_speak);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-            String[] array_state = res.getStringArray(R.array.state);
-            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+        String[] array_state = res.getStringArray(R.array.state);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), Navigator.this, types, states, model);
-            editor.show(getChildFragmentManager(), "");
-        }
-
+        EditorProperties editor = new EditorProperties(expo(), Navigator.this, types, states, model);
+        editor.show(getChildFragmentManager(), "");
 
     };
 
