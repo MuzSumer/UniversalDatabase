@@ -179,38 +179,6 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
 
 
-
-    private void removeChildren(UniversalModel model) {
-
-        String targets = model.getTargets();
-        model.setTargets("");
-
-
-        String[] list = targets.split(",");
-
-        for (String target_id : list) {
-            if (!target_id.isEmpty()) {
-
-                UniversalModel target = expo().getStore().findModel(target_id);
-                removeChildren(target);
-
-
-                UniversalModel master = master().getStore().findModel(target_id);
-
-                if (master != null) {
-                    master().getStore().removeModel(target_id);
-                }
-
-                expo().getStore().removeModel(target_id);
-            }//empty
-        }//list
-
-        //UniversalModel source = expo().getStore().findSource(model.getId());
-        //if (source != null) source.setTargets("");
-
-    }
-
-
     private void registerActions() {
 
 
@@ -219,35 +187,13 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
                 v -> {
 
                     UniversalModel model = new DiagramModel();
-                    model.setSymbol("1");
+
                     model.setTitle("title");
                     model.setSubject("subject");
 
+                    model.setSymbol(DiagramUtil.randomSymbol(1000));
+
                     submitNewModel(model);
-
-                    /*
-                    Resources res = getApplicationContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
-                    editor.show(getSupportFragmentManager(), "");
-
-
-
-                    UniversalModel model = expo().getStore().createDefaultModel("Anwendungsgebiet", "Medikament");
-                        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
-
-                        expo().setFocus(model.getId(), false);
-
-                        expo().scrollToEnd();
-                     */
                 }
         );
 
@@ -257,36 +203,10 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
                     UniversalModel model = expo().getSelectedModel();
                     if (model == null) return;
 
+                    expo().removeTree(model);
 
-                    removeChildren(model);
-
-                    UniversalModel source = expo().getStore().findSource(model.getId());
-                    if (source != null) {
-                        String targets = source.getTargets();
-
-                        String[] list = targets.split(",");
-                        targets = "";
-
-                        for (String target_id : list) {
-                            if (!target_id.isEmpty()) {
-                                if (target_id.equals(model.getId())) {
-                                    if (targets.isEmpty()) targets = target_id;
-                                    else targets += "," + target_id;
-                                }
-                            }//empty
-                        }//list
-
-                        source.setTargets(targets);
-
-                        UniversalModel master = master().getStore().findModel(source.getId());
-                        if (master != null) master.setTargets(targets);
-                    }
-                    if (!model.getId().equals(expo().getStore().getRootId())) {
-                        expo().getStore().removeModel(model.getId());
-                        master().getStore().removeModel(model.getId());
-                    }
-
-
+                    model = master().getStore().findModel(model.getId());
+                    if (model != null) master().removeTree(model);
 
 
                     expo().getStore().saveLocalModel(expo(), expo().getFolder());
@@ -294,8 +214,66 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
                     expo().redraw(true);
 
-                }
-        );
+                    /* TODO
+                    AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getApplicationContext(), androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog));
+                    //builder = new AlertDialog.Builder(getApplicationContext());
+
+                    final TextView notice = new TextView(getApplicationContext());
+
+                    String warning = getString(R.string.model_delete_warning);
+                    notice.setText(warning);
+                    notice.setPadding(24, 24, 24, 24);
+
+                    builder.setView(notice);
+
+                    String okay = getString(R.string.dialog_add_confirm);
+                    builder.setPositiveButton(okay, (dialog, id) -> {
+
+                        dialog.dismiss();
+
+                        UniversalModel model = expo().getSelectedModel();
+                        if (model == null) return;
+
+                        expo().removeTree(model);
+
+                        model = master().getStore().findModel(model.getId());
+                        if (model != null) master().removeTree(model);
+
+
+                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                        master().getStore().saveLocalModel(master(), master().getFolder());
+
+                        expo().redraw(true);
+
+
+                        String cancel = getString(R.string.dialog_cancel);
+                    builder.setNegativeButton(cancel, (dialog, id) -> {
+                        dialog.cancel();
+                    });
+
+
+                    AlertDialog dialog = builder.create();
+
+                    dialog.setOnShowListener(dialog1 -> {
+                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
+                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
+
+                        negativeButton.setTextColor(Color.RED);
+                        positiveButton.setTextColor(Color.GREEN);
+
+                        negativeButton.invalidate();
+                        positiveButton.invalidate();
+                    });
+
+                    dialog.show();
+                     */
+                });
+
+
+
+
+
+
 
 
         findViewById(R.id.record_share).setOnClickListener(
@@ -324,6 +302,9 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
                 }
         );
     }
+
+
+
 
     private String body() {
 
@@ -364,12 +345,12 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
                 UniversalModel master = master().getStore().findModel(target_id);
 
                 if (master != null) {
-                    UniversalModel newmodel = new DiagramModel();
+                    UniversalModel target = new DiagramModel();
 
-                    expo().getStore().copyModel(master, newmodel);
-                    newmodel.setId(target_id);
+                    expo().getStore().copyModel(master, target);
+                    target.setId(target_id);
 
-                    expo().getStore().insertModel(position++, newmodel);
+                    expo().getStore().insertModel(position++, target);
                 }
 
             }//empty
@@ -407,7 +388,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
 
     int more = android.R.drawable.ic_media_play;
-    int less = android.R.drawable.ic_media_previous;
+    int less = android.R.drawable.arrow_down_float;
 
 
     private boolean isExpanded(UniversalModel model) {

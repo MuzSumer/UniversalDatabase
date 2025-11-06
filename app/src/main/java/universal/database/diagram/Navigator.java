@@ -1,5 +1,6 @@
 package universal.database.diagram;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
@@ -9,9 +10,12 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,6 +26,8 @@ import java.util.Arrays;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.database.report.ArchiveReport;
+import universal.database.report.ReportBrowser;
+import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
@@ -180,9 +186,13 @@ public class Navigator extends Fragment implements ResponsiveModel {
                 v -> {
 
                     UniversalModel model = new DiagramModel();
-                    model.setSymbol("1");
+
                     model.setTitle("title");
                     model.setSubject("subject");
+
+
+
+                    model.setSymbol(DiagramUtil.randomSymbol(1000));
 
                     submitNewModel(model);
                 }
@@ -191,42 +201,59 @@ public class Navigator extends Fragment implements ResponsiveModel {
         view.findViewById(R.id.record_remove).setOnClickListener(
                 v -> {
 
-                    UniversalModel model = expo().getSelectedModel();
-                    if (model == null) return;
 
-                    removeChildren(model);
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
-                    UniversalModel source = expo().getStore().findSource(model.getId());
-                    if (source != null) {
-                        String targets = source.getTargets();
+                    final TextView notice = new TextView(getContext());
 
-                        String[] list = targets.split(",");
-                        targets = "";
+                    String warning = getString(R.string.model_delete_warning);
+                    notice.setText(warning);
+                    notice.setPadding(24, 24, 24, 24);
 
-                        for (String target_id : list) {
-                            if (!target_id.isEmpty()) {
-                                if (target_id.equals(model.getId())) {
-                                    if (targets.isEmpty()) targets = target_id;
-                                    else targets += "," + target_id;
-                                }
-                            }//empty
-                        }//list
+                    builder.setView(notice);
 
-                        source.setTargets(targets);
+                    String okay = getString(R.string.dialog_add_confirm);
+                    builder.setPositiveButton(okay, (dialog, id) -> {
 
-                        UniversalModel master = master().getStore().findModel(source.getId());
-                        if (master != null) master.setTargets(targets);
-                    }
-                    if (!model.getId().equals(expo().getStore().getRootId())) {
-                        expo().getStore().removeModel(model.getId());
-                        master().getStore().removeModel(model.getId());
-                    }
+                        dialog.dismiss();
+
+                        UniversalModel model = expo().getSelectedModel();
+                        if (model == null) return;
+
+                        expo().removeTree(model);
+
+                        model = master().getStore().findModel(model.getId());
+                        if (model != null) master().removeTree(model);
 
 
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                    master().getStore().saveLocalModel(master(), master().getFolder());
+                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                        master().getStore().saveLocalModel(master(), master().getFolder());
 
-                    expo().redraw(true);
+                        expo().redraw(true);
+                    });
+
+                    String cancel = getString(R.string.dialog_cancel);
+                    builder.setNegativeButton(cancel, (dialog, id) -> {
+                        dialog.cancel();
+                    });
+
+
+                    AlertDialog dialog = builder.create();
+
+                    dialog.setOnShowListener(dialog1 -> {
+                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
+                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
+
+                        negativeButton.setTextColor(Color.RED);
+                        positiveButton.setTextColor(Color.GREEN);
+
+                        negativeButton.invalidate();
+                        positiveButton.invalidate();
+                    });
+
+                    dialog.show();
+
+
                 }
         );
 
@@ -271,41 +298,11 @@ public class Navigator extends Fragment implements ResponsiveModel {
     }
 
 
-    private void removeChildren(UniversalModel model) {
-
-        String targets = model.getTargets();
-        model.setTargets("");
-
-
-        String[] list = targets.split(",");
-
-        for (String target_id : list) {
-            if (!target_id.isEmpty()) {
-
-                UniversalModel target = expo().getStore().findModel(target_id);
-                removeChildren(target);
-
-
-                UniversalModel master = master().getStore().findModel(target_id);
-
-                if (master != null) {
-                    master().getStore().removeModel(target_id);
-                }
-
-                expo().getStore().removeModel(target_id);
-            }//empty
-        }//list
-
-        //UniversalModel source = expo().getStore().findSource(model.getId());
-        //if (source != null) source.setTargets("");
-
-    }
-
 
 
 
     int more = android.R.drawable.ic_media_play;
-    int less = android.R.drawable.ic_media_previous;
+    int less = android.R.drawable.arrow_down_float;
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
@@ -353,6 +350,8 @@ public class Navigator extends Fragment implements ResponsiveModel {
             mv.getTitle().setText(model.getTitle());
             mv.getSubject().setTooltipText(model.getContent());
             mv.getSubject().setOnClickListener(openCell());
+
+            mv.getSubject().setTooltipText(model.getId());
 
         }//subject
 
@@ -639,20 +638,39 @@ public class Navigator extends Fragment implements ResponsiveModel {
         if (!expo().getSelected().equals(id)) {
 
             expo().setFocus(id, false);
-            String subject = model.getSubject();
 
-            Welcome.speak(subject);
+            Welcome.speak(model.getSubject());
             return;
         }
 
 
-        Intent intent = new Intent(getActivity(), UniversalDiagram.class);
-        intent.putExtra("namespace", "model.xml");
-        intent.putExtra("folder", model.getContent());
-        intent.putExtra("title", model.getSubject());
-        //intent.putExtra("id", id);
+        String content = model.getContent();
+        if (content.isEmpty()) return;
 
-        startActivity(intent);
+        // open url
+        if (DiagramUtil.isRemote(content)) {
+            Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(getContext(), ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", model.getContent());
+
+            startActivity(intent);
+
+            return;
+        }
+
+        // search content
+        {
+            Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(getContext(), ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
+
+            startActivity(intent);
+        }//search
+
     };
 
 

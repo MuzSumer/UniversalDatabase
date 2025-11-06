@@ -6,8 +6,10 @@
 package universal.database.diagram.network;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.view.Gravity;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
@@ -16,6 +18,7 @@ import universal.model.meta.UniversalModel;
 public class NetworkCell extends AbstractCell {
 
 
+    TextView marker;
 
     public NetworkCell(Context context) {
         super(context);
@@ -28,7 +31,6 @@ public class NetworkCell extends AbstractCell {
         setOrientation(LinearLayout.VERTICAL);
         createBody();
         redraw();
-
     }
 
 
@@ -40,6 +42,11 @@ public class NetworkCell extends AbstractCell {
 
 
         setGravity(Gravity.CENTER);
+        marker = new TextView(getContext());
+        marker.setGravity(Gravity.RIGHT);
+        marker.setTextSize(12);
+        marker.setTextColor(Color.BLUE);
+
 
 
         getTitle().setGravity(Gravity.CENTER);
@@ -50,9 +57,20 @@ public class NetworkCell extends AbstractCell {
         getSubject().setGravity(Gravity.CENTER);
 
 
+        addView(marker, 0);
+
         addView(getTitle());
         addView(getImage());
         addView(getSubject());
+    }
+
+    public void redraw() {
+        super.redraw();
+
+        marker.setText("");
+
+        boolean noTargets = getModel().getTargets().isEmpty();
+        if (!noTargets) marker.setText("+ ");
     }
 
 }

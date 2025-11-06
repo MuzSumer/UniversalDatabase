@@ -109,6 +109,9 @@ public class AbstractCell extends LinearLayout implements Cell {
         }
     }
 
+    int angle;
+    public int getAngle() { return angle; }
+    public void setAngle(int value) { angle = value; }
     @Override
     public void setTextSize(int title_size, int subject_size) {
         title.setTextSize(title_size);
@@ -160,8 +163,12 @@ public class AbstractCell extends LinearLayout implements Cell {
     int w = 80;
     public int w() {
 
-        int rwt = bestTextWidth(title.getText().toString());
-        w = Math.max(rwt, w);
+        int rwt = 40;
+
+        if (getTitle().getVisibility() != GONE) {
+            rwt = bestTextWidth(title.getText().toString());
+            w = Math.max(rwt, w);
+        }
 
         //int iw = image.getDrawable().getIntrinsicWidth();
         //w = Math.max(w, iw);
@@ -177,14 +184,18 @@ public class AbstractCell extends LinearLayout implements Cell {
     int h = 80;
     public int h() {
 
-        int rht = bestTextHeight(title.getText().toString());
+        int rht = 0;
+
+        if (getTitle().getVisibility() != GONE) {
+            rht = bestTextHeight(title.getText().toString());
+        }
 
         int rhs = bestTextHeight(subject.getText().toString());
 
 
         h = Math.max(h, rht + rhs + image.getHeight());
 
-        return h;
+        return h - 24;
     }
     public void set_h(int value) { h = value; }
 

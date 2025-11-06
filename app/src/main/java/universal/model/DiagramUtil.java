@@ -11,6 +11,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
+import java.util.Random;
 
 public final class DiagramUtil {
 
@@ -70,6 +71,8 @@ public final class DiagramUtil {
         return city_name;
     }
 
+
+
     public static String trim(String value) {
         String trimmed = value;
 
@@ -100,6 +103,31 @@ public final class DiagramUtil {
     }
 
 
+    public static String removeReference(String references, String exception) {
+        String[] list = references.split(",");
+        references = "";
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                if (!target_id.equals(exception)) {
+                    if (references.isEmpty()) references = target_id;
+                    else references += "," + target_id;
+                }
+            }//empty
+        }//list
+
+        return references;
+    }
+
+
+    public static String randomSymbol(int max_int) {
+        return Integer.toString(randomInteger(max_int));
+    }
+
+    public static int randomInteger(int max_int) {
+        Random random = new Random();
+        return random.nextInt(max_int)+1;
+    }
 
     public static String shortCoordinates(double latitude, double longitude) {
         DecimalFormat df = new DecimalFormat("000.0000");

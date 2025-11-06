@@ -47,7 +47,6 @@ public class EditorProperties extends DialogFragment {
     ResponsiveModel parent;
     UniversalModel model;
 
-    ArrayList<String> types, states;
 
 
 
@@ -58,18 +57,6 @@ public class EditorProperties extends DialogFragment {
         states = set_states;
         model = set_model;
     }
-
-
-    EditText edit_id, edit_symbol, edit_title, edit_subject, edit_content, edit_tags, edit_targets, edit_specs;
-    Spinner edit_type, edit_state;
-
-    TextView display_id, display_date;
-
-    ImageView image;
-
-    String selected_symbol = "1";
-    boolean create = false;
-
 
 
     @NonNull
@@ -205,19 +192,17 @@ public class EditorProperties extends DialogFragment {
             });
 
             Button button = view.findViewById(R.id.button);
-            button.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Random random = new Random();
-                    int n = random.nextInt(1000);
+            button.setOnClickListener(v -> {
 
-                    String ns = Integer.toString(n + 1);
+                Random random = new Random();
+                int n = random.nextInt(1000);
 
-                    //set_symbol.setText(ns);
-                    edit_symbol.setText(ns);
+                String ns = Integer.toString(n + 1);
 
-                    diagram.getStore().loadLocalImage(getContext(), image, ns);
-                }
+                //set_symbol.setText(ns);
+                edit_symbol.setText(ns);
+
+                diagram.getStore().loadLocalImage(getContext(), image, ns);
             });
 
         }// fields
@@ -389,8 +374,6 @@ public class EditorProperties extends DialogFragment {
     }//builder
 
 
-
-
     private void drawImage(ImageView image) {
         if (model == null) return;
 
@@ -437,8 +420,6 @@ public class EditorProperties extends DialogFragment {
     }
 
 
-
-
     /* --------------------------------windvolt-------------------------------- */
 
 
@@ -472,5 +453,20 @@ public class EditorProperties extends DialogFragment {
             manager.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
     }//closeKeyboard
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+    ArrayList<String> types, states;
+
+    EditText edit_id, edit_symbol, edit_title, edit_subject, edit_content, edit_tags, edit_targets, edit_specs;
+    Spinner edit_type, edit_state;
+
+    TextView display_id, display_date;
+
+    ImageView image;
+
+    String selected_symbol = "1";
+    boolean create = false;
 
 }

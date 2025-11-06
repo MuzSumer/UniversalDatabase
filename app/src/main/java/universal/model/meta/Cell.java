@@ -27,6 +27,13 @@ public interface Cell {
     TextView getSubject();
 
     /**
+     * angle
+     * @return angle
+     */
+    int getAngle();
+    void setAngle(int value);
+
+    /**
      * middlepoint x position
      * @return x position
      */

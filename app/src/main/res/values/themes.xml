@@ -14,5 +14,18 @@
         <!-- Customize your theme here. -->
     </style>
 
+    <!-- parent="@android:style/Theme.Dialog" -->
+    <style name="Theme.Dialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="android:background">@color/ic_color_night</item>
+        <item name="android:colorForeground">@color/teal_700</item>
+        <item name="android:textColorPrimary">@color/ic_color_day</item>
+        <item name="android:colorPrimaryDark">@color/ic_color_night</item>
+        <item name="android:typeface">monospace</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ic_color_day</item>
+        <item name="android:colorPrimary">@color/teal_700</item>
+        <item name="android:colorSecondary">@color/teal_700</item>
+        <item name="android:editTextColor">@color/ic_color_day</item>
+    </style>
 
 </resources>

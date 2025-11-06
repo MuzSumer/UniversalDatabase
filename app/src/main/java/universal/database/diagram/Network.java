@@ -1,5 +1,7 @@
 package universal.database.diagram;
 
+import static android.view.View.GONE;
+
 import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
@@ -7,10 +9,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,6 +19,7 @@ import universal.database.Welcome;
 import universal.database.diagram.network.AbstractCell;
 import universal.database.diagram.network.NetworkCell;
 import universal.database.diagram.network.NetworkLayout;
+import universal.model.DiagramUtil;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
@@ -74,12 +75,10 @@ public class Network extends Fragment implements ResponsiveModel {
 
 
 
-
         return view;
     }
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
-
         setFocus(null, false);
     }
 
@@ -89,15 +88,14 @@ public class Network extends Fragment implements ResponsiveModel {
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
 
-        //expo().getStore().close();
-
+        // repair navigation
         if (expo().getStore().size() < 1) {
-
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
-            root.setSymbol("1");
+            root.setSymbol(DiagramUtil.randomSymbol(1000));
 
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
+
     }
 
 
@@ -110,24 +108,27 @@ public class Network extends Fragment implements ResponsiveModel {
         view.findViewById(R.id.record_add).setOnClickListener(
                 v -> {
 
-                    if (focused_id == "") return;
-                    UniversalModel focused = expo().getStore().findModel(focused_id);
-                    if (focused == null) return;
+                    UniversalModel selected = expo().getSelectedModel();
+                    if (selected == null) return;
 
                     UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
-                    model.setSymbol("1");
 
-                    String targets = focused.getTargets();
+                    model.setSymbol(DiagramUtil.randomSymbol(1000));
+
+
+                    String targets = selected.getTargets();
                     if (targets.isEmpty()) targets = model.getId();
-                    else targets = targets + "," + model.getId();
+                    else targets += "," + model.getId();
 
-                    focused.setTargets(targets);
+                    selected.setTargets(targets);
 
                     expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
-                    setFocus(focused_id, true);
-                    collapseTargets(focused, null);
-                    expandTargets(focused);
+                    setFocus(selected.getId(), true);
+
+
+                    collapseTargets(selected, null);
+                    expandTargets(selected);
                 }
         );
 
@@ -135,11 +136,25 @@ public class Network extends Fragment implements ResponsiveModel {
                 v -> {
 
 
+                    UniversalModel model = expo().getSelectedModel();
+                    if (model == null) return;
+
+                    Cell cell = findCell(model);
+
+                    collapseTargets(model, null);
+                    expo().removeTree(model);
+
+                    if (cell != null) network.removeView(cell.getView());
+
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                    expo().setFocus(null, false);
+
+                    /*
                     AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
                     final TextView notice = new TextView(getContext());
 
-                    String warning = getString(R.string.record_delete_warning);
+                    String warning = getString(R.string.model_delete_warning);
                     notice.setText(warning);
                     notice.setPadding(24, 24, 24, 24);
 
@@ -150,19 +165,40 @@ public class Network extends Fragment implements ResponsiveModel {
 
                         dialog.dismiss();
 
-                        UniversalModel selected = expo().getStore().findModel(focused_id);
+                        UniversalModel model = expo().getSelectedModel();
+                        if (model == null) return;
 
-                        if (selected != null) {
-                            collapseTargets(selected, null);
+                        collapseTargets(model, null);
+                        expo().removeTree(model);
 
-                            /*
-                            TODO entwurf
-                             */
-                            removeChildren(selected);
-                        }
+                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                        expo().setFocus(null, false);
+
                     });
 
-                    builder.show();
+                    String cancel = getString(R.string.dialog_cancel);
+                    builder.setNegativeButton(cancel, (dialog, id) -> {
+                        dialog.cancel();
+                    });
+
+
+
+                    AlertDialog dialog = builder.create();
+
+                    dialog.setOnShowListener(dialog1 -> {
+                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
+                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
+
+                        negativeButton.setTextColor(Color.RED);
+                        positiveButton.setTextColor(Color.GREEN);
+
+                        negativeButton.invalidate();
+                        positiveButton.invalidate();
+                    });
+
+                    dialog.show();
+                     */
+
                 }
         );
 
@@ -185,38 +221,14 @@ public class Network extends Fragment implements ResponsiveModel {
 
     }
 
-    private void removeChildren(UniversalModel model) {
-
-        String targets = model.getTargets();
-        model.setTargets("");
-
-
-        String[] list = targets.split(",");
-
-        for (String target_id : list) {
-            if (!target_id.isEmpty()) {
-
-                UniversalModel target = expo().getStore().findModel(target_id);
-                removeChildren(target);
-
-
-                expo().getStore().removeModel(target_id);
-            }//empty
-        }//list
-
-        //UniversalModel source = expo().getStore().findSource(model.getId());
-        //if (source != null) source.setTargets("");
-
-    }
 
 
 
     public void setFocus(String id, boolean expand) {
 
-
         if (id == null) { // initilaize diagram
 
-            root_id = expo().getStore().getRootId();
+            String root_id = expo().getStore().getRootId();
 
             UniversalModel root = expo().getStore().findModel(root_id);
             if (root != null) {
@@ -227,11 +239,12 @@ public class Network extends Fragment implements ResponsiveModel {
                 }
             }
 
-            id = root_id;
+            redrawCells();
+
+            return;
         }
 
-        boolean has_focus = id.equals(focused_id);
-        focused_id = id;
+        expo().setSelected(id);
 
         UniversalModel model = expo().getStore().findModel(id);
         if (model == null) return;
@@ -243,38 +256,61 @@ public class Network extends Fragment implements ResponsiveModel {
 
 
 
-        if (has_focus) {
-            if (expand) {
-                showTargets(cell);
-            }
+        if (expand) {
+            showTargets(cell);
         }
 
 
-        network.invalidate();
-
-
-        // refresh cells
-        for (int p = 0; p< network.getChildCount(); p++) {
-            Cell c = (AbstractCell) network.getChildAt(p);
-
-            c.redraw();
-
-            c.setSelected(c.getModel().getId() == focused_id);
-        }
+        redrawCells();
     }
 
 
 
 
+    private void redrawCells() {
+
+        // refresh cells
+        for (int p = 0; p< network.getChildCount(); p++) {
+            Cell cell = (NetworkCell) network.getChildAt(p);
+            cell.redraw();
+
+            UniversalModel model = cell.getModel();
+            String id = model.getId();
+
+
+            // app_rbox edge
+            boolean isSelected = id.equals(expo().getSelected());
+            cell.setSelected(isSelected);
+
+
+            /*
+            // add markers
+            boolean noTargets = model.getTargets().isEmpty();
+            if (!noTargets) {
+                cell.getView().post(() -> {
+                    // blue dot
+                    Drawable blue = getContext().getDrawable(R.drawable.item_dot_blue);
+                    int t = 23;
+                    int il = cell.getView().getWidth() - 23;
+
+                    DiagramUtil.setDBounds(blue, 11, il, t);
+
+                    cell.getView().getOverlay().add(blue);
+                });
+            }
+             */
+
+
+
+
+
+        }//next
+    }
     public void submitModel(UniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         //expo().redraw(true);
 
-        for (int p=0; p<network.getChildCount(); p++) {
-            Cell cell = (Cell) network.getChildAt(p);
-
-            cell.redraw();
-        }
+        redrawCells();
     }
 
     public void submitNewModel(UniversalModel model) {
@@ -282,11 +318,7 @@ public class Network extends Fragment implements ResponsiveModel {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         //expo().redraw(true);
 
-        for (int p=0; p<network.getChildCount(); p++) {
-            Cell cell = (Cell) network.getChildAt(p);
-
-            cell.redraw();
-        }
+        redrawCells();
     }
 
     @Override
@@ -307,7 +339,7 @@ public class Network extends Fragment implements ResponsiveModel {
                 break;
 
             case 1:
-                collapseTargets(source.getModel(), root_id);
+                collapseTargets(source.getModel(), null);
                 source.setTargetState(0);
 
             default:
@@ -335,6 +367,7 @@ public class Network extends Fragment implements ResponsiveModel {
 
 
         setFocus(source.getId(), false);
+        redrawCells();
     }
 
     private void collapseTargets(UniversalModel source, String exception) {
@@ -358,6 +391,8 @@ public class Network extends Fragment implements ResponsiveModel {
                 }//target
             }//empty
         }//list
+
+        redrawCells();
     }
 
 
@@ -367,43 +402,15 @@ public class Network extends Fragment implements ResponsiveModel {
         Cell cell = new NetworkCell(expo(), model, 64, 64);
         network.addView(cell.getView());
 
-
         cell.getTitle().setContentDescription(model.getId());
         cell.getTitle().setOnClickListener(editCell());
+        cell.getTitle().setVisibility(GONE);
 
         cell.getSubject().setContentDescription(model.getId());
         cell.getSubject().setOnClickListener(editCell());
 
         cell.getImage().setContentDescription(model.getId());
-        cell.getImage().setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String id = v.getContentDescription().toString();
-
-                if (id != focused_id) {
-                    setFocus(id, true);
-
-                    UniversalModel model = expo().getStore().findModel(id);
-                    if (model != null) Welcome.speak(model.getSubject());
-
-                    return;
-                }
-
-
-                UniversalModel model = expo().getStore().findModel(id);
-                if (model == null) return;
-
-                Cell cell = findCell(model);
-
-                if (cell.getTargetState() == 0) { // hidden
-                    expandTargets(model);
-                    cell.setTargetState(1);
-                } else {
-                    collapseTargets(model, null);
-                    cell.setTargetState(0);
-                }
-            }
-        });
+        cell.getImage().setOnClickListener(navigateCell());
 
         return cell;
     }
@@ -443,18 +450,36 @@ public class Network extends Fragment implements ResponsiveModel {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    private String root_id;
-    private String focused_id;
 
 
 
-    /* --------------------------------windvolt-------------------------------- */
+    public View.OnClickListener selectCell() { return selectCell; }
+    private final CellSelect selectCell = new CellSelect();
+    private class CellSelect implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            boolean isFocused = id.equals(expo().getSelected());
+
+            if (!isFocused) {
+                Welcome.speak(model.getSubject());
+
+                expo().setFocus(id, false);
+                expo().redraw(false);
+
+                redrawCells();
+            }
+
+        }
+    }//CellSelect
 
 
-    public View.OnClickListener selectCell() { return setFocus; }
-    private final SetFocus setFocus = new SetFocus();
-
-    private class SetFocus implements View.OnClickListener {
+    public View.OnClickListener navigateCell() { return navigateCell; }
+    private final CellNavigate navigateCell = new CellNavigate();
+    private class CellNavigate implements View.OnClickListener {
 
         @Override
         public void onClick(View view) {
@@ -463,28 +488,51 @@ public class Network extends Fragment implements ResponsiveModel {
 
             Welcome.speak(model.getSubject());
 
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
+            boolean isFocused = id.equals(expo().getSelected());
+
+            if (!isFocused) {
+                expo().setFocus(model.getId(), false);
+                expo().redraw(false);
+
+                redrawCells();
+
+                return;
+            }
+
+            Cell cell = findCell(model);
+
+            if (cell.getTargetState() == 0) { // hidden
+                expandTargets(model);
+                cell.setTargetState(1);
+            } else {
+                collapseTargets(model, null);
+                cell.setTargetState(0);
+            }
         }
     }//SetFocus
 
-    public View.OnClickListener editCell() { return editContent; }
-    private final EditContent editContent = new EditContent();
-    private class EditContent implements View.OnClickListener {
+
+    public View.OnClickListener editCell() { return editCell; }
+    private final CellEdit editCell = new CellEdit();
+    private class CellEdit implements View.OnClickListener {
 
         @Override
         public void onClick(View view) {
             String id = view.getContentDescription().toString();
-
             UniversalModel model = expo().getStore().findModel(id);
+
             if (model == null) return;
 
-            if (model.getId() != focused_id) {
+            boolean isFocused = id.equals(expo().getSelected());
+
+            if (!isFocused) {
 
                 Welcome.speak(model.getSubject());
 
                 expo().setFocus(model.getId(), false);
                 expo().redraw(false);
+
+                redrawCells();
 
                 return;
             }

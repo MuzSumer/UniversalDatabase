@@ -9,9 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.MenuCompat;
-import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
@@ -60,7 +58,6 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
 
         MenuCompat.setGroupDividerEnabled(menu, true);
 
-
         return true;
     }
 
@@ -95,13 +92,34 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
             return true;
         }
 
+        if (id == R.id.action_switch) {
+            boolean old = aloud;
+
+            aloud = true;
+
+            String result = "vorlesen";
+            if (old) result = "leise";
+
+            speak("");
+            speak(result);
+            aloud = !old;
+        }
 
 
         return super.onOptionsItemSelected(item);
     }//menu
 
+    static boolean aloud = false;
 
+    static String prevSubject = "";
     public static void speak(String subject) {
+
+        if (subject.equals(prevSubject)) return;
+
+        prevSubject = subject;
+
+        if (!aloud) return;
+
         tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
         //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();
     }

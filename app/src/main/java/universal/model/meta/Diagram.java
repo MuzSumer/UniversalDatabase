@@ -73,6 +73,9 @@ public interface Diagram {
     UniversalModel getSelectedModel();
 
 
+    void removeTree(UniversalModel model);
+
+
     Cell findCell(UniversalModel model);
     Cell addCell(UniversalModel model);
     void removeCell(UniversalModel model);

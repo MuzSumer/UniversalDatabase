@@ -43,7 +43,7 @@
     <string name="dialog_cancel">Cancel</string>
 
     <string name="dialog_saved_confirmation">Saved</string>
-
+    <string name="model_delete_warning">Willst Du dies und alle Nachfahren wirklich löschen?</string>
     <!-- moves -->
     <string name="dialog_selected_up">˄ selected up</string>
     <string name="dialog_selected_down">˅ selected down</string>

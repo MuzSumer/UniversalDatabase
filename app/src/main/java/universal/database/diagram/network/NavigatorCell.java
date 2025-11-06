@@ -13,7 +13,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import universal.database.R;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
@@ -58,7 +57,7 @@ public class NavigatorCell extends AbstractCell {
         //getTitle().setGravity(Gravity.CENTER);
         // getSubject().setGravity(Gravity.CENTER);
 
-        spacer.setWidth(24);
+        spacer.setWidth(0);
         addView(spacer);
 
 

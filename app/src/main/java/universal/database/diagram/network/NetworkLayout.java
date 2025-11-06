@@ -26,17 +26,6 @@ public class NetworkLayout extends AbsoluteLayout {
     public void setDiagram(Diagram set_diagram, int width, int height) {
         diagram = set_diagram;
 
-        /*
-        LayoutParams params = new LayoutParams(width, height);
-
-        params.width = width;
-        params.height = height;
-
-        params.leftMargin = width;
-        params.topMargin = height;
-        setLayoutParams(params);
-         */
-
         mid_x = width/2;
         mid_y = height/2 - 240;
 
@@ -63,6 +52,11 @@ public class NetworkLayout extends AbsoluteLayout {
         super.dispatchDraw(canvas);
     }
 
+    /**
+     * find the onscreen cell
+     * @param model
+     * @return
+     */
     private Cell findCell(UniversalModel model) {
         Cell found = null;
 
@@ -95,10 +89,10 @@ public class NetworkLayout extends AbsoluteLayout {
                 if (target != null) {
 
                     if (first) {
-                        relateCell(source, target, REL_DISTANCE, -angle);
+                        relateCellByAngle(source, target, REL_DISTANCE, -angle);
                         first = false;
                     } else {
-                        relateCell(source, target, REL_DISTANCE, angle);
+                        relateCellByAngle(source, target, REL_DISTANCE, angle);
 
                         angle += stepangle;
                         first = true;
@@ -113,52 +107,45 @@ public class NetworkLayout extends AbsoluteLayout {
     }//dispatchTargets
     private void dispatchSources(Canvas canvas, Cell target) {
         UniversalModel source = diagram.getStore().findSource(target.getModel().getId());
-        if (source == null) {
-            return;
-        }
+        if (source == null) return;
 
         Cell cell = diagram.findCell(source);
-        if (cell == null) {
-            return;
-        }
+        if (cell == null) return;
 
-        relateCell(target, cell, -REL_DISTANCE, 0);
+        relateCellByAngle(target, cell, -REL_DISTANCE, 0);
     }//dispatchSources
 
-    /* --------------------------------windvolt-------------------------------- */
 
-    int mid_x, relay_x;
-    public int mid_x() { return mid_x - relay_x; }
-
-    int mid_y, relay_y;
-    public int mid_y() { return mid_y - relay_y; }
 
     /* --------------------------------windvolt-------------------------------- */
 
     private void pinCell(Cell cell, int x, int y) {
         cell.set_xy(x, y);
+        cell.setAngle(0);
 
-        int cw = cell.w();
-        int ch = cell.h();
-        AbsoluteLayout.LayoutParams params = new LayoutParams(cw, ch, x, y);
+        int w = cell.w();
+        int h = cell.h();
+        AbsoluteLayout.LayoutParams params = new LayoutParams(w, h, x, y);
 
 
-        params.x = mid_x() + x - cw;
-        params.y = mid_y() + y - ch;
+        params.x = mid_x() + x - w;
+        params.y = mid_y() + y - h;
 
-        params.width = 2 * cw;
-        params.height = 2 * ch;
+        params.width = 2 * w;
+        params.height = 2 * h;
+
 
         cell.setLayoutParams(params);
     }
 
-    private void relateCell(Cell source, Cell target, int distance, int angle) {
+    private void relateCellByAngle(Cell source, Cell target, int distance, int angle) {
         int x0 = source.x();
         int y0 = source.y();
 
         int x1 = (int) (x0 + distance*Math.cos(Math.toRadians(angle)));
         int y1 = (int) (y0 + distance*Math.sin(Math.toRadians(angle)));
 
+        target.setAngle(angle);
         pinCell(target, x1, y1);
     }
 
@@ -236,5 +223,15 @@ public class NetworkLayout extends AbsoluteLayout {
         canvas.drawLine(linePts [0], linePts [1], linePts [2], linePts [3], paint);
         canvas.drawLine(linePts2 [0], linePts2 [1], linePts2 [2], linePts2 [3], paint);
     }
+
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+    int mid_x, relay_x;
+    public int mid_x() { return mid_x - relay_x; }
+
+    int mid_y, relay_y;
+    public int mid_y() { return mid_y - relay_y; }
 
 }

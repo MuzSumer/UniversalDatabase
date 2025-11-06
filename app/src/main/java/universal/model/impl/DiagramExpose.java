@@ -113,6 +113,38 @@ public class DiagramExpose implements Diagram {
     }
 
 
+    public void removeTree(UniversalModel model) {
+        removeChildren(model);
+
+        UniversalModel source = getStore().findSource(model.getId());
+        if (source != null) {
+            String targets = source.getTargets();;
+
+            targets = DiagramUtil.removeReference(targets, model.getId());
+
+            source.setTargets(targets);
+        }
+
+        getStore().removeModel(model.getId());
+    }
+
+    private void removeChildren(UniversalModel model) {
+
+        String targets = model.getTargets();
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+
+                UniversalModel target = getStore().findModel(target_id);
+                if (target != null) removeChildren(target);
+
+                getStore().removeModel(target_id);
+            }//empty
+        }//list
+    }
+
     public UniversalModel getRootModel() {
         UniversalModel model = getStore().findModel(getStore().getRootId());
         return model;
@@ -216,8 +248,8 @@ public class DiagramExpose implements Diagram {
                     // edit
                     Drawable blue = getContext().getDrawable(R.drawable.item_dot_blue);
                     t = 77;
-                    int il = mv.getImage().getRight() + 16;
-                    DiagramUtil.setDBounds(blue, 16, il, t);
+                    //int il = mv.getImage().getRight() + 16;
+                    DiagramUtil.setDBounds(blue, 16, l, t);
 
                     // location
                     Drawable red = getContext().getDrawable(R.drawable.item_dot_red);

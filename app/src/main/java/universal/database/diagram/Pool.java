@@ -84,11 +84,11 @@ public class Pool extends Fragment implements ResponsiveModel {
 
 
         if (expo().getStore().size() < 1) {
-            for (int p=0; p<8; p++) {
+            for (int p=0; p<20; p++) {
                 String ps = Integer.toString(p+1);
 
                 UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
-                model.setSymbol(ps);
+                model.setSymbol(DiagramUtil.randomSymbol(1000));
             }
         }
     }
