@@ -558,7 +558,9 @@ public class Navigator extends Fragment implements ResponsiveModel {
             return;
         }
 
-        if (model.getId().equals(focused.getId())) {
+        boolean isFocused = model.getId().equals(focused.getId());
+
+        if (!isFocused) {
             selectAndFocusCell(model);
 
             return;
