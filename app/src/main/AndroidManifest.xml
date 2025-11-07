@@ -24,7 +24,8 @@
         <activity android:name=".report.NetworkReport" />
 
         <activity android:name=".diagram.UniversalDiagram" />
-        <activity android:name=".diagram.UniversalNavigator" />
+        <activity android:name=".diagram.network.UniversalNavigator" />
+        <activity android:name=".diagram.UniversalModelViewer" />
 
         <activity android:name=".report.ReportBrowser" />
 

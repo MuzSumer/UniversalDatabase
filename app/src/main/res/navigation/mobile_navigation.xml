@@ -19,12 +19,12 @@
 
     <fragment
         android:id="@+id/nav_tab2"
-        android:name="universal.database.diagram.Network"
+        android:name="universal.database.diagram.network.Network"
         android:label="@string/title_tab2" />
 
     <fragment
         android:id="@+id/nav_tab3"
-        android:name="universal.database.diagram.Navigator"
+        android:name="universal.database.diagram.network.Navigator"
         android:label="@string/title_tab3"
         tools:layout="@layout/tab3_navigator" />
 </navigation>

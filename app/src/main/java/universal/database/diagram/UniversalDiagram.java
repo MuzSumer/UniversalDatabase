@@ -21,8 +21,6 @@ import java.util.Comparator;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.report.ReportBrowser;
-import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
@@ -391,33 +389,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         }
 
 
-        String content = model.getContent();
-        if (content.isEmpty()) return;
-
-        // open url
-        if (DiagramUtil.isRemote(content)) {
-            Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", model.getContent());
-
-            startActivity(intent);
-
-            return;
-        }
-
-        // search content
-        {
-
-            Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
-
-            startActivity(intent);
-        }//search
+        expo().openCell(UniversalDiagram.this, id);
     };
 
 

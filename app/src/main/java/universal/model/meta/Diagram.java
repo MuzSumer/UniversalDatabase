@@ -5,6 +5,7 @@
 */
 package universal.model.meta;
 
+import android.app.Activity;
 import android.content.Context;
 import android.view.View;
 
@@ -50,6 +51,8 @@ public interface Diagram {
     void redraw(boolean full_redraw);
 
 
+
+
     void scrollToEnd();
     void scrollToTop();
     void scrollBy(int x, int y);
@@ -57,8 +60,11 @@ public interface Diagram {
     void scrollToView(View view);
 
 
+
+
     String getSelected();
     void setSelected(String id);
+
 
     /**
      * the root model of the diagram
@@ -73,8 +79,14 @@ public interface Diagram {
     UniversalModel getSelectedModel();
 
 
+
+
     void removeTree(UniversalModel model);
 
+
+
+
+    void openCell(Activity activity, String id);
 
     Cell findCell(UniversalModel model);
     Cell addCell(UniversalModel model);

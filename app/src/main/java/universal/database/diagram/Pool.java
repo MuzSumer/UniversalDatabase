@@ -22,7 +22,6 @@ import java.util.Arrays;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.database.report.PoolReport;
-import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -207,7 +206,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
          */
 
-        mv.itemView.setOnClickListener(selectCell());
+        mv.itemView.setOnClickListener(openCell());
 
 
         {
@@ -452,32 +451,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         }
 
 
-        String content = model.getContent();
-        if (content.isEmpty()) return;
-
-        // open url
-        if (DiagramUtil.isRemote(content)) {
-            Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(getContext(), ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", model.getContent());
-
-            startActivity(intent);
-
-            return;
-        }
-
-        // search content
-        {
-            Toast.makeText(getContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(getContext(), ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
-
-            startActivity(intent);
-        }//search
+        expo().openCell(getActivity(), id);
 
     };
 

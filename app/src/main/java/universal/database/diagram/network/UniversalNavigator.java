@@ -1,4 +1,4 @@
-package universal.database.diagram;
+package universal.database.diagram.network;
 
 import android.content.Intent;
 import android.content.res.Resources;
@@ -19,7 +19,7 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.report.ReportBrowser;
+import universal.database.diagram.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
@@ -619,33 +619,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         }
 
 
-        String content = model.getContent();
-        if (content.isEmpty()) return;
-
-        // open url
-        if (DiagramUtil.isRemote(content)) {
-            Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", model.getContent());
-
-            startActivity(intent);
-
-            return;
-        }
-
-        // search content
-        {
-
-            Toast.makeText(getApplicationContext(), R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(getApplicationContext(), ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
-
-            startActivity(intent);
-        }//search
+        expo().openCell(UniversalNavigator.this, id);
     };
 
 

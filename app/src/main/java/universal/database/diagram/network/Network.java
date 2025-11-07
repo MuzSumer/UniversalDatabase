@@ -1,4 +1,4 @@
-package universal.database.diagram;
+package universal.database.diagram.network;
 
 import static android.view.View.GONE;
 
@@ -16,9 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.diagram.network.AbstractCell;
-import universal.database.diagram.network.NetworkCell;
-import universal.database.diagram.network.NetworkLayout;
+import universal.database.diagram.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
