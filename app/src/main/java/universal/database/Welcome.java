@@ -76,7 +76,14 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
             return true;
         }
 
+        // show backup
+        if (id == R.id.action_backup) {
 
+            Intent intent = new Intent(this, AppBackup.class);
+            startActivity(intent);
+
+            return true;
+        }
 
         // show guide
         if (id == R.id.action_guide) {
@@ -92,6 +99,8 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
             return true;
         }
 
+
+        // voice on/off
         if (id == R.id.action_switch) {
             boolean old = aloud;
 
