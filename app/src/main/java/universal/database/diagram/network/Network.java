@@ -348,7 +348,11 @@ public class Network extends Fragment implements ResponsiveModel {
     }
 
     private void expandTargets(UniversalModel source) {
-        String[] list = source.getTargets().split(",");
+
+        collapseSiblings(source);
+
+        String targets = source.getTargets();
+        String[] list = targets.split(",");
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
@@ -368,8 +372,61 @@ public class Network extends Fragment implements ResponsiveModel {
         redrawCells();
     }
 
+
+    private void collapseElder(UniversalModel younger) {
+        if (younger == null) return;
+
+        UniversalModel elder = expo().getStore().getElderSibling(younger);
+        if (elder != null) collapseElder(elder);
+
+        collapseTargets(younger, null);
+
+    }
+
+    private void collapseYounger(UniversalModel elder) {
+        if (elder == null) return;
+
+        UniversalModel younger = expo().getStore().getYoungerSibling(elder);
+        if (younger != null) collapseYounger(younger);
+
+        collapseTargets(elder, null);
+
+    }
+    private void collapseSiblings(UniversalModel source) {
+        UniversalModel parent = expo().getStore().findSource(source.getId());
+        if (parent == null) return;
+
+
+        UniversalModel elder = expo().getStore().getElderSibling(source);
+        collapseElder(elder);
+
+        UniversalModel younger = expo().getStore().getYoungerSibling(source);
+        collapseYounger(younger);
+
+
+        /*
+        collapseTargets(parent, source.getId());
+
+        String targets = parent.getTargets();
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                if (!target_id.equals(source.getId())) {
+                    UniversalModel target = expo().getStore().findModel(target_id);
+
+                    if (target != null) {
+                        collapseTargets(target, null);
+                    }//target
+                }
+            }//empty
+        }//list
+         */
+    }
+
     private void collapseTargets(UniversalModel source, String exception) {
-        String[] list = source.getTargets().split(",");
+        String targets = source.getTargets();
+        String[] list = targets.split(",");
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {

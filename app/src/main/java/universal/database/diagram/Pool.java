@@ -210,7 +210,8 @@ public class Pool extends Fragment implements ResponsiveModel {
 
 
         {
-            mv.getSubject().setText(model.getSubject() + " " + model.getContent());
+            String subject = model.getSubject() + " " + model.getContent();
+            mv.getSubject().setText(subject);
         }//subject
 
         {
@@ -378,7 +379,7 @@ public class Pool extends Fragment implements ResponsiveModel {
             String id = view.getContentDescription().toString();
 
             if (id.equals(model.getId())) {
-                //expo().scrollToView(view);
+                expo().scrollToView(view);
             }
         }
     }

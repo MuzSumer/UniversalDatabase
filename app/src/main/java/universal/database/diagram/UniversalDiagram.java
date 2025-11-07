@@ -289,7 +289,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         UniversalModel focused = expo().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
-        if (focused != null) if (model.getId() == focused.getId()) registerForContextMenu(mv.getImage());
+        if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
 
     }//custom
 
@@ -313,7 +313,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             String id = view.getContentDescription().toString();
 
             if (id.equals(model.getId())) {
-                //expo().scrollToView(view);
+                expo().scrollToView(view);
             }
         }
     }

@@ -510,7 +510,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             String id = view.getContentDescription().toString();
 
             if (id.equals(model.getId())) {
-                //expo().scrollToView(view);
+                expo().scrollToView(view);
             }
         }
     }
