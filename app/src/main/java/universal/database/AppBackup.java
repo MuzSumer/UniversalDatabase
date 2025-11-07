@@ -49,6 +49,7 @@ public class AppBackup extends AppCompatActivity {
 
             expo().getStore().loadRemoteModel(expo(), url);
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().redraw(true);
 
         });
 
