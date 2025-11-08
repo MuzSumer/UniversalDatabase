@@ -47,9 +47,11 @@ public class AppBackup extends AppCompatActivity {
         Button load = findViewById(R.id.action_load);
         load.setOnClickListener(v -> {
 
+
             expo().getStore().loadRemoteModel(expo(), url);
+
+
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
-            expo().redraw(true);
 
         });
 

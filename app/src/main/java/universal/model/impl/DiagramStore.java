@@ -198,8 +198,7 @@ public class DiagramStore extends XMLStore implements Store {
     /* --------------------------------windvolt-------------------------------- */
 
 
-    public boolean loadRemoteModel(Diagram diagram,
-                                   String url) {
+    public boolean loadRemoteModel(Diagram diagram, String url) {
 
         new ModelLoader(diagram).execute(url);
 
@@ -774,7 +773,7 @@ public class DiagramStore extends XMLStore implements Store {
                 int i = Integer.parseInt(exp);
 
                 if (i < 1) return false;
-                if (i > 154) return false;
+                if (i > 1000) return false;
 
                 return true;
             } catch (Exception e) {
@@ -796,11 +795,11 @@ public class DiagramStore extends XMLStore implements Store {
             if (isToolImage(url)) {
 
                 String numeric = url;
-                while (numeric.length() < 3) {
+                while (numeric.length() < 4) {
                     numeric = concat0(numeric);
                 }
 
-                url = "https://windvolt.eu/model/icons/actn/actn" + numeric + ".gif";
+                url = "https://windvolt.de/image/vector/i" + numeric + ".png";
             }
 
 
