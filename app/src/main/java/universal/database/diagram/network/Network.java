@@ -521,7 +521,8 @@ public class Network extends Fragment implements ResponsiveModel {
             boolean isFocused = id.equals(expo().getSelected());
 
             if (!isFocused) {
-                expo().selectAndFocusModel(model);
+                expo().setFocus(id, true);
+                expo().redraw(true);
 
                 redrawCells();
             }
@@ -540,7 +541,8 @@ public class Network extends Fragment implements ResponsiveModel {
             boolean isFocused = id.equals(expo().getSelected());
 
             if (!isFocused) {
-                expo().selectAndFocusModel(model);
+                expo().setFocus(id, true);
+                expo().redraw(true);
 
                 redrawCells();
 
@@ -565,13 +567,13 @@ public class Network extends Fragment implements ResponsiveModel {
             String id = view.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            if (model == null) return;
 
             boolean isFocused = id.equals(expo().getSelected());
 
             if (!isFocused) {
 
-                expo().selectAndFocusModel(model);
+                expo().setFocus(id, true);
+                expo().redraw(true);
 
                 redrawCells();
 
