@@ -456,7 +456,4 @@ public class Pool extends Fragment implements ResponsiveModel {
 
     };
 
-
-
-
 }

@@ -70,6 +70,9 @@ public class DiagramExpose implements Diagram {
         return diagram.getHeight();
     }
 
+
+
+
     public String getFolder() { return folder; }
     public void setFolder(String value) { folder = value; }
 

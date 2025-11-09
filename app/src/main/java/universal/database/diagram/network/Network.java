@@ -34,7 +34,7 @@ public class Network extends Fragment implements ResponsiveModel {
     public DiagramExpose expo() { return expo; }
 
 
-    NetworkLayout network;
+    NetworkLayoutAbsolute network;
 
 
 
@@ -46,7 +46,7 @@ public class Network extends Fragment implements ResponsiveModel {
         registerActions(view);
 
 
-        network = new NetworkLayout(getContext());
+        network = new NetworkLayoutAbsolute(getContext());
 
 
         Point displaySize = new Point();
