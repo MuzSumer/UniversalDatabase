@@ -13,14 +13,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import universal.database.R;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 public class UniversalModelViewer extends AppCompatActivity {
 
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     String title;

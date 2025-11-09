@@ -20,15 +20,15 @@ import java.io.File;
 import java.util.ArrayList;
 
 import universal.database.R;
-import universal.model.impl.DiagramExpose;
+import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
 
 public class RemoveFolder extends DialogFragment {
 
-    DiagramExpose diagram;
+    Diagram diagram;
 
-    public RemoveFolder(DiagramExpose activity) {
+    public RemoveFolder(Diagram activity) {
         diagram = activity;
     }
 

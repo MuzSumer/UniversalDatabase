@@ -9,14 +9,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 
 public class AppBackup extends AppCompatActivity {
 
     String namespace = "pool.xml";
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     @Override

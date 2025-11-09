@@ -20,6 +20,7 @@ import androidx.core.view.MenuCompat;
 import universal.database.R;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
@@ -32,7 +33,7 @@ public class PoolReport extends Report {
 
     String namespace;
 
-    DiagramExpose expo;
+    Diagram expo;
 
 
     @Override

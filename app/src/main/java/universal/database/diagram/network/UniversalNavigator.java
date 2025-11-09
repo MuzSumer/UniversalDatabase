@@ -25,17 +25,18 @@ import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 public class UniversalNavigator extends AppCompatActivity implements ResponsiveModel {
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
-    DiagramExpose master;
-    public DiagramExpose master() { return master; }
+    Diagram master;
+    public Diagram master() { return master; }
 
 
     String namespace;
@@ -103,7 +104,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
             showTargets(source);
         }
 
-        selectAndFocusCell(model);
+        expo().selectAndFocusModel(model);
         expo().redraw(true);
     }
 
@@ -424,6 +425,8 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         return level;
     }
 
+
+
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
         DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
@@ -491,142 +494,142 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
 
 
 
-    public View.OnClickListener navigateCell() { return cellNavigate; }
-
-    public View.OnClickListener selectCell() { return cellSelect; }
-
-
-    public View.OnClickListener openCell() { return cellOpen; }
-
-
-    public View.OnClickListener editCell() { return cellEdit; }
 
 
 
-    public void scrollToView(UniversalModel model) {
-        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
 
-            View view = expo().getDiagram().getChildAt(p);
-            String id = view.getContentDescription().toString();
+    private class CellNavigate implements View.OnClickListener {
 
-            if (id.equals(model.getId())) {
-                expo().scrollToView(view);
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            UniversalModel focused = expo().getSelectedModel();
+
+            if (focused == null) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+            boolean isFocused = model.getId().equals(focused.getId());
+
+            if (!isFocused) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            String targets = model.getTargets();
+            if (targets.isEmpty()) return;
+
+            if (isExpanded(model)) hideTargets(model);
+            else showTargets(model);
+
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().redraw(true);
+        }
+    }
+    private class CellSelect implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            boolean focused = id.equals(expo().getSelected());
+
+
+            if (!focused) {
+
+                expo().selectAndFocusModel(model);
             }
         }
     }
+    private class CellEdit implements View.OnClickListener {
 
-    private void selectAndFocusCell(UniversalModel model) {
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
 
-        Welcome.speak(model.getSubject());
-        //speak(model.getSubject());
+            Welcome.speak(model.getSubject());
 
-        expo().setFocus(model.getId(), false);
-        expo().redraw(false);
 
-        scrollToView(model);
+
+            UniversalModel focused = expo().getSelectedModel();
+
+            if (focused == null) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+            boolean isFocused = model.getId().equals(focused.getId());
+
+
+            if (!isFocused) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            Resources res = getResources();
+
+            String[] array_type = res.getStringArray(R.array.type_speak);
+            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+            String[] array_state = res.getStringArray(R.array.state);
+            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+            EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
+            editor.show(getSupportFragmentManager(), "");
+        }
+    }
+    private class CellOpen implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            boolean isFocused = id.equals(expo().getSelected());
+
+            if (!isFocused) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            expo().openCell(UniversalNavigator.this, id);
+        }
     }
 
 
 
 
-    private final View.OnClickListener cellNavigate = v -> {
-
-        String id = v.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        UniversalModel focused = expo().getSelectedModel();
-
-        if (focused == null) {
-            selectAndFocusCell(model);
-
-            return;
-        }
-
-        boolean isFocused = model.getId().equals(focused.getId());
-
-        if (!isFocused) {
-            selectAndFocusCell(model);
-
-            return;
-        }
 
 
-        String targets = model.getTargets();
-        if (targets.isEmpty()) return;
-
-        if (isExpanded(model)) hideTargets(model);
-        else showTargets(model);
-
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-        expo().redraw(true);
-    };
-
-    private final View.OnClickListener cellSelect = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        if (!expo().getSelected().equals(id)) {
-            Welcome.speak(model.getSubject());
-        }
-
-        expo().setFocus(id, false);
-    };
-
-    private final View.OnClickListener cellEdit = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
 
 
-        UniversalModel focused = expo().getSelectedModel();
-
-        if (focused == null) {
-            selectAndFocusCell(model);
-
-            return;
-        }
-
-        boolean isFocused = model.getId().equals(focused.getId());
-
-        if (!isFocused) {
-            selectAndFocusCell(model);
-
-            return;
-        }
-
-        Resources res = getApplicationContext().getResources();
-
-        String[] array_type = res.getStringArray(R.array.type_speak);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-        String[] array_state = res.getStringArray(R.array.state);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-        EditorProperties editor = new EditorProperties(expo(), UniversalNavigator.this, types, states, model);
-        editor.show(getSupportFragmentManager(), "");
-
-
-    };
-
-    private final View.OnClickListener cellOpen = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        if (!expo().getSelected().equals(id)) {
-
-            selectAndFocusCell(model);
-            return;
-        }
-
-
-        expo().openCell(UniversalNavigator.this, id);
-    };
+    private final CellSelect selectCell = new CellSelect();
+    private final CellEdit editCell = new CellEdit();
+    private final CellOpen openCell = new CellOpen();
+    private final CellNavigate navigateCell = new CellNavigate();
 
 
 
 
 
-
+    public View.OnClickListener navigateCell() { return navigateCell; }
+    public View.OnClickListener selectCell() { return selectCell; }
+    public View.OnClickListener openCell() { return openCell; }
+    public View.OnClickListener editCell() { return editCell; }
 
 
 

@@ -25,13 +25,14 @@ import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 public class UniversalDiagram extends AppCompatActivity implements ResponsiveModel {
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
     String namespace;
     String folder;
@@ -295,102 +296,110 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
 
 
 
-    public View.OnClickListener selectCell() { return cellSelect; }
-
-
-    public View.OnClickListener openCell() { return cellOpen; }
-
-
-    public View.OnClickListener editCell() { return cellEdit; }
 
 
 
+    private class CellSelect implements View.OnClickListener {
 
-    public void scrollToView(UniversalModel model) {
-        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
 
-            View view = expo().getDiagram().getChildAt(p);
-            String id = view.getContentDescription().toString();
+            boolean focused = id.equals(expo().getSelected());
 
-            if (id.equals(model.getId())) {
-                expo().scrollToView(view);
+            if (!focused) {
+                expo.selectAndFocusModel(model);
             }
         }
     }
+    private class CellEdit implements View.OnClickListener {
 
-    private void selectAndFocusCell(UniversalModel model) {
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
 
-        Welcome.speak(model.getSubject());
+            Welcome.speak(model.getSubject());
 
-        expo().setFocus(model.getId(), false);
-        expo().redraw(false);
 
-        scrollToView(model);
+
+            UniversalModel focused = expo().getSelectedModel();
+
+            if (focused == null) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+            boolean isFocused = model.getId().equals(focused.getId());
+
+
+            if (!isFocused) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            Resources res = getResources();
+
+            String[] array_type = res.getStringArray(R.array.type_speak);
+            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+            String[] array_state = res.getStringArray(R.array.state);
+            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+            EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
+            editor.show(getSupportFragmentManager(), "");
+        }
+    }
+    private class CellOpen implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            boolean isFocused = id.equals(expo().getSelected());
+
+            if (!isFocused) {
+
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            expo().openCell(UniversalDiagram.this, id);
+        }
     }
 
 
 
 
-    private final View.OnClickListener cellSelect = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        if (!expo().getSelected().equals(id)) {
-            selectAndFocusCell(model);
-        }
-
-    };
-
-    private final View.OnClickListener cellEdit = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
 
 
-        UniversalModel focused = expo().getSelectedModel();
-
-        if (focused == null) {
-            selectAndFocusCell(model);
-
-            return;
-        }
-
-        boolean isFocused = model.getId().equals(focused.getId());
-
-        if (!isFocused) {
-            selectAndFocusCell(model);
-
-            return;
-        }
 
 
-        Resources res = getApplicationContext().getResources();
-
-        String[] array_type = res.getStringArray(R.array.type_speak);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-        String[] array_state = res.getStringArray(R.array.state);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-        EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
-        editor.show(getSupportFragmentManager(), "");
-
-    };
-
-    private final View.OnClickListener cellOpen = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        if (!expo().getSelected().equals(id)) {
-
-            selectAndFocusCell(model);
-
-            return;
-        }
+    private final CellSelect selectCell = new CellSelect();
+    private final CellEdit editCell = new CellEdit();
+    private final CellOpen openCell = new CellOpen();
 
 
-        expo().openCell(UniversalDiagram.this, id);
-    };
+    public View.OnClickListener selectCell() { return selectCell; }
+    public View.OnClickListener openCell() { return openCell; }
+    public View.OnClickListener editCell() { return editCell; }
+
+
+
+
+
+
+
+
+
 
 
 

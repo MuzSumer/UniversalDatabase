@@ -9,6 +9,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.view.View;
 
+import androidx.recyclerview.widget.RecyclerView;
+
+import universal.database.diagram.ResponsiveModel;
+
 public interface Diagram {
 
     Context getContext();
@@ -50,8 +54,7 @@ public interface Diagram {
 
     void redraw(boolean full_redraw);
 
-
-
+    void selectAndFocusModel(UniversalModel model);
 
     void scrollToEnd();
     void scrollToTop();
@@ -79,6 +82,7 @@ public interface Diagram {
     UniversalModel getSelectedModel();
 
 
+    RecyclerView.Adapter createModelAdapter(ResponsiveModel parent, int layout);
 
 
     void removeTree(UniversalModel model);
@@ -92,4 +96,5 @@ public interface Diagram {
     Cell addCell(UniversalModel model);
     void removeCell(UniversalModel model);
 
+    RecyclerView getDiagram();
 }

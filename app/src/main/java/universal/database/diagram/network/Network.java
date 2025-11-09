@@ -22,6 +22,7 @@ import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Cell;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
@@ -30,8 +31,8 @@ public class Network extends Fragment implements ResponsiveModel {
 
     final static String namespace = "network.xml";
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     NetworkLayoutAbsolute network;
@@ -508,8 +509,8 @@ public class Network extends Fragment implements ResponsiveModel {
 
 
 
-    public View.OnClickListener selectCell() { return selectCell; }
-    private final CellSelect selectCell = new CellSelect();
+
+
     private class CellSelect implements View.OnClickListener {
 
         @Override
@@ -520,20 +521,13 @@ public class Network extends Fragment implements ResponsiveModel {
             boolean isFocused = id.equals(expo().getSelected());
 
             if (!isFocused) {
-                Welcome.speak(model.getSubject());
-
-                expo().setFocus(id, false);
-                expo().redraw(false);
+                expo().selectAndFocusModel(model);
 
                 redrawCells();
             }
 
         }
     }//CellSelect
-
-
-    public View.OnClickListener navigateCell() { return navigateCell; }
-    private final CellNavigate navigateCell = new CellNavigate();
     private class CellNavigate implements View.OnClickListener {
 
         @Override
@@ -546,8 +540,7 @@ public class Network extends Fragment implements ResponsiveModel {
             boolean isFocused = id.equals(expo().getSelected());
 
             if (!isFocused) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(false);
+                expo().selectAndFocusModel(model);
 
                 redrawCells();
 
@@ -565,10 +558,6 @@ public class Network extends Fragment implements ResponsiveModel {
             }
         }
     }//SetFocus
-
-
-    public View.OnClickListener editCell() { return editCell; }
-    private final CellEdit editCell = new CellEdit();
     private class CellEdit implements View.OnClickListener {
 
         @Override
@@ -582,10 +571,7 @@ public class Network extends Fragment implements ResponsiveModel {
 
             if (!isFocused) {
 
-                Welcome.speak(model.getSubject());
-
-                expo().setFocus(model.getId(), false);
-                expo().redraw(false);
+                expo().selectAndFocusModel(model);
 
                 redrawCells();
 
@@ -596,8 +582,18 @@ public class Network extends Fragment implements ResponsiveModel {
             dialog.show(getChildFragmentManager(), "cell");
 
         }
-    }
+    }//cellEdit
 
+
+
+
+    public View.OnClickListener navigateCell() { return navigateCell; }
+    public View.OnClickListener selectCell() { return selectCell; }
+    public View.OnClickListener editCell() { return editCell; }
+
+    private final CellSelect selectCell = new CellSelect();
+    private final CellNavigate navigateCell = new CellNavigate();
+    private final CellEdit editCell = new CellEdit();
 
     /* --------------------------------windvolt-------------------------------- */
 

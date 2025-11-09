@@ -29,6 +29,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.diagram.ResponsiveModel;
 import universal.database.diagram.UniversalModelViewer;
 import universal.database.report.ReportBrowser;
@@ -241,6 +242,9 @@ public class DiagramExpose implements Diagram {
     }
 
 
+
+
+
     public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
         UniversalModelViewHolder mv = (UniversalModelViewHolder) set_mv;
 
@@ -414,6 +418,43 @@ public class DiagramExpose implements Diagram {
 
 
 
+
+
+
+    public class UniversalModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+        ResponsiveModel parent;
+        int layout;
+
+        public UniversalModelAdapter(ResponsiveModel set_parent, int set_layout) {
+            parent = set_parent;
+            layout = set_layout;
+        }
+
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            return createModelView(
+                    LayoutInflater.from(getContext()).inflate(layout, parent, false)
+            );
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+            UniversalModel model = getStore().getModelAt(position);
+
+            writeModelToView(holder, model);
+            if (parent != null) parent.customizeModelView(holder, model);
+        }
+
+        @Override
+        public int getItemCount() {
+            return getStore().size();
+        }
+    }
+
+
     public static class UniversalModelViewHolder extends RecyclerView.ViewHolder {
 
         ConstraintLayout layout;
@@ -483,38 +524,35 @@ public class DiagramExpose implements Diagram {
     }
 
 
-    public class UniversalModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-
-        ResponsiveModel parent;
-        int layout;
-
-        public UniversalModelAdapter(ResponsiveModel set_parent, int set_layout) {
-            parent = set_parent;
-            layout = set_layout;
-        }
 
 
-        @NonNull
-        @Override
-        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return createModelView(
-                    LayoutInflater.from(getContext()).inflate(layout, parent, false)
-            );
-        }
 
-        @Override
-        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            UniversalModel model = getStore().getModelAt(position);
 
-            writeModelToView(holder, model);
-            if (parent != null) parent.customizeModelView(holder, model);
-        }
 
-        @Override
-        public int getItemCount() {
-            return getStore().size();
+
+    private void scrollToView(UniversalModel model) {
+        for (int p=0; p<getDiagram().getChildCount(); p++) {
+
+            View view = getDiagram().getChildAt(p);
+            String id = view.getContentDescription().toString();
+
+            if (id.equals(model.getId())) {
+                scrollToView(view);
+            }
         }
     }
+
+    public void selectAndFocusModel(UniversalModel model) {
+
+        Welcome.speak(model.getSubject());
+
+        setFocus(model.getId(), false);
+        redraw(false);
+
+        scrollToView(model);
+    }
+
+
 
 
 

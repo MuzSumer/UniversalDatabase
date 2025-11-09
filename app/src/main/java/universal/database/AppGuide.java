@@ -1,5 +1,6 @@
 package universal.database;
 
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -9,18 +10,24 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import universal.database.diagram.ResponsiveModel;
+import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 
-public class AppGuide extends AppCompatActivity {
+public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     final static String namespace = "guide.xml";
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     @Override
@@ -86,6 +93,16 @@ public class AppGuide extends AppCompatActivity {
     }
 
 
+    @Override
+    public void submitModel(UniversalModel model) {
+
+    }
+
+    @Override
+    public void submitNewModel(UniversalModel model) {
+
+    }
+
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
         /*
@@ -123,65 +140,99 @@ public class AppGuide extends AppCompatActivity {
     }//custom
 
 
+    private class CellSelect implements View.OnClickListener {
 
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
 
-    public View.OnClickListener selectCell() { return cellSelect; }
-
-
-    public View.OnClickListener openCell() { return cellOpen; }
-
-
-    public View.OnClickListener editCell() { return cellEdit; }
-
-
-
-    private final View.OnClickListener cellSelect = view -> {
-        String id = view.getContentDescription().toString();
-
-        expo().setFocus(id, false);
-    };
-
-    private final View.OnClickListener cellEdit = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-
-        UniversalModel focused = expo().getSelectedModel();
-
-        if (focused == null) {
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
-
-            return;
-        }
-
-        boolean isFocused = model.getId().equals(focused.getId());
-
-        if (!isFocused) {
-            expo().setFocus(model.getId(), false);
-            expo().redraw(true);
-        }
-
-
-    };
-
-    private final View.OnClickListener cellOpen = view -> {
-        String id = view.getContentDescription().toString();
-
-        if (!expo().getSelected().equals(id)) {
-
+            boolean focused = id.equals(expo().getSelected());
             expo().setFocus(id, false);
+
+            if (!focused) {
+                expo.selectAndFocusModel(model);
+            }
         }
+    }
+    private class CellEdit implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            Welcome.speak(model.getSubject());
 
 
-        /*
-        Intent intent = new Intent(getActivity(), ViewPlace.class);
-        intent.putExtra("namespace", expo().getNamespace());
-        intent.putExtra("folder", expo().getFolder());
-        intent.putExtra("id", id);
 
-        startActivity(intent);
-         */
+            UniversalModel focused = expo().getSelectedModel();
 
-    };
+            if (focused == null) {
+                expo().setFocus(model.getId(), false);
+                expo().redraw(false);
+
+                return;
+            }
+
+            boolean isFocused = model.getId().equals(focused.getId());
+
+
+            if (!isFocused) {
+                expo().setFocus(model.getId(), false);
+                expo().redraw(true);
+
+                return;
+            }
+
+
+            Resources res = getResources();
+
+            String[] array_type = res.getStringArray(R.array.type_speak);
+            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+            String[] array_state = res.getStringArray(R.array.state);
+            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+            EditorProperties editor = new EditorProperties(expo(), AppGuide.this, types, states, model);
+            editor.show(getSupportFragmentManager(), "");
+        }
+    }
+    private class CellOpen implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            if (!expo().getSelected().equals(id)) {
+
+                expo().setFocus(id, false);
+
+                Welcome.speak(model.getSubject());
+                return;
+            }
+
+
+            expo().openCell(AppGuide.this, id);
+        }
+    }
+
+
+
+
+
+
+
+
+    private final CellSelect selectCell = new CellSelect();
+    private final CellEdit editCell = new CellEdit();
+    private final CellOpen openCell = new CellOpen();
+
+
+    public View.OnClickListener selectCell() { return selectCell; }
+    public View.OnClickListener openCell() { return openCell; }
+    public View.OnClickListener editCell() { return editCell; }
+
 }

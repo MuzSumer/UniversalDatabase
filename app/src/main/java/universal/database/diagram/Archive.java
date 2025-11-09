@@ -22,6 +22,7 @@ import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
@@ -30,8 +31,8 @@ public class Archive extends Fragment implements ResponsiveModel {
 
     final static String namespace = "archive.xml";
 
-    DiagramExpose expo;
-    public DiagramExpose expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
 
@@ -109,14 +110,7 @@ public class Archive extends Fragment implements ResponsiveModel {
                     editor.show(getChildFragmentManager(), "");
 
                     
-                    /*
-                    UniversalModel model = expo().getStore().createDefaultModel("Anwendungsgebiet", "Medikament");
-                        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
-                        expo().setFocus(model.getId(), false);
-
-                        expo().scrollToEnd();
-                     */
                 }
         );
 
@@ -215,35 +209,124 @@ public class Archive extends Fragment implements ResponsiveModel {
         mv.getDate().setOnClickListener(v -> {
 
             if (focused == null) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
+                expo().selectAndFocusModel(model);
 
-                Welcome.speak(model.getSubject());
                 return;
             }
 
             boolean isFocused = model.getId().equals(focused.getId());
 
             if (!isFocused) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
+                expo().selectAndFocusModel(model);
 
-                Welcome.speak(model.getSubject());
                 return;
             }
 
-            expo().setFocus(model.getId(), false);
-            expo().redraw(true);
+            expo().selectAndFocusModel(model);
 
-            Welcome.speak(model.getSubject());
             //StockUpDialog dialog = new StockUpDialog(expo(), model);
             //dialog.show(getChildFragmentManager(), "");
-            expo().redraw(true);
 
         });
 
 
     }//custom
+
+
+
+
+
+
+    private class CellSelect implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            boolean focused = id.equals(expo().getSelected());
+
+            if (!focused) {
+                expo.selectAndFocusModel(model);
+            }
+        }
+    }
+    private class CellEdit implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            Welcome.speak(model.getSubject());
+
+
+
+            UniversalModel focused = expo().getSelectedModel();
+
+            if (focused == null) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+            boolean isFocused = model.getId().equals(focused.getId());
+
+
+            if (!isFocused) {
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
+            editor.show(getChildFragmentManager(), "");
+        }
+    }
+    private class CellOpen implements View.OnClickListener {
+
+        @Override
+        public void onClick(View v) {
+            String id = v.getContentDescription().toString();
+            UniversalModel model = expo().getStore().findModel(id);
+
+            boolean isFocused = id.equals(expo().getSelected());
+
+            if (!isFocused) {
+
+                expo().selectAndFocusModel(model);
+
+                return;
+            }
+
+
+            Intent intent = new Intent(getActivity(), UniversalDiagram.class);
+            intent.putExtra("namespace", "model.xml");
+            intent.putExtra("folder", model.getContent());
+            intent.putExtra("title", model.getSubject());
+            //intent.putExtra("id", id);
+
+            startActivity(intent);
+        }
+    }
+
+
+
+
+
+
+
+
+    private final CellSelect selectCell = new CellSelect();
+    private final CellEdit editCell = new CellEdit();
+    private final CellOpen openCell = new CellOpen();
+
+
+    public View.OnClickListener selectCell() { return selectCell; }
+    public View.OnClickListener openCell() { return openCell; }
+    public View.OnClickListener editCell() { return editCell; }
+
 
 
 
@@ -321,112 +404,5 @@ public class Archive extends Fragment implements ResponsiveModel {
 
         return found;
     }
-
-
-
-
-
-
-
-
-
-    public View.OnClickListener selectCell() { return cellSelect; }
-
-
-    public View.OnClickListener openCell() { return cellOpen; }
-
-
-    public View.OnClickListener editCell() { return cellEdit; }
-
-
-    public void scrollToView(UniversalModel model) {
-        for (int p=0; p<expo().getDiagram().getChildCount(); p++) {
-
-            View view = expo().getDiagram().getChildAt(p);
-            String id = view.getContentDescription().toString();
-
-            if (id == model.getId()) {
-                expo().scrollToView(view);
-            }
-        }
-    }
-
-    private void selectAndFocusCell(UniversalModel model) {
-
-        Welcome.speak(model.getSubject());
-
-        expo().setFocus(model.getId(), false);
-        expo().redraw(false);
-
-        scrollToView(model);
-    }
-    private final View.OnClickListener cellSelect = view -> {
-        String id = view.getContentDescription().toString();
-
-        boolean focused = id.equals(expo().getSelected());
-
-        expo().setFocus(id, false);
-
-        if (!focused) {
-            UniversalModel m = expo().getStore().findModel(id);
-            Welcome.speak(m.getSubject());
-        }
-
-
-    };
-
-    private final View.OnClickListener cellEdit = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        Welcome.speak(model.getSubject());
-
-
-
-        UniversalModel focused = expo().getSelectedModel();
-
-        if (focused == null) {
-            expo().setFocus(model.getId(), false);
-            expo().redraw(false);
-
-            return;
-        }
-
-        boolean isFocused = model.getId().equals(focused.getId());
-
-        if (!isFocused) {
-            expo().setFocus(model.getId(), false);
-            expo().redraw(true);
-
-            return;
-        }
-
-        EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
-        editor.show(getChildFragmentManager(), "");
-
-    };
-
-    private final View.OnClickListener cellOpen = view -> {
-        String id = view.getContentDescription().toString();
-        UniversalModel model = expo().getStore().findModel(id);
-
-        if (!expo().getSelected().equals(id)) {
-
-            expo().setFocus(id, false);
-            String subject = model.getSubject();
-
-            Welcome.speak(subject);
-            return;
-        }
-
-
-        Intent intent = new Intent(getActivity(), UniversalDiagram.class);
-        intent.putExtra("namespace", "model.xml");
-        intent.putExtra("folder", model.getContent());
-        intent.putExtra("title", model.getSubject());
-        //intent.putExtra("id", id);
-
-        startActivity(intent);
-    };
 
 }
