@@ -56,7 +56,7 @@ public class NetworkReport extends Report {
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
-            actionBar.setTitle("Report");
+            actionBar.setTitle(getString(R.string.action_report));
         }
 
 

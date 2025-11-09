@@ -55,7 +55,7 @@ public class PoolReport extends Report {
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
-            actionBar.setTitle("Report");
+            actionBar.setTitle(getString(R.string.action_report));
         }
 
 
@@ -93,43 +93,18 @@ public class PoolReport extends Report {
     private String ltrPage() {
 
         // >>> header
-        String html = createHeader("Tagesplan");
+        String html = createHeader(getString(R.string.action_report));
 
 
 
         // add medication
 
-        for(int hour=0; hour<24; hour++) {
+        for (UniversalModel model : expo.getStore().getModels()) {
+
+            html = append(html, ltrModel(model));
 
 
-            html += "<table width='100%' border='1' valign='top'><tr>";
-
-            String timeslot = Integer.toString(hour);
-            if (timeslot.length() < 2) timeslot = "0" + timeslot;
-            timeslot += ":00";
-
-
-            //html += "<th style='padding:2px' valign='top'>";
-            //html += "<table width='100%' border='0'>";
-
-            String meds = "";
-            for (UniversalModel model : expo.getStore().getModels()) {
-                if (model.getTags().contains(timeslot)) {
-                    if (meds.isEmpty()) {
-                        meds = meds + model.getSubject();
-                    } else {
-                        meds = meds + newline + model.getSubject();
-                    }
-                }
-            }// model
-
-            html += "<tr>";
-            html += "<th style='text-align:left'>" + timeslot + "</th>";
-            html += "<th style='text-align:right'>" + meds + "</th>";
-            html += "</tr>";
-
-            html += "</table>";
-        }
+        }//next model
 
 
 
@@ -142,7 +117,7 @@ public class PoolReport extends Report {
         return html;
     }
 
-    private String unused_ltrModel(UniversalModel model) {
+    private String ltrModel(UniversalModel model) {
         String html = "";
 
         {// outline table

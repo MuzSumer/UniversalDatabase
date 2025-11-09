@@ -11,7 +11,7 @@
     <string name="app_backup">Backup</string>
 
 
-    <string name="action_report">Tagesplan</string>
+    <string name="action_report">Report</string>
     <string name="action_analyse">Analyse</string>
     <string name="action_order">Bestellung PDF</string>
     <string name="action_email">Bestellung E-Mail</string>
@@ -48,11 +48,12 @@
     <string name="dialog_selected_up">˄ selected up</string>
     <string name="dialog_selected_down">˅ selected down</string>
 
-    <string name="record_add">New Exposé</string>
+    <string name="record_add">New ...</string>
     <string name="record_select">select a record</string>
     <string name="record_select_model">select something</string>
 
     <string name="record_delete_warning">The item will be removed from your device.</string>
+
 
     <string name="action_print">print</string>
     <string name="action_load">loading ...</string>
