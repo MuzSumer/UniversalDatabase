@@ -41,7 +41,7 @@ public class NetworkReport extends Report {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.app_report);
+        setContentView(R.layout.html_report);
 
 
         namespace = getIntent().getStringExtra("namespace");

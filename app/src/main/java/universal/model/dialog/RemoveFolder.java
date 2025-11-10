@@ -40,7 +40,7 @@ public class RemoveFolder extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.folder_selection, null);
+        final View view = inflater.inflate(R.layout.folder_delete_consent, null);
 
 
         builder.setView(view);
