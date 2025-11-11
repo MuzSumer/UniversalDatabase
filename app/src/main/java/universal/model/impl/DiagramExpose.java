@@ -242,9 +242,6 @@ public class DiagramExpose implements Diagram {
     }
 
 
-
-
-
     public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
         UniversalModelViewHolder mv = (UniversalModelViewHolder) set_mv;
 
@@ -406,7 +403,6 @@ public class DiagramExpose implements Diagram {
 
 
     }
-
 
 
     public RecyclerView.Adapter createModelAdapter(ResponsiveModel parent, int layout) {

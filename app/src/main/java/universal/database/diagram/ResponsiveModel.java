@@ -10,6 +10,10 @@ public interface ResponsiveModel {
     void submitModel(UniversalModel model);
     void submitNewModel(UniversalModel model);
 
+
+    /**
+     * customize text, image, color, visibility
+     */
     void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model);
 
 }
