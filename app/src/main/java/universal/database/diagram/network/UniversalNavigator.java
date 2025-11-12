@@ -115,7 +115,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab3_navigator_action);
+        setContentView(R.layout.tab3_standalone);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
