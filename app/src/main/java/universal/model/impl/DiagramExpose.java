@@ -242,13 +242,17 @@ public class DiagramExpose implements Diagram {
     }
 
 
-    public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+    public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model, int position) {
         UniversalModelViewHolder mv = (UniversalModelViewHolder) set_mv;
 
         mv.itemView.setContentDescription(model.getId());
 
         ConstraintLayout layout = mv.getLayout();
         layout.setContentDescription(model.getId());
+
+        boolean even = 2 * (int)(position / 2) == position;
+
+
 
         // hovering
         /*
@@ -282,12 +286,21 @@ public class DiagramExpose implements Diagram {
              */
 
 
+        // even/odd
+
+
         {
             if (model.getId().equals(getSelected())) {
                 mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_selected));
+
                 //registerForContextMenu(mv.getImage());
             } else {
-                mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background));
+
+                if (even) mv.itemView.setBackground(
+                        AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background));
+
+                else mv.itemView.setBackground(
+                        AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background_odd));
                 //unregisterForContextMenu(mv.getImage());
             }
         }// selection
@@ -439,7 +452,7 @@ public class DiagramExpose implements Diagram {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             UniversalModel model = getStore().getModelAt(position);
 
-            writeModelToView(holder, model);
+            writeModelToView(holder, model, position);
             if (parent != null) parent.customizeModelView(holder, model);
         }
 
