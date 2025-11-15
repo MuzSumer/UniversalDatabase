@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.ContextMenu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
@@ -115,7 +113,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab3_standalone);
+        setContentView(R.layout.tab_standalone);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -137,7 +135,7 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalNavigator.this, R.layout.diagram_item_section));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalNavigator.this, R.layout.view_with_section));
 
     }
 
@@ -632,80 +630,5 @@ public class UniversalNavigator extends AppCompatActivity implements ResponsiveM
     public View.OnClickListener editCell() { return editCell; }
 
 
-
-
-
-
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-
-        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
-        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_down));
-    }
-
-    @Override
-    public boolean onContextItemSelected(MenuItem item) {
-
-        UniversalModel source = expo.getStore().findModel(expo.getSelected());
-        if (source == null) {
-            Toast.makeText(getApplicationContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
-            return false;
-        }
-
-
-        int p0 = findModelPosition(expo.getSelected());
-
-
-        if (item.getTitle() == getString(R.string.dialog_selected_up)) {
-
-            int p1 = p0 - 1;
-            if (p1 < 0) { return false; }
-
-            UniversalModel older = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, older);
-            expo.setSelected(older.getId());
-
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
-
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
-        }
-
-        if (item.getTitle() == getString(R.string.dialog_selected_down)) {
-
-            int p1 = p0 + 1;
-            if (p1 > expo.getStore().size() - 1) { return false; }
-
-
-            UniversalModel younger = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, younger);
-            expo.setSelected(younger.getId());
-
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
-
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
-        }
-
-        return true;
-    }
-
-    private int findModelPosition(String id) {
-        int found = -1;
-
-        int p = 0;
-        for (UniversalModel model : expo.getStore().getModels()) {
-            if (model.getId().equals(id)) {
-
-                if (found < 0) { // find first
-                    found = p;
-                }
-            }
-            p++;
-        }
-
-        return found;
-    }
 
 }

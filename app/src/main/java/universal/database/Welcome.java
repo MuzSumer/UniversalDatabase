@@ -1,6 +1,7 @@
 package universal.database;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.Menu;
@@ -13,6 +14,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+import androidx.preference.PreferenceManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -41,13 +43,16 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
         NavController navController = navHostFragment.getNavController();
 
-        //NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(navView, navController);
 
+
+        // voice
         tts = new TextToSpeech(getApplicationContext(), this);
 
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+
+        aloud = preferences.getBoolean("speak_mode", false);
     }
 
 
@@ -112,11 +117,20 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
             speak("");
             speak(result);
             aloud = !old;
+
+            SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+
+            SharedPreferences.Editor editor = preferences.edit();
+            editor.putBoolean("speak_mode", aloud);
+            editor.apply();
         }
 
 
         return super.onOptionsItemSelected(item);
     }//menu
+
+
+
 
     static boolean aloud = false;
 

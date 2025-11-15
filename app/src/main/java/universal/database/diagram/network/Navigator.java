@@ -66,7 +66,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(Navigator.this, R.layout.diagram_item_section));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(Navigator.this, R.layout.view_with_section));
 
         return view;
     }

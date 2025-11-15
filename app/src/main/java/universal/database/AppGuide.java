@@ -46,13 +46,13 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
 
         createStore();
-
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(null, R.layout.diagram_item_content));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(null, R.layout.view_with_content));
 
     }
 
@@ -74,7 +74,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
 
 
-        addGuideTopic("Reihenfolge", "Ändern der Reihenfolge", "Zwischen Bild und Text klicken und halten.");
+        addGuideTopic("Reihenfolge", "Ändern der Reihenfolge", "Klicke und halte das Bild.");
 
         addGuideTopic("Eigenschaften", "Editor für die Modell Eigenschaften", "Klicke auf das Bild, um den Editor zu öffnen.");
 

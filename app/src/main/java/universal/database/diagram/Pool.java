@@ -69,7 +69,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(Pool.this, R.layout.diagram_item_date));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(Pool.this, R.layout.view_with_date));
 
         return view;
     }
@@ -83,7 +83,7 @@ public class Pool extends Fragment implements ResponsiveModel {
 
 
         if (expo().getStore().size() < 1) {
-            for (int p=0; p<20; p++) {
+            for (int p=0; p<12; p++) {
                 String ps = Integer.toString(p+1);
 
                 UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
@@ -288,9 +288,6 @@ public class Pool extends Fragment implements ResponsiveModel {
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
-
-
 
             UniversalModel focused = expo().getSelectedModel();
 
@@ -343,12 +340,6 @@ public class Pool extends Fragment implements ResponsiveModel {
     }
 
 
-
-
-
-
-
-
     private final CellSelect selectCell = new CellSelect();
     private final CellEdit editCell = new CellEdit();
     private final CellOpen openCell = new CellOpen();
@@ -376,14 +367,14 @@ public class Pool extends Fragment implements ResponsiveModel {
     @Override
     public boolean onContextItemSelected(MenuItem item) {
 
-        UniversalModel source = expo.getStore().findModel(expo.getSelected());
+        UniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
             Toast.makeText(getContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
             return false;
         }
 
 
-        int p0 = findPosition(expo.getSelected());
+        int p0 = findPosition(expo().getSelected());
 
 
         if (item.getTitle() == getString(R.string.dialog_selected_up)) {
@@ -391,30 +382,30 @@ public class Pool extends Fragment implements ResponsiveModel {
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UniversalModel older = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, older);
-            expo.setSelected(older.getId());
+            UniversalModel older = expo().getStore().getModelAt(p1);
+            expo().getStore().swapModel(source, older);
+            expo().setSelected(older.getId());
 
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
+            expo().getStore().saveLocalModel(expo, expo.getFolder());
 
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
+            expo().redraw(true);
+            expo().setFocus(expo().getSelected(), false);
         }
 
         if (item.getTitle() == getString(R.string.dialog_selected_down)) {
 
             int p1 = p0 + 1;
-            if (p1 > expo.getStore().size() - 1) { return false; }
+            if (p1 > expo().getStore().size() - 1) { return false; }
 
 
-            UniversalModel younger = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, younger);
-            expo.setSelected(younger.getId());
+            UniversalModel younger = expo().getStore().getModelAt(p1);
+            expo().getStore().swapModel(source, younger);
+            expo().setSelected(younger.getId());
 
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
+            expo().getStore().saveLocalModel(expo, expo.getFolder());
 
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
+            expo().redraw(true);
+            expo().setFocus(expo.getSelected(), false);
         }
 
         return true;
@@ -424,7 +415,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         int found = -1;
 
         int p = 0;
-        for (UniversalModel model : expo.getStore().getModels()) {
+        for (UniversalModel model : expo().getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first

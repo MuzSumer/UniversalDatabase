@@ -416,7 +416,6 @@ public class DiagramExpose implements Diagram {
 
 
 
-
     public class UniversalModelAdapter extends RecyclerView.Adapter {
 
         ResponsiveModel parent;

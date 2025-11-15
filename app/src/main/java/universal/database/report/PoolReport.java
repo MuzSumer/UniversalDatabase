@@ -40,7 +40,7 @@ public class PoolReport extends Report {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.html_report);
+        setContentView(R.layout.view_html_report);
 
 
         namespace = getIntent().getStringExtra("namespace");

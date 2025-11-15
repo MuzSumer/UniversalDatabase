@@ -42,7 +42,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab3_standalone);
+        setContentView(R.layout.tab_standalone);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -63,7 +63,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalDiagram.this, R.layout.diagram_item_content));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalDiagram.this, R.layout.view_with_content));
 
     }
 
@@ -420,14 +420,14 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
     @Override
     public boolean onContextItemSelected(MenuItem item) {
 
-        UniversalModel source = expo.getStore().findModel(expo.getSelected());
+        UniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
             Toast.makeText(getApplicationContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
             return false;
         }
 
 
-        int p0 = findPosition(expo.getSelected());
+        int p0 = findPosition(expo().getSelected());
 
 
         if (item.getTitle() == getString(R.string.dialog_selected_up)) {
@@ -435,30 +435,30 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UniversalModel older = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, older);
-            expo.setSelected(older.getId());
+            UniversalModel older = expo().getStore().getModelAt(p1);
+            expo().getStore().swapModel(source, older);
+            expo().setSelected(older.getId());
 
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
+            expo().redraw(true);
+            expo().setFocus(expo().getSelected(), false);
         }
 
         if (item.getTitle() == getString(R.string.dialog_selected_down)) {
 
             int p1 = p0 + 1;
-            if (p1 > expo.getStore().size() - 1) { return false; }
+            if (p1 > expo().getStore().size() - 1) { return false; }
 
 
-            UniversalModel younger = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, younger);
-            expo.setSelected(younger.getId());
+            UniversalModel younger = expo().getStore().getModelAt(p1);
+            expo().getStore().swapModel(source, younger);
+            expo().setSelected(younger.getId());
 
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
+            expo().redraw(true);
+            expo().setFocus(expo().getSelected(), false);
         }
 
         return true;
@@ -468,7 +468,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
         int found = -1;
 
         int p = 0;
-        for (UniversalModel model : expo.getStore().getModels()) {
+        for (UniversalModel model : expo().getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first
