@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:accessibilityHeading="false"
-    tools:context=".diagram.UniversalDiagram">
-
-
+    tools:context=".diagram.Archive">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="match_parent"
+
         android:background="@drawable/app_rbox_background"
         android:fadeScrollbars="false"
         android:fillViewport="true"
@@ -43,11 +41,11 @@
         android:id="@+id/control"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
         android:background="@color/ic_color_night"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scroll">
+        app:layout_constraintTop_toBottomOf="@+id/scroll">
 
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -75,7 +73,7 @@
             android:contentDescription="@string/app_name"
             android:focusable="true"
             android:tooltipText="@string/action_analyse"
-            android:visibility="visible"
+            android:visibility="invisible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toEndOf="@id/record_share"
@@ -126,4 +124,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

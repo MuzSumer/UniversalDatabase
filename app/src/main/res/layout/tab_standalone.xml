@@ -6,8 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:accessibilityHeading="false"
-    >
-    <!-- tools:context=".ui.Overview" -->
+    tools:context=".diagram.UniversalDiagram">
 
 
     <androidx.core.widget.NestedScrollView

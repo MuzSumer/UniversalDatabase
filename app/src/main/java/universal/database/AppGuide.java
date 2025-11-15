@@ -33,7 +33,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.system_guide_diagram);
+        setContentView(R.layout.system_guide);
 
 
         ActionBar actionBar = getSupportActionBar();
