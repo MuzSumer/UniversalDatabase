@@ -330,7 +330,7 @@ public class EditorFolder extends DialogFragment {
         view.findViewById(R.id.record_title).setOnClickListener(v -> edit_title.setText(""));
         view.findViewById(R.id.record_subject).setOnClickListener(v -> edit_subject.setText(""));
 
-        view.findViewById(R.id.network_content).setOnClickListener(v -> edit_content.setText(""));
+        view.findViewById(R.id.record_content).setOnClickListener(v -> edit_content.setText(""));
     }
 
 

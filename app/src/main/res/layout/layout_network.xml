@@ -13,7 +13,7 @@
     android:layout_height="match_parent"
 
     android:background="@color/design_default_color_background"
-    tools:context=".diagram.UniversalDiagram">
+    tools:context=".diagram.UniversalDiagramActivity">
 
 
     <ScrollView
@@ -31,7 +31,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:id="@+id/network_content"
+            android:id="@+id/record_content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical" />

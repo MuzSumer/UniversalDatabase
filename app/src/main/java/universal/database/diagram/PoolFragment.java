@@ -31,7 +31,7 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Pool extends Fragment implements ResponsiveModel {
+public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "pool.xml";
@@ -58,7 +58,29 @@ public class Pool extends Fragment implements ResponsiveModel {
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.tab0_pool, container, false);
+        //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
+
+        View view = inflater.inflate(R.layout.layout_pool, container, false);
+
+
+
+
+        /*
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            ViewCompat.onApplyWindowInsets(v, insets);
+            return insets;
+        });
+
+
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+         */
+        
+
 
 
         createStore(view);
@@ -69,7 +91,7 @@ public class Pool extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(Pool.this, R.layout.view_with_date));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(PoolFragment.this, R.layout.view_with_date));
 
         return view;
     }
@@ -131,7 +153,7 @@ public class Pool extends Fragment implements ResponsiveModel {
                     ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), Pool.this, types, states, model);
+                    EditorProperties editor = new EditorProperties(expo(), PoolFragment.this, types, states, model);
                     editor.show(getChildFragmentManager(), "");
 
                 }
@@ -316,7 +338,7 @@ public class Pool extends Fragment implements ResponsiveModel {
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), Pool.this, types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), PoolFragment.this, types, states, model);
             editor.show(getChildFragmentManager(), "");
         }
     }

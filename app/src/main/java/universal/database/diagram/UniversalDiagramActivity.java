@@ -1,70 +1,88 @@
 package universal.database.diagram;
 
 import android.content.Intent;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.ContextMenu;
-import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.report.ArchiveReport;
-import universal.model.dialog.EditorFolder;
-import universal.model.dialog.RemoveFolder;
+import universal.model.dialog.EditorProperties;
+import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Archive extends Fragment implements ResponsiveModel {
-
-
-    final static String namespace = "archive.xml";
+public class UniversalDiagramActivity extends AppCompatActivity implements ResponsiveModel {
 
     Diagram expo;
     public Diagram expo() { return expo; }
 
+    String namespace;
+    String folder;
+
+    String title;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.layout_diagram_activity);
+
+        namespace = getIntent().getStringExtra("namespace");
+        folder = getIntent().getStringExtra("folder");
+        title = getIntent().getStringExtra("title");
+
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            //actionBar.setDisplayHomeAsUpEnabled(true);
+
+            actionBar.setTitle(title);
+        }
 
 
+        createStore();
+        registerActions();
 
-
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
-        View view = inflater.inflate(R.layout.tab1_archive, container, false);
-
-
-        createStore(view);
-
-        registerActions(view);
-
-
-
-        LinearLayoutManager manager = new LinearLayoutManager(getActivity());
+        LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(Archive.this, R.layout.view_simple));
+        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalDiagramActivity.this, R.layout.view_with_content));
 
-        return view;
     }
 
 
-    private void createStore(View view) {
-        expo = new DiagramExpose(getContext(), view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
+
+    private void createStore() {
+        expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
 
         Store store = new DiagramStore(expo(), namespace);
-        expo().createStore(store, namespace, "");
+        expo().createStore(store, namespace, folder);
+
+        if (expo().getStore().size() < 0) {
+            UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
+            model.setSymbol("1");
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        }
     }
+
 
 
     public void submitModel(UniversalModel model) {
@@ -77,6 +95,91 @@ public class Archive extends Fragment implements ResponsiveModel {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
         expo().scrollToEnd();
+    }
+
+    private void registerActions() {
+
+
+
+        findViewById(R.id.record_add).setOnClickListener(
+                v -> {
+
+                    UniversalModel model = null;
+
+                    Resources res = getApplicationContext().getResources();
+
+                    String[] array_type = res.getStringArray(R.array.type);
+                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+                    String[] array_state = res.getStringArray(R.array.state);
+                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+
+                    EditorProperties editor = new EditorProperties(expo(), UniversalDiagramActivity.this, types, states, model);
+                    editor.show(getSupportFragmentManager(), "");
+
+
+                    /*
+                    UniversalModel model = expo().getStore().createDefaultModel("Anwendungsgebiet", "Medikament");
+                        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
+
+                        expo().setFocus(model.getId(), false);
+
+                        expo().scrollToEnd();
+                     */
+                }
+        );
+
+        findViewById(R.id.record_remove).setOnClickListener(
+                v -> {
+
+                    RemoveMany editor = new RemoveMany(expo());
+                    editor.show(getSupportFragmentManager(), "remove");
+                }
+        );
+
+
+        findViewById(R.id.record_share).setOnClickListener(
+                v -> {
+
+
+                    // sort
+
+                    sortSubject();
+
+                    /*
+                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
+                    intent.putExtra("namespace", namespace);
+
+                    startActivity(intent);
+                     */
+                }
+        );
+
+
+        //hidden
+        findViewById(R.id.record_search).setOnClickListener(
+                v -> {
+
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    intent.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(intent, "Send Email"));
+                }
+        );
     }
 
     private String body() {
@@ -95,78 +198,61 @@ public class Archive extends Fragment implements ResponsiveModel {
     }
 
 
-    private void registerActions(View view) {
 
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
+    private void sortSubject() {
+        Comparator comparator = new Comparator<String>() {
+            @Override
+            public int compare(String s0, String s1) {
+                return s0.compareTo(s1);
+            }
+        };
 
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
+        boolean sort = true;
 
-                    UniversalModel model = null;
+        int loop = 0;
+        while (sort && loop<8) {
+            loop++;
 
 
-                    EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
-                    editor.show(getChildFragmentManager(), "");
+            boolean sorted = true;
 
-                    
+            for (int p=0; p<expo().getStore().size()-1; p++) {
 
+                UniversalModel m0 = expo().getStore().getModelAt(p);
+                UniversalModel m1 = expo().getStore().getModelAt(p+1);
+
+                String s0 = expo().getStore().getModelAt(p).getSubject().toUpperCase();
+                String s1 = expo().getStore().getModelAt(p+1).getSubject().toUpperCase();
+
+                if (comparator.compare(m0.getSubject(), m1.getSubject()) > 0) {
+                    Log.i("sort", s0 + "," + s1);
+
+                    sorted = false;
+                    expo().getStore().swapModel(m0, m1);
                 }
-        );
 
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    RemoveFolder editor = new RemoveFolder(expo());
-                    editor.show(getChildFragmentManager(), "remove");
-                }
-        );
+            }//next
 
 
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    view.getContext().startActivity(intent);
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
+            if (sorted) sort = false;
+        }//while
 
 
 
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
+        // rebuid index
+        int i = 100;
+        for (UniversalModel model : expo().getStore().getModels()) {
+            model.setId(Integer.toString(i++));
+        }
 
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-
-
-                }
-        );
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().setFocus(null, false);
     }
 
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
         DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
-
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -181,15 +267,16 @@ public class Archive extends Fragment implements ResponsiveModel {
         mv.itemView.setOnClickListener(openCell());
 
         {
-            //mv.getSubject().setOnClickListener(openCell());
+            mv.getSubject().setTooltipText(model.getContent());
+            mv.getSubject().setOnClickListener(openCell());
+
         }//subject
 
         {
-
             mv.getTags().setTextColor(Color.GRAY);
             //mv.getTags().setTextColor(getColor(getContext(), android.R.color.system_primary_light));
 
-            mv.getTags().setText(model.getContent());
+            //mv.getTags().setText(model.getTags());
         }//tags
 
 
@@ -197,38 +284,13 @@ public class Archive extends Fragment implements ResponsiveModel {
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
-        expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
+        expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
+
 
         UniversalModel focused = expo().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
         if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
-
-
-        // stock up
-        mv.getDate().setOnClickListener(v -> {
-
-            if (focused == null) {
-                expo().selectAndFocusModel(model);
-
-                return;
-            }
-
-            boolean isFocused = model.getId().equals(focused.getId());
-
-            if (!isFocused) {
-                expo().selectAndFocusModel(model);
-
-                return;
-            }
-
-            expo().selectAndFocusModel(model);
-
-            //StockUpDialog dialog = new StockUpDialog(expo(), model);
-            //dialog.show(getChildFragmentManager(), "");
-
-        });
-
 
     }//custom
 
@@ -280,8 +342,17 @@ public class Archive extends Fragment implements ResponsiveModel {
             }
 
 
-            EditorFolder editor = new EditorFolder(expo(), Archive.this, model);
-            editor.show(getChildFragmentManager(), "");
+            Resources res = getResources();
+
+            String[] array_type = res.getStringArray(R.array.type_speak);
+            ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+            String[] array_state = res.getStringArray(R.array.state);
+            ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+            EditorProperties editor = new EditorProperties(expo(), UniversalDiagramActivity.this, types, states, model);
+            editor.show(getSupportFragmentManager(), "");
         }
     }
     private class CellOpen implements View.OnClickListener {
@@ -301,13 +372,7 @@ public class Archive extends Fragment implements ResponsiveModel {
             }
 
 
-            Intent intent = new Intent(getActivity(), UniversalDiagram.class);
-            intent.putExtra("namespace", "model.xml");
-            intent.putExtra("folder", model.getContent());
-            intent.putExtra("title", model.getSubject());
-            //intent.putExtra("id", id);
-
-            startActivity(intent);
+            expo().openCell(UniversalDiagramActivity.this, id);
         }
     }
 
@@ -333,6 +398,17 @@ public class Archive extends Fragment implements ResponsiveModel {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
@@ -346,7 +422,7 @@ public class Archive extends Fragment implements ResponsiveModel {
 
         UniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
-            Toast.makeText(getContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
             return false;
         }
 
@@ -404,5 +480,6 @@ public class Archive extends Fragment implements ResponsiveModel {
 
         return found;
     }
+
 
 }

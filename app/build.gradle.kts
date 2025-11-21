@@ -10,8 +10,8 @@ android {
         applicationId = "universal.database"
         minSdk = 26
         targetSdk = 35
-        versionCode = 111
-        versionName = "1.11"
+        versionCode = 112
+        versionName = "1.12"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,7 +30,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
-        viewBinding = true
+        //viewBinding = true
     }
 }
 

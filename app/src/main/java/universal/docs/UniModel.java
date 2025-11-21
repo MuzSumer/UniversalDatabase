@@ -4,7 +4,10 @@ public class UniModel {
 
 
     /*
-    Das universelle Modell beschreibt Objekte durch abstrakte Parameter.
+    Das universelle Modell beschreibt Objekte durch ihre allgemeinen Merkmale.
+    Titel, Betreff, Kennung, Datum, Status, Typ, Inhalt, Spezifikation, Standort, Schlagworte
+
+
     Das Modell wird in einem lesbaren XML-Format innerhalb der App gespeichert.
     Es kann einfache Listen aber auch Bäume darstellen.
     Ein hierarschicher,metaplaner Editor ist vorhanden.

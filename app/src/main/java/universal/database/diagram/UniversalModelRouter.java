@@ -12,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class UniversalDiagram extends AppCompatActivity implements ResponsiveModel {
+public class UniversalModelRouter extends AppCompatActivity implements ResponsiveModel {
 
     Diagram expo;
     public Diagram expo() { return expo; }
@@ -42,7 +41,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.tab_standalone);
+        setContentView(R.layout.layout_router);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -58,20 +57,13 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
 
         createStore();
         registerActions();
-
-        LinearLayoutManager manager = new LinearLayoutManager(getApplication());
-        expo().getDiagram().setLayoutManager(manager);
-
-
-        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalDiagram.this, R.layout.view_with_content));
-
     }
 
 
 
 
     private void createStore() {
-        expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
+        expo = new DiagramExpose(getApplicationContext(), null, null);
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);
@@ -116,7 +108,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
                     ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
+                    EditorProperties editor = new EditorProperties(expo(), UniversalModelRouter.this, types, states, model);
                     editor.show(getSupportFragmentManager(), "");
 
 
@@ -351,7 +343,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), UniversalDiagram.this, types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), UniversalModelRouter.this, types, states, model);
             editor.show(getSupportFragmentManager(), "");
         }
     }
@@ -372,7 +364,7 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
             }
 
 
-            expo().openCell(UniversalDiagram.this, id);
+            expo().openCell(UniversalModelRouter.this, id);
         }
     }
 
@@ -480,6 +472,4 @@ public class UniversalDiagram extends AppCompatActivity implements ResponsiveMod
 
         return found;
     }
-
-
 }

@@ -5,13 +5,17 @@
 */
 package universal.model.dialog;
 
+import static android.app.Activity.RESULT_OK;
+
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.speech.RecognizerIntent;
 import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,6 +26,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -33,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import universal.database.R;
+import universal.database.Welcome;
 import universal.database.diagram.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.impl.DiagramModel;
@@ -46,8 +52,6 @@ public class EditorProperties extends DialogFragment {
 
     ResponsiveModel parent;
     UniversalModel model;
-
-
 
 
     public EditorProperties(Diagram set_diagram, ResponsiveModel set_parent, ArrayList<String> set_types, ArrayList<String> set_states, UniversalModel set_model) {
@@ -66,15 +70,11 @@ public class EditorProperties extends DialogFragment {
         create = model == null;
 
 
-
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-
-
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         final View view = inflater.inflate(R.layout.editor_model, null);
-
 
 
         builder.setView(view);
@@ -160,7 +160,6 @@ public class EditorProperties extends DialogFragment {
                         builder1.setView(input);
 
 
-
                         builder1.setPositiveButton("OK", (dialog, which) -> {
                             dialog.dismiss();
 
@@ -181,8 +180,6 @@ public class EditorProperties extends DialogFragment {
 
                 });
             }
-
-
 
 
             image.setOnClickListener(v -> {
@@ -217,12 +214,6 @@ public class EditorProperties extends DialogFragment {
         if (states != null) {
             edit_state.setAdapter(new ArrayAdapter<>(getContext(), R.layout.item_quick_edit, states));
         }
-
-
-
-
-
-
 
 
         String new_id = diagram.getStore().getNewId();
@@ -269,12 +260,16 @@ public class EditorProperties extends DialogFragment {
 
                 edit_specs.setText(model.getSpecs());
 
-                if (types != null) { setSpinText(edit_type, model.getType()); }
-                if (states != null) { setSpinText(edit_state, model.getState()); }
+                if (types != null) {
+                    setSpinText(edit_type, model.getType());
+                }
+                if (states != null) {
+                    setSpinText(edit_state, model.getState());
+                }
 
                 try {
                     int t = Integer.parseInt(model.getType());
-                    if (t > types.size()-1) t = 0;
+                    if (t > types.size() - 1) t = 0;
 
                     edit_type.setSelection(t);
 
@@ -283,7 +278,8 @@ public class EditorProperties extends DialogFragment {
 
                     edit_state.setSelection(s);
 
-                } catch (Exception e) {}
+                } catch (Exception e) {
+                }
 
 
             }
@@ -291,9 +287,6 @@ public class EditorProperties extends DialogFragment {
             drawImage(image);
         }
         // preset attributes
-
-
-
 
 
         String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
@@ -424,12 +417,41 @@ public class EditorProperties extends DialogFragment {
 
 
     private void registerHelpers(View view) {
-        view.findViewById(R.id.record_title).setOnClickListener(v -> edit_title.setText(""));
-        view.findViewById(R.id.record_subject).setOnClickListener(v -> edit_subject.setText(""));
 
-        view.findViewById(R.id.network_content).setOnClickListener(v -> edit_content.setText(""));
-        view.findViewById(R.id.record_specs).setOnClickListener(v -> edit_specs.setText(""));
-        view.findViewById(R.id.record_tags).setOnClickListener(v -> edit_tags.setText(""));
+
+        view.findViewById(R.id.record_title).setOnClickListener(
+                v -> {
+                    requestView = edit_title;
+                    requestInput();
+                }
+        );
+        view.findViewById(R.id.record_subject).setOnClickListener(
+                v -> {
+                    requestView = edit_subject;
+                    requestInput();
+                }
+        );
+
+        view.findViewById(R.id.record_content).setOnClickListener(
+                v -> {
+                    requestView = edit_content;
+                    requestInput();
+                }
+        );
+
+        view.findViewById(R.id.record_specs).setOnClickListener(
+                v -> {
+                    requestView = edit_specs;
+                    requestInput();
+                }
+        );
+
+        view.findViewById(R.id.record_tags).setOnClickListener(
+                v -> {
+                    requestView = edit_tags;
+                    requestInput();
+                }
+        );
 
         view.findViewById(R.id.record_type).setOnClickListener(v -> edit_type.setSelection(0));
         view.findViewById(R.id.record_state).setOnClickListener(v -> edit_state.setSelection(0));
@@ -437,9 +459,8 @@ public class EditorProperties extends DialogFragment {
 
 
     private void setSpinText(Spinner spin, String text) {
-        for(int i=0; i<spin.getAdapter().getCount(); i++)
-        {
-            if(spin.getAdapter().getItem(i).toString().contains(text)) {
+        for (int i = 0; i < spin.getAdapter().getCount(); i++) {
+            if (spin.getAdapter().getItem(i).toString().contains(text)) {
                 spin.setSelection(i);
             }
         }
@@ -468,5 +489,48 @@ public class EditorProperties extends DialogFragment {
 
     String selected_symbol = "1";
     boolean create = false;
+
+
+
+
+
+
+    private static final int REQUEST_INPUT = 1;
+
+    private TextView requestView = null;
+    private void requestInput() {
+
+        Intent inputIntent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+
+        inputIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+        );
+        inputIntent.putExtra(RecognizerIntent.EXTRA_PROMPT,
+                "?"
+        );
+
+        startActivityForResult(inputIntent, REQUEST_INPUT);
+    }
+
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+
+        if (resultCode != RESULT_OK) {
+            Toast.makeText(getContext(), "cancelled", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (requestCode == REQUEST_INPUT) {
+            ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            String textForVoiceInput = results.get(0);
+
+            Welcome.speak(textForVoiceInput);
+
+            if (requestView == null) return;
+            requestView.setText(textForVoiceInput);
+        }
+
+
+        super.onActivityResult(requestCode, resultCode, data);
+    }
 
 }

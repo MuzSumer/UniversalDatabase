@@ -3,7 +3,7 @@
 
     created 2020 by Max Sumer
 */
-package universal.database.diagram.network;
+package universal.database.diagram.cell;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -15,16 +15,16 @@ import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
 
-public class NetworkCell extends AbstractCell {
+public class CellNetwork extends AbstractCell {
 
 
     TextView marker;
 
-    public NetworkCell(Context context) {
+    public CellNetwork(Context context) {
         super(context);
     }
 
-    public NetworkCell(Diagram diagram, UniversalModel model, int iw, int ih) {
+    public CellNetwork(Diagram diagram, UniversalModel model, int iw, int ih) {
         super(diagram, model, iw, ih);
 
 
@@ -43,7 +43,7 @@ public class NetworkCell extends AbstractCell {
 
         setGravity(Gravity.CENTER);
         marker = new TextView(getContext());
-        marker.setGravity(Gravity.RIGHT);
+        marker.setGravity(Gravity.END);
         marker.setTextSize(12);
         marker.setTextColor(Color.BLUE);
 

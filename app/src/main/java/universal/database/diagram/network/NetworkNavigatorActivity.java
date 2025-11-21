@@ -1,22 +1,14 @@
 package universal.database.diagram.network;
 
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.ContextMenu;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
-import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -26,7 +18,6 @@ import java.util.Arrays;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.database.diagram.ResponsiveModel;
-import universal.database.report.ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
@@ -36,68 +27,21 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Navigator extends Fragment implements ResponsiveModel {
-
-
-    final static String namespace = "navigator.xml";
+public class NetworkNavigatorActivity extends AppCompatActivity implements ResponsiveModel {
 
     Diagram expo;
     public Diagram expo() { return expo; }
 
 
-    DiagramExpose master;
-    public DiagramExpose master() { return master; }
+    Diagram master;
+    public Diagram master() { return master; }
 
 
+    String namespace;
+    String folder;
 
+    String title;
 
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
-        View view = inflater.inflate(R.layout.tab3_navigator, container, false);
-
-
-        createStore(view);
-
-        registerActions(view);
-
-
-
-        LinearLayoutManager manager = new LinearLayoutManager(getActivity());
-        expo().getDiagram().setLayoutManager(manager);
-
-
-        expo().getDiagram().setAdapter(expo().createModelAdapter(Navigator.this, R.layout.view_with_section));
-
-        return view;
-    }
-
-
-    private void createStore(View view) {
-        expo = new DiagramExpose(getContext(), view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
-
-        Store store = new DiagramStore(expo(), namespace);
-        expo().createStore(store, namespace, "");
-
-        expo().getStore().close();
-
-        master = new DiagramExpose(getContext(), null, null);
-
-        store = new DiagramStore(master(), "network.xml");
-        master().createStore(store, "network.xml", "");
-
-        UniversalModel master = master().getStore().findModel(expo().getStore().getRootId());
-
-        if (master != null) {
-            UniversalModel root = new DiagramModel();
-
-            expo().getStore().copyModel(master, root);
-            root.setId(master.getId());
-
-            expo().getStore().addModel(root);
-        }
-
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-    }
 
 
     public void submitModel(UniversalModel model) {
@@ -162,28 +106,83 @@ public class Navigator extends Fragment implements ResponsiveModel {
         expo().redraw(true);
     }
 
-    private String body() {
-
-        String body = "<username>\n\n";
-
-        for (UniversalModel model : expo().getStore().getModels()) {
-
-            //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
-
-            body = body + "\n" + model.getSubject();
 
 
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.layout_diagram_activity);
+
+        namespace = getIntent().getStringExtra("namespace");
+        folder = getIntent().getStringExtra("folder");
+        title = getIntent().getStringExtra("title");
+
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            //actionBar.setDisplayHomeAsUpEnabled(true);
+
+            actionBar.setTitle(title);
         }
-        return body;
+
+
+        createStore();
+        registerActions();
+
+
+        LinearLayoutManager manager = new LinearLayoutManager(getApplication());
+        expo().getDiagram().setLayoutManager(manager);
+
+
+        expo().getDiagram().setAdapter(expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.view_with_section));
+
     }
 
 
-    private void registerActions(View view) {
 
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
 
-        view.findViewById(R.id.record_add).setOnClickListener(
+    private void createStore() {
+        expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
+
+        String ns = "navigator.xml";
+        Store store = new DiagramStore(expo(), ns);
+        expo().createStore(store, ns, "");
+
+        if (expo().getStore().size() < 0) {
+            UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
+            model.setSymbol("1");
+            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        }
+
+        expo().getStore().close();
+
+
+
+        master = new DiagramExpose(getApplicationContext(), null, null);
+        store = new DiagramStore(master(), namespace);
+        master().createStore(store, namespace, folder);
+
+        UniversalModel model = master().getRootModel();
+        UniversalModel m = expo().getStore().createDefaultModel("", "");
+
+        expo().getStore().copyModel(model, m);
+        m.setId(model.getId());
+
+        m.setLocation("");
+        if (!m.getTargets().isEmpty()) m.setLocation("+");
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+    }
+
+
+
+
+    private void registerActions() {
+
+
+
+        findViewById(R.id.record_add).setOnClickListener(
                 v -> {
 
                     UniversalModel model = new DiagramModel();
@@ -191,21 +190,34 @@ public class Navigator extends Fragment implements ResponsiveModel {
                     model.setTitle("title");
                     model.setSubject("subject");
 
-
-
                     model.setSymbol(DiagramUtil.randomSymbol(1000));
 
                     submitNewModel(model);
                 }
         );
 
-        view.findViewById(R.id.record_remove).setOnClickListener(
+        findViewById(R.id.record_remove).setOnClickListener(
                 v -> {
 
+                    UniversalModel model = expo().getSelectedModel();
+                    if (model == null) return;
 
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+                    expo().removeTree(model);
 
-                    final TextView notice = new TextView(getContext());
+                    model = master().getStore().findModel(model.getId());
+                    if (model != null) master().removeTree(model);
+
+
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                    master().getStore().saveLocalModel(master(), master().getFolder());
+
+                    expo().redraw(true);
+
+                    /* TODO
+                    AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getApplicationContext(), androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog));
+                    //builder = new AlertDialog.Builder(getApplicationContext());
+
+                    final TextView notice = new TextView(getApplicationContext());
 
                     String warning = getString(R.string.model_delete_warning);
                     notice.setText(warning);
@@ -231,9 +243,9 @@ public class Navigator extends Fragment implements ResponsiveModel {
                         master().getStore().saveLocalModel(master(), master().getFolder());
 
                         expo().redraw(true);
-                    });
 
-                    String cancel = getString(R.string.dialog_cancel);
+
+                        String cancel = getString(R.string.dialog_cancel);
                     builder.setNegativeButton(cancel, (dialog, id) -> {
                         dialog.cancel();
                     });
@@ -253,36 +265,30 @@ public class Navigator extends Fragment implements ResponsiveModel {
                     });
 
                     dialog.show();
+                     */
+                });
+
+
+
+
+
+
+
+
+        findViewById(R.id.record_share).setOnClickListener(
+                v -> {
+
 
 
                 }
         );
 
 
-        view.findViewById(R.id.record_share).setOnClickListener(
+        //hidden
+        findViewById(R.id.record_search).setOnClickListener(
                 v -> {
 
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    view.getContext().startActivity(intent);
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     Welcome.speak(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(Intent.ACTION_SEND);
@@ -292,8 +298,6 @@ public class Navigator extends Fragment implements ResponsiveModel {
                     intent.putExtra(Intent.EXTRA_TEXT, body());
 
                     startActivity(Intent.createChooser(intent, "Send Email"));
-
-
                 }
         );
     }
@@ -301,9 +305,125 @@ public class Navigator extends Fragment implements ResponsiveModel {
 
 
 
+    private String body() {
+
+        String body = "<username>\n\n";
+
+        for (UniversalModel model : expo().getStore().getModels()) {
+
+            //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
+
+            body = body + "\n" + model.getSubject();
+
+
+        }
+        return body;
+    }
+
+
+
+
+    private void showTargets(UniversalModel model) {
+
+        int position = 0;
+
+        // find position
+        int i = 0;
+        for (UniversalModel im : expo().getStore().getModels()) {
+            if (im.getId().equals(model.getId())) position = i+1;
+            i++;
+        }
+
+        // add target
+        String targets = model.getTargets();
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                UniversalModel master = master().getStore().findModel(target_id);
+
+                if (master != null) {
+                    UniversalModel target = new DiagramModel();
+
+                    expo().getStore().copyModel(master, target);
+                    target.setId(target_id);
+
+                    expo().getStore().insertModel(position++, target);
+                }
+
+            }//empty
+        }//list
+
+    }
+
+    private void hideTargets(UniversalModel model) {
+        String targets = model.getTargets();
+
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+
+
+                UniversalModel target = expo().getStore().findModel(target_id);
+                if (target != null) {
+                    hideTargets(target);
+
+                    //expo().getStore().removeModel(target_id); removes references
+                    expo().getStore().getModels().remove(target);
+                }
+
+            }//empty
+        }//list
+
+        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().redraw(true);
+    }
+
+
+
+
+
 
     int more = android.R.drawable.ic_media_play;
     int less = android.R.drawable.arrow_down_float;
+
+
+    private boolean isExpanded(UniversalModel model) {
+
+        String targets = model.getTargets();
+
+        if (targets.isEmpty()) return false;
+
+        boolean expanded = true;
+        String[] list = targets.split(",");
+
+        for (String target_id : list) {
+            if (!target_id.isEmpty()) {
+                UniversalModel target = expo().getStore().findModel(target_id);
+
+                if (target == null) expanded = false;
+            }//empty
+        }//list
+
+        return expanded;
+    }
+
+    private int modelLevel(UniversalModel model) {
+        int level = 0;
+
+        UniversalModel source = expo().getStore().findSource(model.getId());
+
+        while (source != null) {
+            level++;
+            source = expo().getStore().findSource(source.getId());
+        }
+
+        return level;
+    }
+
+
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
@@ -352,8 +472,6 @@ public class Navigator extends Fragment implements ResponsiveModel {
             mv.getSubject().setTooltipText(model.getContent());
             mv.getSubject().setOnClickListener(openCell());
 
-            mv.getSubject().setTooltipText(model.getId());
-
         }//subject
 
         {
@@ -368,182 +486,11 @@ public class Navigator extends Fragment implements ResponsiveModel {
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
-        expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
+        expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
 
     }//custom
 
 
-
-
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-
-        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
-        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_down));
-    }
-
-    @Override
-    public boolean onContextItemSelected(MenuItem item) {
-
-        UniversalModel source = expo.getStore().findModel(expo.getSelected());
-        if (source == null) {
-            Toast.makeText(getContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
-            return false;
-        }
-
-
-        int p0 = findPosition(expo.getSelected());
-
-
-        if (item.getTitle() == getString(R.string.dialog_selected_up)) {
-
-            int p1 = p0 - 1;
-            if (p1 < 0) { return false; }
-
-            UniversalModel older = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, older);
-            expo.setSelected(older.getId());
-
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
-
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
-        }
-
-        if (item.getTitle() == getString(R.string.dialog_selected_down)) {
-
-            int p1 = p0 + 1;
-            if (p1 > expo.getStore().size() - 1) { return false; }
-
-
-            UniversalModel younger = expo.getStore().getModelAt(p1);
-            expo.getStore().swapModel(source, younger);
-            expo.setSelected(younger.getId());
-
-            expo.getStore().saveLocalModel(expo, expo.getFolder());
-
-            expo.redraw(true);
-            expo.setFocus(expo.getSelected(), false);
-        }
-
-        return true;
-    }
-
-    public int findPosition(String id) {
-        int found = -1;
-
-        int p = 0;
-        for (UniversalModel model : expo.getStore().getModels()) {
-            if (model.getId().equals(id)) {
-
-                if (found < 0) { // find first
-                    found = p;
-                }
-            }
-            p++;
-        }
-
-        return found;
-    }
-
-
-
-
-
-    private void showTargets(UniversalModel model) {
-
-        int position = 0;
-
-        // find position
-        int i = 0;
-        for (UniversalModel im : expo().getStore().getModels()) {
-            if (im.getId().equals(model.getId())) position = i+1;
-            i++;
-        }
-
-        // add target
-        String targets = model.getTargets();
-
-        String[] list = targets.split(",");
-
-        for (String target_id : list) {
-            if (!target_id.isEmpty()) {
-                UniversalModel master = master().getStore().findModel(target_id);
-
-                if (master != null) {
-                    UniversalModel newmodel = new DiagramModel();
-
-                    expo().getStore().copyModel(master, newmodel);
-                    newmodel.setId(target_id);
-
-                    expo().getStore().insertModel(position++, newmodel);
-                }
-
-            }//empty
-        }//list
-
-    }
-
-    private void hideTargets(UniversalModel model) {
-        String targets = model.getTargets();
-
-        String[] list = targets.split(",");
-
-        for (String target_id : list) {
-            if (!target_id.isEmpty()) {
-
-
-                UniversalModel target = expo().getStore().findModel(target_id);
-                if (target != null) {
-                    hideTargets(target);
-
-                    //expo().getStore().removeModel(target_id); removes references
-                    expo().getStore().getModels().remove(target);
-                }
-
-            }//empty
-        }//list
-
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-        expo().redraw(true);
-    }
-
-
-
-
-    private boolean isExpanded(UniversalModel model) {
-
-        String targets = model.getTargets();
-
-        if (targets.isEmpty()) return false;
-
-        boolean expanded = true;
-        String[] list = targets.split(",");
-
-        for (String target_id : list) {
-            if (!target_id.isEmpty()) {
-                UniversalModel target = expo().getStore().findModel(target_id);
-
-                if (target == null) expanded = false;
-            }//empty
-        }//list
-
-        return expanded;
-    }
-
-    private int modelLevel(UniversalModel model) {
-        int level = 0;
-
-        UniversalModel source = expo().getStore().findSource(model.getId());
-
-        while (source != null) {
-            level++;
-            source = expo().getStore().findSource(source.getId());
-        }
-
-        return level;
-    }
 
 
 
@@ -590,10 +537,8 @@ public class Navigator extends Fragment implements ResponsiveModel {
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-
             boolean focused = id.equals(expo().getSelected());
 
-            expo().setFocus(id, false);
 
             if (!focused) {
 
@@ -615,8 +560,7 @@ public class Navigator extends Fragment implements ResponsiveModel {
             UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(false);
+                expo().selectAndFocusModel(model);
 
                 return;
             }
@@ -625,14 +569,13 @@ public class Navigator extends Fragment implements ResponsiveModel {
 
 
             if (!isFocused) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
+                expo().selectAndFocusModel(model);
 
                 return;
             }
 
 
-            Resources res = getContext().getResources();
+            Resources res = getResources();
 
             String[] array_type = res.getStringArray(R.array.type_speak);
             ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
@@ -641,8 +584,8 @@ public class Navigator extends Fragment implements ResponsiveModel {
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), Navigator.this, types, states, model);
-            editor.show(getChildFragmentManager(), "");
+            EditorProperties editor = new EditorProperties(expo(), NetworkNavigatorActivity.this, types, states, model);
+            editor.show(getSupportFragmentManager(), "");
         }
     }
     private class CellOpen implements View.OnClickListener {
@@ -652,18 +595,23 @@ public class Navigator extends Fragment implements ResponsiveModel {
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            if (!expo().getSelected().equals(id)) {
+            boolean isFocused = id.equals(expo().getSelected());
 
-                expo().setFocus(id, false);
+            if (!isFocused) {
+                expo().selectAndFocusModel(model);
 
-                Welcome.speak(model.getSubject());
                 return;
             }
 
 
-            expo().openCell(getActivity(), id);
+            expo().openCell(NetworkNavigatorActivity.this, id);
         }
     }
+
+
+
+
+
 
 
 
@@ -672,9 +620,15 @@ public class Navigator extends Fragment implements ResponsiveModel {
     private final CellOpen openCell = new CellOpen();
     private final CellNavigate navigateCell = new CellNavigate();
 
+
+
+
+
     public View.OnClickListener navigateCell() { return navigateCell; }
     public View.OnClickListener selectCell() { return selectCell; }
     public View.OnClickListener openCell() { return openCell; }
     public View.OnClickListener editCell() { return editCell; }
+
+
 
 }

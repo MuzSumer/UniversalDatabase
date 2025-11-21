@@ -3,7 +3,7 @@
 
     created 2020 by Max Sumer
 */
-package universal.database.diagram.network;
+package universal.database.diagram.cell;
 
 import android.content.Context;
 import android.graphics.Color;

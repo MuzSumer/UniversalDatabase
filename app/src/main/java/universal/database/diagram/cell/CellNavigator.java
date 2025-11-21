@@ -6,7 +6,7 @@
 
     created 2020 by Max Sumer
 */
-package universal.database.diagram.network;
+package universal.database.diagram.cell;
 
 import android.content.Context;
 import android.widget.ImageView;
@@ -17,7 +17,7 @@ import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;
 
 
-public class NavigatorCell extends AbstractCell {
+public class CellNavigator extends AbstractCell {
 
 
     final static int size = 100;
@@ -26,11 +26,11 @@ public class NavigatorCell extends AbstractCell {
 
     public ImageView getNavigator() { return navigator; }
 
-    public NavigatorCell(Context context) {
+    public CellNavigator(Context context) {
         super(context);
     }
 
-    public NavigatorCell(Diagram diagram, UniversalModel model, int iw, int ih) {
+    public CellNavigator(Diagram diagram, UniversalModel model, int iw, int ih) {
         super(diagram, model, iw, ih);
 
         setOrientation(LinearLayout.HORIZONTAL);

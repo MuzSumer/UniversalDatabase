@@ -17,6 +17,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.database.diagram.ResponsiveModel;
+import universal.database.diagram.cell.AbstractCell;
+import universal.database.diagram.cell.CellNetwork;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
@@ -26,7 +28,7 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class Network extends Fragment implements ResponsiveModel {
+public class NetworkDiagramFragment extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "network.xml";
@@ -35,19 +37,19 @@ public class Network extends Fragment implements ResponsiveModel {
     public Diagram expo() { return expo; }
 
 
-    NetworkLayoutAbsolute network;
+    NetworkLayout network;
 
 
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.tab2_network, container, false);
+        View view = inflater.inflate(R.layout.layout_network, container, false);
 
         createStore();
         registerActions(view);
 
 
-        network = new NetworkLayoutAbsolute(getContext());
+        network = new NetworkLayout(getContext());
 
 
         Point displaySize = new Point();
@@ -69,7 +71,7 @@ public class Network extends Fragment implements ResponsiveModel {
 
 
 
-        LinearLayout content = view.findViewById(R.id.network_content);
+        LinearLayout content = view.findViewById(R.id.record_content);
         content.addView(network);
 
 
@@ -207,7 +209,7 @@ public class Network extends Fragment implements ResponsiveModel {
                 v -> {
 
 
-                    Intent intent = new Intent(getActivity(), UniversalNavigator.class);
+                    Intent intent = new Intent(getActivity(), NetworkNavigatorActivity.class);
                     intent.putExtra("namespace", "network.xml");
                     intent.putExtra("folder", "");
                     intent.putExtra("title", "network");
@@ -270,7 +272,7 @@ public class Network extends Fragment implements ResponsiveModel {
 
         // refresh cells
         for (int p = 0; p< network.getChildCount(); p++) {
-            Cell cell = (NetworkCell) network.getChildAt(p);
+            Cell cell = (CellNetwork) network.getChildAt(p);
             cell.redraw();
 
             UniversalModel model = cell.getModel();
@@ -455,7 +457,7 @@ public class Network extends Fragment implements ResponsiveModel {
     /* --------------------------------windvolt-------------------------------- */
 
     public Cell addCell(UniversalModel model) {
-        Cell cell = new NetworkCell(expo(), model, 64, 64);
+        Cell cell = new CellNetwork(expo(), model, 64, 64);
         network.addView(cell.getView());
 
         cell.getTitle().setContentDescription(model.getId());
@@ -580,7 +582,7 @@ public class Network extends Fragment implements ResponsiveModel {
                 return;
             }
 
-            EditorCell dialog = new EditorCell(expo(), Network.this, model);
+            EditorCell dialog = new EditorCell(expo(), NetworkDiagramFragment.this, model);
             dialog.show(getChildFragmentManager(), "cell");
 
         }
