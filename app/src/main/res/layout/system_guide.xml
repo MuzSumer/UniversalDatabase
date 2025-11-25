@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,8 +12,8 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="104dp"
+        android:layout_height="match_parent"
+
         android:background="@drawable/app_rbox_background"
         android:fadeScrollbars="false"
         android:fillViewport="true"
@@ -44,12 +43,11 @@
         android:id="@+id/control"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
         android:background="@color/ic_color_night"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scroll">
+        app:layout_constraintTop_toBottomOf="@+id/scroll">
 
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -61,12 +59,12 @@
             android:contentDescription="@string/app_name"
             android:focusable="true"
             android:tooltipText="@string/action_report"
-            android:visibility="invisible"
+            android:visibility="visible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toStartOf="@id/control"
             app:layout_constraintTop_toTopOf="@id/control"
-            app:srcCompat="@drawable/baseline_backup_24" />
+            app:srcCompat="@android:drawable/ic_menu_send" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/record_search"
@@ -82,7 +80,7 @@
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toEndOf="@id/record_share"
             app:layout_constraintTop_toTopOf="@id/control"
-            app:srcCompat="@drawable/app_progress_notification" />
+            app:srcCompat="@android:drawable/ic_dialog_email" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/record_remove"
@@ -92,7 +90,6 @@
             android:clickable="true"
             android:contentDescription="@string/app_name"
             android:focusable="true"
-            android:visibility="invisible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintEnd_toStartOf="@+id/record_add"
@@ -107,7 +104,6 @@
             android:clickable="true"
             android:contentDescription="@string/app_name"
             android:focusable="true"
-            android:visibility="invisible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintEnd_toEndOf="@id/control"
@@ -118,7 +114,8 @@
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/diagram_notice2"
+            android:gravity="center"
+            android:text="@string/diagram_notice1"
             android:textColor="@color/lightblue"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"

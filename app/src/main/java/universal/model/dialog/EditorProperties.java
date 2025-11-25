@@ -421,12 +421,14 @@ public class EditorProperties extends DialogFragment {
 
         view.findViewById(R.id.record_title).setOnClickListener(
                 v -> {
+                    requestName = getString(R.string.model_title);
                     requestView = edit_title;
                     requestInput();
                 }
         );
         view.findViewById(R.id.record_subject).setOnClickListener(
                 v -> {
+                    requestName = getString(R.string.model_subject);
                     requestView = edit_subject;
                     requestInput();
                 }
@@ -434,6 +436,7 @@ public class EditorProperties extends DialogFragment {
 
         view.findViewById(R.id.record_content).setOnClickListener(
                 v -> {
+                    requestName = getString(R.string.model_content);
                     requestView = edit_content;
                     requestInput();
                 }
@@ -441,6 +444,7 @@ public class EditorProperties extends DialogFragment {
 
         view.findViewById(R.id.record_specs).setOnClickListener(
                 v -> {
+                    requestName = getString(R.string.model_specs);
                     requestView = edit_specs;
                     requestInput();
                 }
@@ -448,6 +452,7 @@ public class EditorProperties extends DialogFragment {
 
         view.findViewById(R.id.record_tags).setOnClickListener(
                 v -> {
+                    requestName = getString(R.string.model_tags);
                     requestView = edit_tags;
                     requestInput();
                 }
@@ -497,6 +502,7 @@ public class EditorProperties extends DialogFragment {
 
     private static final int REQUEST_INPUT = 1;
 
+    private String requestName = "?";
     private TextView requestView = null;
     private void requestInput() {
 
@@ -506,7 +512,7 @@ public class EditorProperties extends DialogFragment {
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
         );
         inputIntent.putExtra(RecognizerIntent.EXTRA_PROMPT,
-                "?"
+                requestName
         );
 
         startActivityForResult(inputIntent, REQUEST_INPUT);
@@ -523,9 +529,9 @@ public class EditorProperties extends DialogFragment {
             ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             String textForVoiceInput = results.get(0);
 
-            Welcome.speak(textForVoiceInput);
-
             if (requestView == null) return;
+
+            Welcome.speak(textForVoiceInput);
             requestView.setText(textForVoiceInput);
         }
 

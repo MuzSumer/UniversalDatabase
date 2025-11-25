@@ -93,7 +93,7 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
         // show guide
         if (id == R.id.action_guide) {
 
-            startActivity(new Intent(this, AppGuide.class));
+            startActivity(new Intent(this, AppVideoGuide.class));
             return true;
         }
 

@@ -3,22 +3,22 @@
 
     <item
         android:id="@+id/nav_tab0"
-        android:icon="@drawable/nav_tab0"
+        android:icon="@drawable/i0008"
         android:title="@string/title_tab0" />
 
     <item
         android:id="@+id/nav_tab1"
-        android:icon="@drawable/nav_tab1"
+        android:icon="@drawable/i0855"
         android:title="@string/title_tab1" />
 
     <item
         android:id="@+id/nav_tab2"
-        android:icon="@drawable/nav_tab2"
+        android:icon="@drawable/i0679"
         android:title="@string/title_tab2" />
 
     <item
         android:id="@+id/nav_tab3"
-        android:icon="@drawable/nav_tab2"
+        android:icon="@drawable/i0808"
         android:title="@string/title_tab3" />
 
 
