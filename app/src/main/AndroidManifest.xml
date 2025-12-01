@@ -27,8 +27,8 @@
 
         <activity android:name=".diagram.UniversalDiagramActivity" />
         <activity android:name=".diagram.network.NetworkNavigatorActivity" />
-        <activity android:name=".diagram.UniversalModelActivity" />
-        <activity android:name=".diagram.UniversalModelRouter" />
+        <activity android:name=".diagram.UniversalModelViewActivity" />
+
 
         <activity android:name=".report.ReportBrowser" />
 

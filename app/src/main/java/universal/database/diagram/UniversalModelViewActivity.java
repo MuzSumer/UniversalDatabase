@@ -17,7 +17,7 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-public class UniversalModelActivity extends AppCompatActivity {
+public class UniversalModelViewActivity extends AppCompatActivity {
 
 
     Diagram expo;
