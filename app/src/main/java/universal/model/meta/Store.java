@@ -11,6 +11,9 @@ import android.widget.ImageView;
 import java.io.File;
 import java.util.ArrayList;
 
+/**
+ * A collection of models with code to add/remove/manage models
+ */
 public interface Store {
     int size();
 

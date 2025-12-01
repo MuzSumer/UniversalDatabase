@@ -63,7 +63,9 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(UniversalDiagramActivity.this, R.layout.view_with_content));
+        expo().getDiagram().setAdapter(
+                expo().createModelAdapter(UniversalDiagramActivity.this, R.layout.view_with_content)
+        );
 
     }
 
@@ -190,7 +192,7 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
-            body = body + "\n" + model.getSubject();
+            body = body.concat("\n" + model.getSubject());
 
 
         }

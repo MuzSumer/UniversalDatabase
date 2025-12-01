@@ -39,7 +39,9 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
-
+/**
+ * DiagramExpose implments code for model management and os view controller
+ */
 public class DiagramExpose implements Diagram {
 
     Context context;
@@ -50,6 +52,10 @@ public class DiagramExpose implements Diagram {
     String namespace = "";
 
     Store store = null;
+
+    /**
+     * DiagramExpose handles the model collection and the os view controller
+     */
     public DiagramExpose(Context set_context, RecyclerView set_diagram, NestedScrollView set_scroll) {
         context = set_context;
         diagram = set_diagram;
@@ -84,6 +90,9 @@ public class DiagramExpose implements Diagram {
     public Store getStore() { return store; }
 
 
+    /**
+     * register the store and load the model
+     */
     public boolean createStore(Store set_store, String set_namespace, String set_folder) {
 
         store = set_store;
@@ -250,7 +259,7 @@ public class DiagramExpose implements Diagram {
         ConstraintLayout layout = mv.getLayout();
         layout.setContentDescription(model.getId());
 
-        boolean even = 2 * (int)(position / 2) == position;
+        boolean even = position % 2 == 0;
 
 
 

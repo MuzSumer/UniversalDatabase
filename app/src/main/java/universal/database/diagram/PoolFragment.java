@@ -12,6 +12,8 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -62,24 +64,19 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         View view = inflater.inflate(R.layout.layout_pool, container, false);
 
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
+            androidx.core.graphics.Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
 
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.topMargin = systemBars.top;
+            mlp.leftMargin = systemBars.left;
+            mlp.rightMargin = systemBars.right;
+            mlp.bottomMargin = systemBars.bottom;
+            v.setLayoutParams(mlp);
 
-
-        /*
-        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
-            ViewCompat.onApplyWindowInsets(v, insets);
-            return insets;
+            return windowInsets;
         });
 
-
-        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-         */
-        
 
 
 
@@ -91,7 +88,9 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(PoolFragment.this, R.layout.view_with_date));
+        expo().getDiagram().setAdapter(
+                expo().createModelAdapter(PoolFragment.this, R.layout.view_with_date)
+        );
 
         return view;
     }
@@ -125,7 +124,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
-            body = body + "\n" + model.getSubject();
+            body = body.concat("\n" + model.getSubject());
 
 
         }

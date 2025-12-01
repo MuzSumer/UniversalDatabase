@@ -1,5 +1,8 @@
 package universal.model.meta;
 
+/**
+ * Commands transform a model
+ */
 public interface Command {
 
     Diagram expo();

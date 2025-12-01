@@ -13,6 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.diagram.ResponsiveModel;
 
+/**
+ * Diagram manages the model store and the model-view-controller
+ */
 public interface Diagram {
 
     Context getContext();
@@ -82,9 +85,14 @@ public interface Diagram {
     UniversalModel getSelectedModel();
 
 
+    /**
+     * creates a UniversalModelAdapter
+     */
     RecyclerView.Adapter createModelAdapter(ResponsiveModel parent, int layout);
 
-
+    /**
+     * recursively removes descendants
+     */
     void removeTree(UniversalModel model);
 
 

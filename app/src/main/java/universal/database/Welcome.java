@@ -51,7 +51,6 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
         tts = new TextToSpeech(getApplicationContext(), this);
 
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-
         aloud = preferences.getBoolean("speak_mode", false);
     }
 
@@ -93,7 +92,7 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
         // show guide
         if (id == R.id.action_guide) {
 
-            startActivity(new Intent(this, AppVideoGuide.class));
+            startActivity(new Intent(this, AppGuideWithVideo.class));
             return true;
         }
 

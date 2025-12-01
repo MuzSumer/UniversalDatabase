@@ -8,7 +8,7 @@ import android.widget.VideoView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AppVideoGuide extends AppCompatActivity {
+public class AppGuideWithVideo extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +26,7 @@ public class AppVideoGuide extends AppCompatActivity {
 
         VideoView vv = findViewById(R.id.video);
 
-        vv.setMediaController(new MediaController(AppVideoGuide.this));
+        vv.setMediaController(new MediaController(AppGuideWithVideo.this));
         vv.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.guide));
 
         vv.start();

@@ -11,6 +11,9 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+/**
+ * grafical representaion of a model
+ */
 public interface Cell {
 
     /**

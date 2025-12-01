@@ -19,7 +19,7 @@
         <activity android:name=".AppBackup" />
         <activity android:name=".AppAbout" />
         <activity android:name=".AppGuide" />
-        <activity android:name=".AppVideoGuide" />
+        <activity android:name=".AppGuideWithVideo" />
 
         <activity android:name=".report.PoolReport" />
         <activity android:name=".report.ArchiveReport" />

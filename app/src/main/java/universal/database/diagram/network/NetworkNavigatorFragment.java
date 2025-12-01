@@ -66,7 +66,9 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(NetworkNavigatorFragment.this, R.layout.view_with_section));
+        expo().getDiagram().setAdapter(
+                expo().createModelAdapter(NetworkNavigatorFragment.this, R.layout.view_with_section)
+        );
 
         return view;
     }
@@ -170,7 +172,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
-            body = body + "\n" + model.getSubject();
+            body = body.concat("\n" + model.getSubject());
 
 
         }

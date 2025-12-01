@@ -135,7 +135,9 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.view_with_section));
+        expo().getDiagram().setAdapter(
+                expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.view_with_section)
+        );
 
     }
 
@@ -313,7 +315,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
-            body = body + "\n" + model.getSubject();
+            body = body.concat("\n" + model.getSubject());
 
 
         }

@@ -10,8 +10,8 @@ android {
         applicationId = "universal.database"
         minSdk = 26
         targetSdk = 35
-        versionCode = 120
-        versionName = "1.2"
+        versionCode = 121
+        versionName = "1.21"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -44,7 +44,7 @@ dependencies {
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
 
-    implementation("androidx.preference:preference:1.2.1")
+    implementation(libs.preference)
     implementation(libs.fragment)
     implementation(libs.gridlayout)
     implementation(libs.recyclerview)

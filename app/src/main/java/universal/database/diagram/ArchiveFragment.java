@@ -53,7 +53,9 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(ArchiveFragment.this, R.layout.view_simple));
+        expo().getDiagram().setAdapter(
+                expo().createModelAdapter(ArchiveFragment.this, R.layout.view_simple)
+        );
 
         return view;
     }
@@ -87,7 +89,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
-            body = body + "\n" + model.getSubject();
+            body = body.concat("\n" + model.getSubject());
 
 
         }

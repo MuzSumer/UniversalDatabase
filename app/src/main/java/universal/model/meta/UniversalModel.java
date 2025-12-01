@@ -5,6 +5,9 @@
 */
 package universal.model.meta;
 
+/**
+ * UniverdalModel describes any kind of ogject
+ */
 public interface UniversalModel {
 
     final String N_ID = "id";
