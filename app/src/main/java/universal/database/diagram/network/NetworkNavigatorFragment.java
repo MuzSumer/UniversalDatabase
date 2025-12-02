@@ -36,6 +36,9 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+/**
+ * NetworkNavigator shows e sectioned list of models
+ */
 public class NetworkNavigatorFragment extends Fragment implements ResponsiveModel {
 
 

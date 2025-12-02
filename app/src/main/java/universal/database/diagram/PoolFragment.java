@@ -12,8 +12,6 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,6 +31,9 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+/**
+ * PoolFragment shows the model pool diagram
+ */
 public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
@@ -63,20 +64,6 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
         View view = inflater.inflate(R.layout.layout_pool, container, false);
-
-        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
-            androidx.core.graphics.Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.topMargin = systemBars.top;
-            mlp.leftMargin = systemBars.left;
-            mlp.rightMargin = systemBars.right;
-            mlp.bottomMargin = systemBars.bottom;
-            v.setLayoutParams(mlp);
-
-            return windowInsets;
-        });
-
 
 
 

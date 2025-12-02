@@ -28,6 +28,10 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+/**
+ * NetworkDiagram is a cell oriented view of the model
+ * with hierarchy functions
+ */
 public class NetworkDiagramFragment extends Fragment implements ResponsiveModel {
 
 

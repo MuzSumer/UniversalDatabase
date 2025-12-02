@@ -29,6 +29,14 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+/**
+ * UniversalDiagramActivity is launched by another activity or fragment
+ * Intent intent = new Intent(this, UniversalDiagramActivity.class);
+ * intent.setDataString("namespace", "namespace");
+ * intent.setDataString("folder", "folder");
+ * intent.setDataString("title", "title");
+ * startActivity(intent);
+ */
 public class UniversalDiagramActivity extends AppCompatActivity implements ResponsiveModel {
 
     Diagram expo;

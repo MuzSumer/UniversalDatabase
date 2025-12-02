@@ -26,6 +26,9 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+/**
+ * ArchiveFragment manages expose stored in folders
+ */
 public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 

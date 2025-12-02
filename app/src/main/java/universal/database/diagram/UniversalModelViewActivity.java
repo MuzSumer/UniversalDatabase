@@ -17,6 +17,9 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+/**
+ * shows the model
+ */
 public class UniversalModelViewActivity extends AppCompatActivity {
 
 

@@ -40,7 +40,7 @@ import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
 /**
- * DiagramExpose implments code for model management and os view controller
+ * DiagramExpose encapsules model management and the model-view-controller
  */
 public class DiagramExpose implements Diagram {
 
