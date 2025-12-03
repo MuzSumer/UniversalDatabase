@@ -1,5 +1,6 @@
 package universal.database;
 
+import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -46,14 +47,15 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
 
         createStore();
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(expo().createModelAdapter(null, R.layout.view_with_content));
-
+        expo().getDiagram().setAdapter(
+                expo().createModelAdapter(AppGuide.this, R.layout.view_with_content)
+        );
     }
 
 
@@ -121,6 +123,10 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         {
             mv.getSubject().setTooltipText(model.getContent());
 
+            mv.itemView.setOnClickListener(openCell());
+            mv.getImage().setOnClickListener(openCell());
+            mv.getSubject().setOnClickListener(openCell());
+
         }//subject
 
         {
@@ -135,8 +141,8 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
         // model editor
         //mv.getImage().setOnClickListener(editCell());
-        expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
-
+        //expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
+        mv.getImage().setImageResource(R.drawable.ic_app_icon);
     }//custom
 
 
@@ -206,7 +212,9 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            if (!expo().getSelected().equals(id)) {
+            boolean isFocus = id.equals(expo().getSelected());
+
+            if (!isFocus) {
 
                 expo().setFocus(id, false);
 
@@ -214,8 +222,12 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
                 return;
             }
 
+            // TODO video selection
+            Intent intent = new Intent(AppGuide.this, AppGuideWithVideo.class);
+            intent.putExtra("topic", "guide");
+            startActivity(intent);
 
-            expo().openCell(AppGuide.this, id);
+            //expo().openCell(AppGuide.this, id);
         }
     }
 
