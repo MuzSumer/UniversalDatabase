@@ -17,7 +17,7 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.diagram.ResponsiveModel;
+import universal.model.meta.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;

@@ -30,8 +30,8 @@ import java.io.File;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.diagram.ResponsiveModel;
-import universal.database.diagram.UniversalModelViewActivity;
+import universal.model.meta.ResponsiveModel;
+import universal.database.diagram.ModelViewActivity;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.meta.Cell;
@@ -189,7 +189,7 @@ public class DiagramExpose implements Diagram {
 
         String content = model.getContent();
         if (content.isEmpty()) {
-            Intent intent = new Intent(activity, UniversalModelViewActivity.class);
+            Intent intent = new Intent(activity, ModelViewActivity.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("namespace", getNamespace());
             intent.putExtra("folder", getFolder());
@@ -481,6 +481,7 @@ public class DiagramExpose implements Diagram {
         public TextView getDate() { return date; }
         public TextView getType() { return type; }
         public TextView getState() { return state; }
+
 
         public TextView title, subject;
         public TextView getTitle() { return title; }

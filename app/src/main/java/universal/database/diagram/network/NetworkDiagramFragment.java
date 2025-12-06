@@ -16,9 +16,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.diagram.ResponsiveModel;
-import universal.database.diagram.cell.AbstractCell;
-import universal.database.diagram.cell.CellNetwork;
+import universal.model.meta.ResponsiveModel;
+import universal.database.diagram.network.cell.AbstractCell;
+import universal.database.diagram.network.cell.CellNetwork;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;

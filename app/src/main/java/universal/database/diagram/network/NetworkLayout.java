@@ -8,7 +8,7 @@ import android.graphics.Paint;
 import android.graphics.Point;
 import android.widget.AbsoluteLayout;
 
-import universal.database.diagram.cell.AbstractCell;
+import universal.database.diagram.network.cell.AbstractCell;
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;

@@ -18,7 +18,7 @@ import androidx.fragment.app.DialogFragment;
 import java.util.Random;
 
 import universal.database.R;
-import universal.database.diagram.ResponsiveModel;
+import universal.model.meta.ResponsiveModel;
 import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
 import universal.model.meta.UniversalModel;

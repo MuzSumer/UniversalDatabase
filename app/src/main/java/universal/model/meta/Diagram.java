@@ -11,8 +11,6 @@ import android.view.View;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import universal.database.diagram.ResponsiveModel;
-
 /**
  * Diagram manages the model store and the model-view-controller
  */

@@ -1,8 +1,6 @@
-package universal.database.diagram;
+package universal.model.meta;
 
 import androidx.recyclerview.widget.RecyclerView;
-
-import universal.model.meta.UniversalModel;
 
 public interface ResponsiveModel {
 

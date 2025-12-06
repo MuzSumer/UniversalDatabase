@@ -1,5 +1,6 @@
-package universal.database.diagram;
+package universal.database.diagram.archive;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -8,15 +9,19 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
+import universal.model.meta.ResponsiveModel;
 import universal.database.report.ArchiveReport;
 import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;
@@ -306,13 +311,67 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
             }
 
 
-            Intent intent = new Intent(getActivity(), UniversalDiagramActivity.class);
-            intent.putExtra("namespace", "model.xml");
-            intent.putExtra("folder", model.getContent());
-            intent.putExtra("title", model.getSubject());
-            //intent.putExtra("id", id);
 
-            startActivity(intent);
+            // ask for edit mode
+            AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+            Dialog dialog = null;
+
+            {
+                //builder.setTitle(model.getSubject());
+                //builder.setMessage(model.getContent());
+
+                LinearLayout layout = new LinearLayout(getActivity());
+                layout.setOrientation(LinearLayout.VERTICAL);
+
+                Button option1 = new Button(getContext());
+                option1.setText("View");
+
+                Button option2 = new Button(getContext());
+                option2.setText("Edit");
+
+                layout.addView(option1);
+                layout.addView(option2);
+
+
+                option1.setOnClickListener(
+                        v1 -> {
+
+                            Intent intent = new Intent(getActivity(), ArchiveDiagramActivity.class);
+                            intent.putExtra("namespace", "model.xml");
+                            intent.putExtra("folder", model.getContent());
+                            intent.putExtra("title", model.getSubject());
+                            //intent.putExtra("id", id);
+
+                            startActivity(intent);
+                        }
+                );
+
+
+
+                option2.setOnClickListener(
+                        v2 -> {
+
+                            Intent intent = new Intent(getActivity(), ArchiveDiagramEditActivity.class);
+                            intent.putExtra("namespace", "model.xml");
+                            intent.putExtra("folder", model.getContent());
+                            intent.putExtra("title", model.getSubject());
+                            //intent.putExtra("id", id);
+
+                            startActivity(intent);
+                        }
+                );
+
+
+                builder.setView(layout);
+            }
+
+
+
+
+            dialog = builder.create();
+            dialog.show();
+
+
         }
     }
 

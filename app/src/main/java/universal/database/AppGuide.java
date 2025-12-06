@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import universal.database.diagram.ResponsiveModel;
+import universal.model.meta.ResponsiveModel;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
@@ -62,7 +62,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     private void addGuideTopic(String title, String subject, String content) {
         UniversalModel model = expo().getStore().createDefaultModel(title, subject);
-        model.setSymbol("1");
+        model.setSymbol("");
         model.setContent(content);
     }
 
