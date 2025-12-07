@@ -2,7 +2,9 @@ package universal.database.diagram.archive;
 
 import android.content.Intent;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.ContextMenu;
@@ -12,6 +14,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -47,6 +50,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
     String folder;
 
     String title;
+    String symbol;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,12 +60,38 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
         title = getIntent().getStringExtra("title");
+        symbol = getIntent().getStringExtra("symbol");
+
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
             actionBar.setTitle(title);
+
+
+            try {
+                String s = symbol;
+                while (s.length() < 4) s = "0".concat(s);
+                s = "i".concat(s);
+
+
+                int id = getResources().getIdentifier(s, "drawable", getPackageName());
+                if (id != 0) {
+                    //Drawable d = r.getDrawable(id);
+                    //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
+                    //image.setImageDrawable(d);
+
+                    actionBar.setIcon(id);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            actionBar.setDisplayUseLogoEnabled(true);
+
+            actionBar.setDisplayShowHomeEnabled(true);
+
         }
 
 

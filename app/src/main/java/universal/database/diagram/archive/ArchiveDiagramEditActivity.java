@@ -62,6 +62,8 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
     String folder;
 
     String title;
+    String symbol;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -71,6 +73,8 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
         title = getIntent().getStringExtra("title");
+        symbol = getIntent().getStringExtra("symbol");
+
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {

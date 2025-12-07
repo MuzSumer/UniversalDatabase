@@ -9,7 +9,8 @@ android {
     defaultConfig {
         applicationId = "universal.database"
         minSdk = 26
-        targetSdk = 35
+        //noinspection EditedTargetSdkVersion
+        targetSdk = 36
         versionCode = 122
         versionName = "1.22"
 

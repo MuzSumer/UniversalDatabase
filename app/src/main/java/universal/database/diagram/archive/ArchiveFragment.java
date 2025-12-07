@@ -340,6 +340,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
                             intent.putExtra("namespace", "model.xml");
                             intent.putExtra("folder", model.getContent());
                             intent.putExtra("title", model.getSubject());
+                            intent.putExtra("symbol", model.getSymbol());
                             //intent.putExtra("id", id);
 
                             startActivity(intent);
@@ -355,6 +356,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
                             intent.putExtra("namespace", "model.xml");
                             intent.putExtra("folder", model.getContent());
                             intent.putExtra("title", model.getSubject());
+                            intent.putExtra("symbol", model.getSymbol());
                             //intent.putExtra("id", id);
 
                             startActivity(intent);
