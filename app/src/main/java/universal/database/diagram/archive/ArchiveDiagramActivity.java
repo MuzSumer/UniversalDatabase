@@ -2,9 +2,7 @@ package universal.database.diagram.archive;
 
 import android.content.Intent;
 import android.content.res.Resources;
-import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.ContextMenu;
@@ -14,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -55,7 +52,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.layout_diagram_activity);
+        setContentView(R.layout.activity_diagram);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");

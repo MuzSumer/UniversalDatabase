@@ -56,7 +56,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.layout_navigator, container, false);
+        View view = inflater.inflate(R.layout.fragment_4navigator, container, false);
 
 
         createStore(view);

@@ -68,7 +68,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.layout_diagram_activity);
+        setContentView(R.layout.activity_diagram);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");

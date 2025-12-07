@@ -48,7 +48,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.layout_archive, container, false);
+        View view = inflater.inflate(R.layout.fragment_2archive, container, false);
 
 
         createStore(view);

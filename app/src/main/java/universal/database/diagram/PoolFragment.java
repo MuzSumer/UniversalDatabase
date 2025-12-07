@@ -64,7 +64,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
-        View view = inflater.inflate(R.layout.layout_pool, container, false);
+        View view = inflater.inflate(R.layout.fragment_1pool, container, false);
 
 
 
