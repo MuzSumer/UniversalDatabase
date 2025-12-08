@@ -20,6 +20,11 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.Locale;
 
+import universal.database.app.AppAbout;
+import universal.database.app.AppBackup;
+import universal.database.app.AppGuide;
+import universal.database.app.AppSettings;
+
 public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
 

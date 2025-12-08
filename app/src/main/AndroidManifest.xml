@@ -15,11 +15,11 @@
         android:theme="@style/Theme.UniversalDatabase"
         tools:targetApi="31">
 
-        <activity android:name=".AppSettings" />
-        <activity android:name=".AppBackup" />
-        <activity android:name=".AppAbout" />
-        <activity android:name=".AppGuide" />
-        <activity android:name=".AppGuideWithVideo" />
+        <activity android:name=".app.AppSettings" />
+        <activity android:name=".app.AppBackup" />
+        <activity android:name=".app.AppAbout" />
+        <activity android:name=".app.AppGuide" />
+        <activity android:name=".app.AppGuideWithVideo" />
 
         <activity android:name=".report.PoolReport" />
         <activity android:name=".report.ArchiveReport" />

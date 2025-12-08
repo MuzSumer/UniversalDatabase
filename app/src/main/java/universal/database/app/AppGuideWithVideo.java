@@ -1,4 +1,4 @@
-package universal.database;
+package universal.database.app;
 
 import android.net.Uri;
 import android.os.Bundle;
@@ -7,6 +7,8 @@ import android.widget.VideoView;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+
+import universal.database.R;
 
 public class AppGuideWithVideo extends AppCompatActivity {
 

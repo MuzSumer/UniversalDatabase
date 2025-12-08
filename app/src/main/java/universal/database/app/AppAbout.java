@@ -1,4 +1,4 @@
-package universal.database;
+package universal.database.app;
 
 import android.content.pm.PackageInfo;
 import android.os.Bundle;
@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import universal.database.R;
 
 
 public class AppAbout extends AppCompatActivity {

@@ -1,4 +1,4 @@
-package universal.database;
+package universal.database.app;
 
 import android.content.Intent;
 import android.content.res.Resources;
@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import universal.database.R;
+import universal.database.Welcome;
 import universal.model.meta.ResponsiveModel;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;

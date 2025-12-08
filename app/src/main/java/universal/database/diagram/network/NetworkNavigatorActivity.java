@@ -116,7 +116,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_diagram);
+        setContentView(R.layout.activity_diagram_drawer);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
