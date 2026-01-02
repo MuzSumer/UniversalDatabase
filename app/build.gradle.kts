@@ -11,8 +11,8 @@ android {
         minSdk = 26
         //noinspection EditedTargetSdkVersion
         targetSdk = 36
-        versionCode = 122
-        versionName = "1.22"
+        versionCode = 125
+        versionName = "1.25"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -49,6 +49,9 @@ dependencies {
     implementation(libs.fragment)
     implementation(libs.gridlayout)
     implementation(libs.recyclerview)
+
+
+    //implementation(files("libs/universal_model.aar"))
 
 
     testImplementation(libs.junit)

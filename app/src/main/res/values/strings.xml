@@ -21,34 +21,23 @@
     <string name="title_tab2">Netzwerk</string>
     <string name="title_tab3">Navigator</string>
 
-    <string name="analyze_ok">okay</string>
-    <string name="analyze_stockup">stock up</string>
-    <string name="analyze_emergency">immidiately stock up</string>
+
 
 
     <string name="action_data_warning">Vorsicht beim Teilen persönlicher Daten</string>
 
-    <string name="report_generation">Der Report wird erstellt...</string>
-    <string name="report_empty">Nichts zu bestellen</string>
+    <string name="report_generation">Der Report wird erstellt…</string>
+
     <string name="report_delete_warning">The item will be removed from your device. Are you sure?</string>
 
     <string name="report_location_format_error">folder must be of format ABC01</string>
     <string name="report_location_exist_error">this folder already exists</string>
 
     <!-- records -->
-    <string name="dialog_add">Add</string>
-    <string name="dialog_add_confirm">Save</string>
-    <string name="dialog_edit">Edit</string>
-    <string name="dialog_delete">Remove</string>
-    <string name="dialog_cancel">Cancel</string>
 
-    <string name="dialog_saved_confirmation">Saved</string>
-    <string name="model_delete_warning">Willst Du dies und alle Nachfahren wirklich löschen?</string>
-    <!-- moves -->
-    <string name="dialog_selected_up">˄ selected up</string>
-    <string name="dialog_selected_down">˅ selected down</string>
 
-    <string name="record_add">New ...</string>
+
+    <string name="record_add">New …</string>
     <string name="record_select">select a record</string>
     <string name="record_select_model">select something</string>
 
@@ -56,10 +45,9 @@
 
 
     <string name="action_print">print</string>
-    <string name="action_load">loading ...</string>
+    <string name="action_load">loading …</string>
 
     <string name="report_select">select one</string>
-    <string name="report_select_model">select something</string>
 
 
     <!-- diagram -->
@@ -82,16 +70,6 @@
         \ntext > open</string>
     -->
 
-
-
-    <!-- model -->
-    <string name="default_title">generated</string>
-    <string name="default_subject">Placeholder</string>
-
-
-
-
-    <string name="model_folder">Folder (5 digit A0)</string>
 
 
 </resources>

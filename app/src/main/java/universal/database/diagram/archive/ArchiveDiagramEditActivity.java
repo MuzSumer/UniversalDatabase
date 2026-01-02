@@ -477,12 +477,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
             {
                 mv.getTitle().setText(model.getTitle());
                 mv.getTitle().setContentDescription(id);
-                mv.getTitle().setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        expo().setFocus(id, false);
-                    }
-                });
+                mv.getTitle().setOnClickListener(v -> expo().setFocus(id, false));
                 mv.getTitle().addTextChangedListener(new TextWatcher() {
 
                     @Override
@@ -505,12 +500,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
                 mv.getSubject().setText(model.getSubject());
                 mv.getSubject().setContentDescription(id);
-                mv.getSubject().setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        expo().setFocus(id, false);
-                    }
-                });
+                mv.getSubject().setOnClickListener(v -> expo().setFocus(id, false));
                 mv.getSubject().addTextChangedListener(new TextWatcher() {
                     @Override
                     public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -838,11 +828,11 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
     }
 
     @Override
-    public boolean onContextItemSelected(MenuItem item) {
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
 
         UniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
-            Toast.makeText(getApplicationContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
         }
 

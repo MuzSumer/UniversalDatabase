@@ -400,7 +400,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 
     @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+    public void onCreateContextMenu(@NonNull ContextMenu menu, @NonNull View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
 
         menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
@@ -408,11 +408,11 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
     }
 
     @Override
-    public boolean onContextItemSelected(MenuItem item) {
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
 
         UniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
-            Toast.makeText(getContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
         }
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analyze_ok">okay</string>
+    <string name="analyze_stockup">stock up</string>
+    <string name="analyze_emergency">immediately stock up</string>
+
+    <string name="report_empty">Nichts zu bestellen</string>
+
+</resources>

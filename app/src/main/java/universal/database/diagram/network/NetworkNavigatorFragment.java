@@ -212,7 +212,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
                     final TextView notice = new TextView(getContext());
 
-                    String warning = getString(R.string.model_delete_warning);
+                    String warning = getString(R.string.record_delete_warning);
                     notice.setText(warning);
                     notice.setPadding(24, 24, 24, 24);
 
@@ -381,7 +381,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
 
     @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+    public void onCreateContextMenu(@NonNull ContextMenu menu, @NonNull View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
 
         menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
@@ -389,11 +389,11 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
     }
 
     @Override
-    public boolean onContextItemSelected(MenuItem item) {
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
 
         UniversalModel source = expo.getStore().findModel(expo.getSelected());
         if (source == null) {
-            Toast.makeText(getContext(), getString(R.string.report_select_model), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
         }
 

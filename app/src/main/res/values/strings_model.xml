@@ -5,6 +5,12 @@
 <resources>
 
 
+    <!-- model -->
+    <string name="default_title">generated</string>
+    <string name="default_subject">Placeholder</string>
+
+    <string name="model_folder">Folder (5 digit A0)</string>
+
     <string name="model_id">Id</string>
     <string name="model_date">Date</string>
     <string name="model_type">Type</string>
