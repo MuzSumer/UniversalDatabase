@@ -23,6 +23,8 @@ import java.util.Locale;
 public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
 
+    //restored 1.21 fron CVS
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
