@@ -20,7 +20,7 @@ import universal.model.meta.UniversalModel;
 /**
  * shows the model
  */
-public class UniversalModelViewActivity extends AppCompatActivity {
+public class ModelViewActivity extends AppCompatActivity {
 
 
     Diagram expo;

@@ -13,7 +13,7 @@
     android:layout_height="match_parent"
 
     android:background="@color/design_default_color_background"
-    tools:context=".diagram.UniversalDiagramActivity">
+    tools:context=".diagram.archive.ArchiveDiagramActivity">
 
 
     <ScrollView

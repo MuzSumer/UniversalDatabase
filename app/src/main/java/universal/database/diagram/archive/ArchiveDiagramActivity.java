@@ -1,4 +1,4 @@
-package universal.database.diagram;
+package universal.database.diagram.archive;
 
 import android.content.Intent;
 import android.content.res.Resources;
@@ -21,6 +21,7 @@ import java.util.Comparator;
 
 import universal.database.R;
 import universal.database.Welcome;
+import universal.model.meta.ResponsiveModel;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
@@ -37,7 +38,7 @@ import universal.model.meta.UniversalModel;
  * intent.setDataString("title", "title");
  * startActivity(intent);
  */
-public class UniversalDiagramActivity extends AppCompatActivity implements ResponsiveModel {
+public class ArchiveDiagramActivity extends AppCompatActivity implements ResponsiveModel {
 
     Diagram expo;
     public Diagram expo() { return expo; }
@@ -46,21 +47,48 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
     String folder;
 
     String title;
+    String symbol;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.layout_diagram_activity);
+        setContentView(R.layout.activity_diagram_drawer);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
         title = getIntent().getStringExtra("title");
+        symbol = getIntent().getStringExtra("symbol");
+
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
             actionBar.setTitle(title);
+
+
+            try {
+                String s = symbol;
+                while (s.length() < 4) s = "0".concat(s);
+                s = "i".concat(s);
+
+
+                int id = getResources().getIdentifier(s, "drawable", getPackageName());
+                if (id != 0) {
+                    //Drawable d = r.getDrawable(id);
+                    //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
+                    //image.setImageDrawable(d);
+
+                    actionBar.setIcon(id);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            actionBar.setDisplayUseLogoEnabled(true);
+
+            actionBar.setDisplayShowHomeEnabled(true);
+
         }
 
 
@@ -72,7 +100,7 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(UniversalDiagramActivity.this, R.layout.view_with_content)
+                expo().createModelAdapter(ArchiveDiagramActivity.this, R.layout.view_with_content)
         );
 
     }
@@ -126,7 +154,7 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
                     ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), UniversalDiagramActivity.this, types, states, model);
+                    EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
                     editor.show(getSupportFragmentManager(), "");
 
 
@@ -361,7 +389,7 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), UniversalDiagramActivity.this, types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
             editor.show(getSupportFragmentManager(), "");
         }
     }
@@ -382,7 +410,7 @@ public class UniversalDiagramActivity extends AppCompatActivity implements Respo
             }
 
 
-            expo().openCell(UniversalDiagramActivity.this, id);
+            expo().openCell(ArchiveDiagramActivity.this, id);
         }
     }
 

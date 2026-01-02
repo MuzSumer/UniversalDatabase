@@ -9,9 +9,10 @@ android {
     defaultConfig {
         applicationId = "universal.database"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 121
-        versionName = "1.21"
+        //noinspection EditedTargetSdkVersion
+        targetSdk = 36
+        versionCode = 122
+        versionName = "1.22"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

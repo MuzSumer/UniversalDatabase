@@ -35,7 +35,7 @@ public class ReportBrowser extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.view_html_report);
+        setContentView(R.layout.system_web_browser);
 
         title = getIntent().getStringExtra("title");
         content = getIntent().getStringExtra("content");

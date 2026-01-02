@@ -6,7 +6,7 @@
 
     created 2020 by Max Sumer
 */
-package universal.database.diagram.cell;
+package universal.database.diagram.network.cell;
 
 import android.content.Context;
 import android.widget.ImageView;

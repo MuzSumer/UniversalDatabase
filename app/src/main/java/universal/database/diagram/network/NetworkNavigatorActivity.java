@@ -17,7 +17,7 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.diagram.ResponsiveModel;
+import universal.model.meta.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
@@ -116,7 +116,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.layout_diagram_activity);
+        setContentView(R.layout.activity_diagram_drawer);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");

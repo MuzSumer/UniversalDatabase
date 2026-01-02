@@ -28,6 +28,7 @@ import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
@@ -63,7 +64,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
-        View view = inflater.inflate(R.layout.layout_pool, container, false);
+        View view = inflater.inflate(R.layout.fragment_1pool, container, false);
 
 
 

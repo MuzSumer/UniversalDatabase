@@ -20,6 +20,11 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.Locale;
 
+import universal.database.app.AppAbout;
+import universal.database.app.AppBackup;
+import universal.database.app.AppGuide;
+import universal.database.app.AppSettings;
+
 public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
 
@@ -29,7 +34,7 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.welcome);
+        setContentView(R.layout.welcome_main);
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
 
