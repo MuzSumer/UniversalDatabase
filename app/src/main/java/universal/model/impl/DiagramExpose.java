@@ -583,7 +583,7 @@ public class DiagramExpose implements Diagram {
             Notification notify = new Notification.Builder(getContext())
                     .setContentTitle(context.getString(R.string.app_name))
                     .setContentText("busy")
-                    .setSmallIcon(R.drawable.app_progress_notification)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .build();
 
 
@@ -599,7 +599,7 @@ public class DiagramExpose implements Diagram {
     public void setImage(ImageView image, String image_path, int size) {
 
         if (image_path.isEmpty()) {
-            image.setImageDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.ic_app_icon));
+            image.setImageDrawable(AppCompatResources.getDrawable(getContext(), android.R.drawable.ic_menu_myplaces));
             return;
         }
 
@@ -658,7 +658,7 @@ public class DiagramExpose implements Diagram {
             Notification notify = new Notification.Builder(getContext())
                     .setContentTitle(title)
                     .setContentText(subject)
-                    .setSmallIcon(R.drawable.app_progress_notification)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .build();
 
 

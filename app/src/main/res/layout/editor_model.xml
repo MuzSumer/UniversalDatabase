@@ -40,7 +40,7 @@
             android:layout_height="32dp"
             android:background="@color/ic_color_day"
             android:visibility="visible"
-            app:srcCompat="@drawable/ic_app_icon" />
+            app:srcCompat="@android:drawable/ic_menu_myplaces" />
 
         <LinearLayout
             android:id="@+id/id"
@@ -181,7 +181,7 @@
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:background="@color/ic_color_day"
-                app:srcCompat="@drawable/ic_app_icon" />
+                app:srcCompat="@android:drawable/ic_menu_myplaces" />
 
             <Button
                 android:id="@+id/button"

@@ -144,7 +144,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         // model editor
         //mv.getImage().setOnClickListener(editCell());
         //expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
-        mv.getImage().setImageResource(R.drawable.ic_app_icon);
+        mv.getImage().setImageResource(android.R.drawable.ic_menu_myplaces);
     }//custom
 
 

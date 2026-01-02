@@ -44,7 +44,6 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 
-import universal.database.R;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
@@ -399,7 +398,7 @@ public class DiagramStore extends XMLStore implements Store {
     public void loadLocalImage(Context context, ImageView image, String name) {
 
         if (name.isEmpty()) {
-            image.setImageResource(R.drawable.ic_approve);
+            image.setImageResource(android.R.drawable.ic_menu_myplaces);
             return;
         }
 
@@ -427,7 +426,7 @@ public class DiagramStore extends XMLStore implements Store {
     public void loadScaledImage(Context context, ImageView image, String name, int w, int h) {
 
         if (name.isEmpty()) {
-            image.setImageResource(R.drawable.ic_approve);
+            image.setImageResource(android.R.drawable.ic_menu_myplaces);
             return;
         }
 
@@ -904,7 +903,7 @@ public class DiagramStore extends XMLStore implements Store {
             if (result == null) {
 
 
-                view.setImageResource(R.drawable.ic_error);
+                view.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
 
 
 

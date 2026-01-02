@@ -44,7 +44,7 @@
             android:background="@color/ic_color_day"
             android:contentDescription="@string/model_id"
             android:padding="2dp"
-            app:srcCompat="@drawable/ic_app_icon" />
+            app:srcCompat="@android:drawable/ic_menu_myplaces" />
 
         <LinearLayout
             android:id="@+id/model"

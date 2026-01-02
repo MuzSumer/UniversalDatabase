@@ -106,20 +106,20 @@ public class EditorSymbol extends DialogFragment {
 
     private void populateChoices() {
 
-        ImageView iv = new ImageView(getContext());
-        iv.setContentDescription(selected_symbol);
+        ImageView view = new ImageView(getContext());
+        view.setContentDescription(selected_symbol);
 
-        iv.setMinimumWidth(ISIZE);
-        iv.setMinimumHeight(ISIZE);
-        iv.setMaxWidth(ISIZE);
-        iv.setMaxHeight(ISIZE);
+        view.setMinimumWidth(ISIZE);
+        view.setMinimumHeight(ISIZE);
+        view.setMaxWidth(ISIZE);
+        view.setMaxHeight(ISIZE);
 
-        diagram.getStore().loadLocalImage(diagram.getContext(), iv, selected_symbol);
+        diagram.getStore().loadLocalImage(diagram.getContext(), view, selected_symbol);
 
 
-        choices.addView(iv);
+        choices.addView(view);
 
-        iv.setOnClickListener(click_sample);
+        view.setOnClickListener(click_sample);
     }
 
     private void populateSymbols() {
@@ -139,24 +139,24 @@ public class EditorSymbol extends DialogFragment {
         }//next
 
 
-        ImageView iv = createImage("1000", ISIZE, ISIZE);
+        ImageView view = createImage("1000", ISIZE, ISIZE);
 
-        diagram.getStore().loadLocalImage(diagram.getContext(), iv, "1000");
+        diagram.getStore().loadLocalImage(diagram.getContext(), view, "1000");
 
-        symbols.addView(iv);
+        symbols.addView(view);
 
-        iv.setOnClickListener(click_symbol);
+        view.setOnClickListener(click_symbol);
 
     }
 
     private ImageView createImage(String image_id, int width, int height) {
-        ImageView iv = new ImageView(getContext());
-        iv.setContentDescription(image_id);
+        ImageView view = new ImageView(getContext());
+        view.setContentDescription(image_id);
 
-        iv.setMinimumWidth(width);
-        iv.setMinimumHeight(height);
+        view.setMinimumWidth(width);
+        view.setMinimumHeight(height);
 
-        return iv;
+        return view;
     }
 
     View.OnClickListener click_symbol = new View.OnClickListener() {
@@ -170,26 +170,26 @@ public class EditorSymbol extends DialogFragment {
             for (int p = 0; p< choices.getChildCount(); p++) {
                 View sample = choices.getChildAt(p);
                 String sid = sample.getContentDescription().toString();
-                if (sid == id) return;
+                if (sid.equals(id)) return;
             }
 
 
             v.setBackgroundResource(R.drawable.app_rbox_focused);
-            ImageView iv = new ImageView(getContext());
-            iv.setContentDescription(id);
+            ImageView view = new ImageView(getContext());
+            view.setContentDescription(id);
 
-            iv.setMinimumWidth(ISIZE);
-            iv.setMinimumHeight(ISIZE);
+            view.setMinimumWidth(ISIZE);
+            view.setMinimumHeight(ISIZE);
 
-            iv.setMaxWidth(ISIZE);
-            iv.setMaxHeight(ISIZE);
+            view.setMaxWidth(ISIZE);
+            view.setMaxHeight(ISIZE);
 
-            diagram.getStore().loadLocalImage(diagram.getContext(), iv, id);
+            diagram.getStore().loadLocalImage(diagram.getContext(), view, id);
 
 
-            choices.addView(iv);
+            choices.addView(view);
 
-            iv.setOnClickListener(click_sample);
+            view.setOnClickListener(click_sample);
         }
     };
 
@@ -204,7 +204,7 @@ public class EditorSymbol extends DialogFragment {
                 View sample = choices.getChildAt(p);
                 String sid = sample.getContentDescription().toString();
 
-                if (sid == id) sample.setBackgroundResource(R.drawable.app_rbox_focused);
+                if (sid.equals(id)) sample.setBackgroundResource(R.drawable.app_rbox_focused);
                 else sample.setBackground(null);
             }
 

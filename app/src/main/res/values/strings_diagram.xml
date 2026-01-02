@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+    <!-- moves -->
+    <string name="dialog_selected_up">˄ selected up</string>
+    <string name="dialog_selected_down">˅ selected down</string>
+
+
+
+    <!-- reports -->
+
+    <string name="report_select">select one</string>
+    <string name="report_generation">Der Report wird erstellt…</string>
+
+
+
+    <string name="action_data_warning">Vorsicht beim Teilen persönlicher Daten</string>
+
+
+
+
+    <string name="report_location_format_error">folder must be of format ABC01</string>
+    <string name="report_location_exist_error">this folder already exists</string>
+
+
+
+
+
+    <!-- records -->
+
+
+
+
+    <string name="record_add">New …</string>
+    <string name="record_select">select something</string>
+
+    <string name="record_delete_warning">The item will be removed from your device. Are you sure?</string>
+
+    <string name="action_print">print</string>
+    <string name="action_load">loading …</string>
+
+
+
+    <!-- diagram -->
+    <string name="diagram_notice1">image > edit\n
+        text > open</string>
+
+    <string name="diagram_notice2">image > edit\n
+        text  >  edit</string>
+
+    <string name="diagram_notice3">image > navigate\n
+        text    >    edit</string>
+
+    <string name="diagram_notice4">image > browse\n
+        text > focus
+        \ntext double > open</string>
+
+    <string name="diagram_error">Das ist hier nicht möglich.</string>
+    <!--
+    <string name="diagram_notice2">date > edit
+        \ntext > open</string>
+    -->
+
+
+
+</resources>
