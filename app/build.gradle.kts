@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    //id("com.android.library")
 }
 
 android {
@@ -9,7 +10,7 @@ android {
     defaultConfig {
         applicationId = "universal.database"
         minSdk = 26
-        //noinspection EditedTargetSdkVersion
+
         targetSdk = 36
         versionCode = 125
         versionName = "1.25"
