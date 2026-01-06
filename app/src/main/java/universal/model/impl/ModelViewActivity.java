@@ -1,4 +1,4 @@
-package universal.database.diagram;
+package universal.model.impl;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -11,8 +11,6 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import universal.database.R;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;

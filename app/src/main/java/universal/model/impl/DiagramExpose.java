@@ -31,7 +31,6 @@ import java.io.File;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.model.meta.ResponsiveModel;
-import universal.database.diagram.ModelViewActivity;
 import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.meta.Cell;
