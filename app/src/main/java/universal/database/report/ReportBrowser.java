@@ -127,7 +127,7 @@ public class ReportBrowser extends AppCompatActivity {
 
 
         // show settings
-        if (id == R.id.action_print) {
+        if (id == R.id.action_edit) {
 
             createPrintJob();
 

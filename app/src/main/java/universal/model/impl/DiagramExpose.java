@@ -3,11 +3,9 @@ package universal.model.impl;
 import static android.content.Context.NOTIFICATION_SERVICE;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -18,7 +16,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -31,7 +28,6 @@ import java.io.File;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.model.meta.ResponsiveModel;
-import universal.database.report.ReportBrowser;
 import universal.model.DiagramUtil;
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
@@ -182,48 +178,7 @@ public class DiagramExpose implements Diagram {
     }
 
 
-    public void openCell(Activity activity, String id) {
-        UniversalModel model = getStore().findModel(id);
-        if (model == null) return;
 
-        String content = model.getContent();
-        if (content.isEmpty()) {
-            Intent intent = new Intent(activity, ModelViewActivity.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("namespace", getNamespace());
-            intent.putExtra("folder", getFolder());
-            intent.putExtra("id", id);
-
-            activity.startActivity(intent);
-
-            return;
-        }
-
-        // open url
-        if (DiagramUtil.isRemote(content)) {
-            Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(activity, ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", model.getContent());
-
-            activity.startActivity(intent);
-
-            return;
-        }
-
-        // search content
-        {
-
-            Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(activity, ReportBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
-
-            activity.startActivity(intent);
-        }//search
-    }
 
 
     public void scrollToEnd() {

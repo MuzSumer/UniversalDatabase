@@ -666,7 +666,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             }
 
 
-            expo().openCell(getActivity(), id);
+            DiagramUtil.openCell(getActivity(), namespace, "", id);
         }
     }
 

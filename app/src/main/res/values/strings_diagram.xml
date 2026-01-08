@@ -41,7 +41,8 @@
     <string name="action_print">print</string>
     <string name="action_load">loading …</string>
 
-
+    <string name="action_edit">edit</string>
+    <string name="action_view">view</string>
 
     <!-- diagram -->
     <string name="diagram_notice1">image > edit\n

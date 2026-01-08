@@ -40,6 +40,8 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
     final static String namespace = "pool.xml";
 
+    final static String folder = "";
+
     Diagram expo;
     public Diagram expo() { return expo; }
 
@@ -65,8 +67,8 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
         View view = inflater.inflate(R.layout.fragment_1pool, container, false);
-
-
+        //ProgDiagram view = new ProgDiagram(getContext());
+        //expo = view.createDiagram();
 
         createStore(view);
 
@@ -88,7 +90,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         expo = new DiagramExpose(getContext(), view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
         Store store = new DiagramStore(expo(), namespace);
-        expo().createStore(store, namespace, "");
+        expo().createStore(store, namespace, folder);
 
 
         if (expo().getStore().size() < 1) {
@@ -344,7 +346,8 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
             }
 
 
-            expo().openCell(getActivity(), id);
+
+            DiagramUtil.openCell(getActivity(), namespace, "", id);
         }
     }
 

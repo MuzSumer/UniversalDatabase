@@ -609,7 +609,9 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
             }
 
 
-            expo().openCell(NetworkNavigatorActivity.this, id);
+
+            DiagramUtil.openCell(NetworkNavigatorActivity.this, namespace, folder, id);
+
         }
     }
 

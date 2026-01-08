@@ -1,8 +1,11 @@
 package universal.model;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.StrictMode;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
@@ -12,6 +15,15 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.Random;
+
+import universal.database.R;
+import universal.database.report.ReportBrowser;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.impl.ModelViewActivity;
+import universal.model.meta.Diagram;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 public final class DiagramUtil {
 
@@ -191,5 +203,59 @@ public final class DiagramUtil {
         d.setBounds(l-r, t-r, l+r, t+r);
     }
 
+
+
+    public static void openCell(Activity activity, String namespace, String folder, String id) {
+
+        Diagram diagram = new DiagramExpose(activity, null, null);
+        Store store = new DiagramStore(diagram, namespace);
+
+        diagram.createStore(store, namespace, folder);
+
+        UniversalModel model = diagram.getStore().findModel(id);
+        if (model == null) return;
+
+
+
+        String content = model.getContent();
+
+
+        if (content.isEmpty()) {
+            Intent intent = new Intent(activity, ModelViewActivity.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("namespace", namespace);
+            intent.putExtra("folder", folder);
+            intent.putExtra("id", id);
+
+            activity.startActivity(intent);
+
+            return;
+        }
+
+        // open url
+        if (DiagramUtil.isRemote(content)) {
+            Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(activity, ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", content);
+
+            activity.startActivity(intent);
+
+            return;
+        }
+
+        // search content
+        {
+
+            Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(activity, ReportBrowser.class);
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
+
+            activity.startActivity(intent);
+        }//search
+    }
 
 }

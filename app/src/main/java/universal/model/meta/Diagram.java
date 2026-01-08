@@ -5,7 +5,6 @@
 */
 package universal.model.meta;
 
-import android.app.Activity;
 import android.content.Context;
 import android.view.View;
 
@@ -96,7 +95,6 @@ public interface Diagram {
 
 
 
-    void openCell(Activity activity, String id);
 
     Cell findCell(UniversalModel model);
     Cell addCell(UniversalModel model);

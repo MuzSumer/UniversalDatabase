@@ -34,7 +34,7 @@ public class ModelViewActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.editor_model);
+        setContentView(R.layout.editor_model_view);
 
         title = getIntent().getStringExtra("title");
         namespace = getIntent().getStringExtra("namespace");

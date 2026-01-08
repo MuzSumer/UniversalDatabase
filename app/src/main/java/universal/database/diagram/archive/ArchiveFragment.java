@@ -1,6 +1,5 @@
 package universal.database.diagram.archive;
 
-import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -9,12 +8,9 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -311,7 +307,17 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
             }
 
 
+            Intent intent = new Intent(getActivity(), ArchiveDiagramActivity.class);
+            intent.putExtra("namespace", "model.xml");
+            intent.putExtra("folder", model.getContent());
+            intent.putExtra("title", model.getSubject());
+            intent.putExtra("symbol", model.getSymbol());
+            //intent.putExtra("id", id);
 
+            startActivity(intent);
+
+
+            /*
             // ask for edit mode
             AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
             Dialog dialog = null;
@@ -372,7 +378,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             dialog = builder.create();
             dialog.show();
-
+             */
 
         }
     }

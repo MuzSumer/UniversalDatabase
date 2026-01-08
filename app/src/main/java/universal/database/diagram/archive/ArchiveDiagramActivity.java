@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.ContextMenu;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
@@ -13,6 +14,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.MenuCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,6 +24,7 @@ import java.util.Comparator;
 
 import universal.database.R;
 import universal.database.Welcome;
+import universal.model.DiagramUtil;
 import universal.model.meta.ResponsiveModel;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -47,6 +50,8 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
     String namespace;
     String folder;
 
+    String id;
+
     String title;
     String symbol;
 
@@ -59,6 +64,8 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
         folder = getIntent().getStringExtra("folder");
         title = getIntent().getStringExtra("title");
         symbol = getIntent().getStringExtra("symbol");
+        id = getIntent().getStringExtra("id");
+
 
 
         ActionBar actionBar = getSupportActionBar();
@@ -104,6 +111,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
                 expo().createModelAdapter(ArchiveDiagramActivity.this, R.layout.view_with_content)
         );
 
+        expo().setFocus(id, false);
     }
 
 
@@ -411,7 +419,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
             }
 
 
-            expo().openCell(ArchiveDiagramActivity.this, id);
+            DiagramUtil.openCell(ArchiveDiagramActivity.this, namespace, folder, id);
         }
     }
 
@@ -520,5 +528,45 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
         return found;
     }
 
+
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_switch_edit, menu);
+
+        MenuCompat.setGroupDividerEnabled(menu, true);
+
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+
+
+        // show settings
+        if (id == R.id.action_edit) {
+
+            Intent intent = new Intent(this, ArchiveDiagramEditActivity.class);
+            intent.putExtra("namespace", namespace);
+            intent.putExtra("folder", folder);
+            intent.putExtra("id", expo().getSelected());
+            intent.putExtra("title", title);
+            intent.putExtra("symbol", symbol);
+
+            startActivity(intent);
+
+            finish();
+
+            return true;
+        }
+
+
+
+
+        return super.onOptionsItemSelected(item);
+    }//menu
 
 }

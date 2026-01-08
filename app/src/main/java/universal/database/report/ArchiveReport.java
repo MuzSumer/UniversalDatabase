@@ -303,7 +303,7 @@ public class ArchiveReport extends Report {
 
 
         // show settings
-        if (id == R.id.action_print) {
+        if (id == R.id.action_edit) {
 
             createPrintJob();
 
