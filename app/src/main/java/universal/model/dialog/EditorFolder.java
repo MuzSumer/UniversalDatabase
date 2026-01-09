@@ -34,10 +34,10 @@ import java.io.File;
 import java.util.Random;
 
 import universal.database.R;
-import universal.model.meta.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 

@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -67,10 +68,15 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
         View view = inflater.inflate(R.layout.fragment_1pool, container, false);
-        //ProgDiagram view = new ProgDiagram(getContext());
-        //expo = view.createDiagram();
 
-        createStore(view);
+
+        //SoftwareDiagram sd = new SoftwareDiagram();
+        //View view = sd.creteDiagram(getContext());
+        //createStore(sd.getDiagram(), sd.getScroll());
+
+
+        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
 
         registerActions(view);
 
@@ -86,8 +92,8 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
     }
 
 
-    private void createStore(View view) {
-        expo = new DiagramExpose(getContext(), view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+        expo = new DiagramExpose(getContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);

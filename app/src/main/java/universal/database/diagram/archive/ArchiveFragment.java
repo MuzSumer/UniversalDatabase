@@ -11,19 +11,20 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.meta.ResponsiveModel;
 import universal.database.report.ArchiveReport;
 import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
@@ -47,7 +48,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         View view = inflater.inflate(R.layout.fragment_2archive, container, false);
 
 
-        createStore(view);
+        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
         registerActions(view);
 
@@ -65,8 +66,8 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
     }
 
 
-    private void createStore(View view) {
-        expo = new DiagramExpose(getContext(), view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+        expo = new DiagramExpose(getContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");

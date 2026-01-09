@@ -16,11 +16,11 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.meta.ResponsiveModel;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 

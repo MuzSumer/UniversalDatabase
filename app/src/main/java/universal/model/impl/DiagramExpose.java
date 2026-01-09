@@ -27,10 +27,10 @@ import java.io.File;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.meta.ResponsiveModel;
 import universal.model.DiagramUtil;
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
