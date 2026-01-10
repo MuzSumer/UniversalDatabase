@@ -1,11 +1,14 @@
 package universal.model;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.os.Build;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.annotation.RequiresApi;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -15,30 +18,35 @@ import universal.database.R;
 
 public class SoftwareDiagram {
 
+
+    Context context;
     NestedScrollView scroll;
     public NestedScrollView getScroll() { return scroll; }
     RecyclerView diagram;
     public RecyclerView getDiagram() { return diagram; }
 
 
-    ConstraintLayout control;
-    public ConstraintLayout getControl() { return control; }
+    LinearLayout control;
+    public LinearLayout getControl() { return control; }
 
     TextView info;
     public TextView getInfo() { return info; }
 
 
-    FloatingActionButton add;
+    FloatingActionButton add, remove, share, search;
+
     public FloatingActionButton getAdd() { return add; }
-
-    FloatingActionButton remove;
     public FloatingActionButton getRemove() { return remove; }
+    public FloatingActionButton getShare() { return share; }
+    public FloatingActionButton getSearch() { return search; }
 
-    public SoftwareDiagram() {
 
+    public SoftwareDiagram(Context set_context) {
+        context = set_context;
     }
 
-    public View creteDiagram(Context context) {
+    @RequiresApi(api = Build.VERSION_CODES.Q)
+    public View creteDiagram() {
 
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -51,11 +59,9 @@ public class SoftwareDiagram {
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT
                         ,0, 1.0f
-                        //LinearLayout.LayoutParams.MATCH_PARENT
-                        //,1.0f
                 )
         );
-        //scroll.setBottom(20);
+
 
 
 
@@ -63,57 +69,145 @@ public class SoftwareDiagram {
         inner.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(inner);
 
+
+
         diagram = new RecyclerView(context);
         diagram.setId(R.id.diagram);
         diagram.setPadding(12, 12, 12, 12);
         inner.addView(diagram);
 
 
-        control = new ConstraintLayout(context);
+
+
+
+        control = new LinearLayout(context);
         control.setId(R.id.control);
-        control.setLayoutParams(
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
+        control.setPadding(16, 4, 16, 4);
+        //control.setGravity(Gravity.CENTER);
+        control.setBackgroundResource(R.drawable.app_rbox_dark);
+
+
+        control.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        ));
 
 
 
 
-        add = new FloatingActionButton(context);
-        add.setId(R.id.record_add);
-        add.setTooltipText("test");
+        LinearLayout left = new LinearLayout(context);
 
-        add.setLayoutParams(new LinearLayout.LayoutParams(48, 48));
-        add.setLeft(24);
-        add.setLeft(control.getLeft() + 120);
-        add.setTop(control.getTop());
-        add.setBottom(control.getBottom());
+        {
+            left.setOrientation(LinearLayout.HORIZONTAL);
+            left.setPadding(16, 4, 16, 4);
 
-        control.addView(add);
+
+            share = new FloatingActionButton(context);
+            share.setId(R.id.record_share);
+            share.setImageResource(android.R.drawable.ic_menu_send);
+            share.setTooltipText("share");
+
+            left.addView(share);
+
+
+            search = new FloatingActionButton(context);
+            search.setId(R.id.record_search);
+            search.setImageResource(android.R.drawable.ic_dialog_email);
+            search.setTooltipText("search");
+            search.setLeft(100);
+
+            left.addView(search);
+
+
+            control.addView(left);
+        }
+
+
+
+
+
 
         info = new TextView(context);
-        //info.setid(R.id.textView);
-        info.setText("info");
+        {
+            //info.setid(R.id.textView);
+            info.setText("\n    info    ");
+            info.setTextColor(Color.WHITE);
+
+            info.setLayoutParams(
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            1.0f
+                    )
+            );
+            info.setGravity(Gravity.CENTER);
+            info.setPadding(0, 16, 0, 2);
+
+        }
+
+
         control.addView(info);
 
-        remove = new FloatingActionButton(context);
-        remove.setId(R.id.record_remove);
-        remove.setTooltipText("test");
 
 
 
-        remove.setLayoutParams(new LinearLayout.LayoutParams(48, 48));
-        remove.setTop(control.getTop());
-        remove.setRight(control.getRight() - 120);
-        remove.setBottom(control.getBottom());
+        LinearLayout right = new LinearLayout(context);
+        {
+            right.setOrientation(LinearLayout.HORIZONTAL);
+            right.setPadding(16, 4, 16, 4);
 
-        control.addView(remove);
+            remove = new FloatingActionButton(context);
+            remove.setId(R.id.record_remove);
+            remove.setImageResource(android.R.drawable.ic_delete);
+            remove.setTooltipText("remove");
+
+            right.addView(remove);
+
+
+
+            add = new FloatingActionButton(context);
+            add.setId(R.id.record_add);
+            add.setImageResource(android.R.drawable.ic_input_add);
+            add.setTooltipText("add");
+
+            right.addView(add);
+
+
+            control.addView(right);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         layout.addView(scroll);
         layout.addView(control);
 
+
+        // now constraint items
+
+        //share.setLeftTopRightBottom(24, 12, 0, 12);
+
+        //ConstraintSet cs = new ConstraintSet();
+
+        //cs.clone(context, control.getId());
+        //cs.connect(share.getId(), ConstraintSet.LEFT, ConstraintSet.PARENT_ID, ConstraintSet.LEFT, 24);
+        //cs.connect(search.getId(), ConstraintSet.RIGHT, ConstraintSet.PARENT_ID, ConstraintSet.RIGHT, 124);
+
+        //cs.applyTo(control);
 
 
         return layout;

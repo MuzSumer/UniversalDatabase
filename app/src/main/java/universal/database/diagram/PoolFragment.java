@@ -3,6 +3,7 @@ package universal.database.diagram;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -12,6 +13,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -24,6 +26,7 @@ import universal.database.R;
 import universal.database.Welcome;
 import universal.database.report.PoolReport;
 import universal.model.DiagramUtil;
+import universal.model.SoftwareDiagram;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
@@ -63,23 +66,24 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
-        View view = inflater.inflate(R.layout.fragment_1pool, container, false);
+        //View view = inflater.inflate(R.layout.fragment_1pool, container, false);
 
 
-        //SoftwareDiagram sd = new SoftwareDiagram();
-        //View view = sd.creteDiagram(getContext());
-        //createStore(sd.getDiagram(), sd.getScroll());
+        SoftwareDiagram sd = new SoftwareDiagram(getContext());
+        View view = sd.creteDiagram();
+        createStore(sd.getDiagram(), sd.getScroll());
 
 
-        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
 
-        registerActions(view);
-
+        //registerActions(view);
+        registerActions(sd);
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
         expo().getDiagram().setLayoutManager(manager);
@@ -87,6 +91,11 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         expo().getDiagram().setAdapter(
                 expo().createModelAdapter(PoolFragment.this, R.layout.view_with_date)
         );
+
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
 
         return view;
     }
@@ -182,6 +191,78 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
         view.findViewById(R.id.record_search).setOnClickListener(
+                v -> {
+
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    intent.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(intent, "Send Email"));
+
+                }
+        );
+    }
+
+
+    private void registerActions(SoftwareDiagram sd) {
+
+        //FloatingActionButton b = view.findViewById(R.id.record_add);
+        //b.setTooltipText("test");
+
+        sd.getAdd().setOnClickListener(
+                v -> {
+
+                    UniversalModel model = null;
+
+                    Resources res = getContext().getResources();
+
+                    String[] array_type = res.getStringArray(R.array.type);
+                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+                    String[] array_state = res.getStringArray(R.array.state);
+                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+
+                    EditorProperties editor = new EditorProperties(expo(), PoolFragment.this, types, states, model);
+                    editor.show(getChildFragmentManager(), "");
+
+                }
+        );
+
+        sd.getRemove().setOnClickListener(
+                v -> {
+
+                    RemoveMany editor = new RemoveMany(expo());
+                    editor.show(getChildFragmentManager(), "remove");
+                }
+        );
+
+
+        sd.getShare().setOnClickListener(
+                v -> {
+
+                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    Welcome.speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(getContext(), PoolReport.class);
+                    intent.putExtra("namespace", namespace);
+
+                    getContext().startActivity(intent);
+
+                }
+        );
+
+
+        sd.getSearch().setOnClickListener(
                 v -> {
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
