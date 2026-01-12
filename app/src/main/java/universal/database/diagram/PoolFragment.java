@@ -102,6 +102,8 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+
+
         expo = new DiagramExpose(getContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
