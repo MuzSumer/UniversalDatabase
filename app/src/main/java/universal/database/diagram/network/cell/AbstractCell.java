@@ -103,9 +103,9 @@ public class AbstractCell extends LinearLayout implements Cell {
 
     public void setSelected(boolean is_selected) {
         if (is_selected) {
-            setBackground(AppCompatResources.getDrawable(diagram.getContext(), R.drawable.app_rbox_focused));
+            setBackground(AppCompatResources.getDrawable(diagram.getContext(), R.drawable.um_rbox_focused));
         } else {
-            setBackground(AppCompatResources.getDrawable(diagram.getContext(), R.drawable.app_rbox_background));
+            setBackground(AppCompatResources.getDrawable(diagram.getContext(), R.drawable.um_rbox_background));
         }
     }
 

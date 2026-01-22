@@ -76,7 +76,11 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         SoftwareDiagram sd = new SoftwareDiagram(getContext());
         View view = sd.creteDiagram();
-        createStore(sd.getDiagram(), sd.getScroll());
+
+        RecyclerView diagram = new RecyclerView(getContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
 
 
         //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
@@ -89,7 +93,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         expo().getDiagram().setLayoutManager(manager);
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(PoolFragment.this, R.layout.view_with_date)
+                expo().createModelAdapter(PoolFragment.this, R.layout.um_view_with_date)
         );
 
 
@@ -136,78 +140,6 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         }
         return body;
-    }
-
-
-    private void registerActions(View view) {
-
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
-
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = null;
-
-                    Resources res = getContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), PoolFragment.this, types, states, model);
-                    editor.show(getChildFragmentManager(), "");
-
-                }
-        );
-
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    RemoveMany editor = new RemoveMany(expo());
-                    editor.show(getChildFragmentManager(), "remove");
-                }
-        );
-
-
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getContext(), PoolReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    view.getContext().startActivity(intent);
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-
-                }
-        );
     }
 
 

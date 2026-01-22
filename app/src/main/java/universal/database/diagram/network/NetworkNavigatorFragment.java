@@ -74,8 +74,10 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
         SoftwareDiagram sd = new SoftwareDiagram(getContext());
         View view = sd.creteDiagram();
 
-        //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
-        createStore(sd.getDiagram(), sd.getScroll());
+        RecyclerView diagram = new RecyclerView(getContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
 
         //setContentView(R.layout.activity_diagram_drawer);
         //setContentView(view);
@@ -92,7 +94,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(NetworkNavigatorFragment.this, R.layout.view_with_section)
+                expo().createModelAdapter(NetworkNavigatorFragment.this, R.layout.um_view_with_section)
         );
 
         return view;
@@ -206,126 +208,6 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
         return body;
     }
 
-
-    private void registerActions(View view) {
-
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
-
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = new DiagramModel();
-
-                    model.setTitle("title");
-                    model.setSubject("subject");
-
-
-
-                    model.setSymbol(DiagramUtil.randomSymbol(1000));
-
-                    submitNewModel(model);
-                }
-        );
-
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-
-                    final TextView notice = new TextView(getContext());
-
-                    String warning = getString(R.string.record_delete_warning);
-                    notice.setText(warning);
-                    notice.setPadding(24, 24, 24, 24);
-
-                    builder.setView(notice);
-
-                    String okay = getString(R.string.dialog_add_confirm);
-                    builder.setPositiveButton(okay, (dialog, id) -> {
-
-                        dialog.dismiss();
-
-                        UniversalModel model = expo().getSelectedModel();
-                        if (model == null) return;
-
-                        expo().removeTree(model);
-
-                        model = master().getStore().findModel(model.getId());
-                        if (model != null) master().removeTree(model);
-
-
-                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                        master().getStore().saveLocalModel(master(), master().getFolder());
-
-                        expo().redraw(true);
-                    });
-
-                    String cancel = getString(R.string.dialog_cancel);
-                    builder.setNegativeButton(cancel, (dialog, id) -> {
-                        dialog.cancel();
-                    });
-
-
-                    AlertDialog dialog = builder.create();
-
-                    dialog.setOnShowListener(dialog1 -> {
-                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
-                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
-
-                        negativeButton.setTextColor(Color.RED);
-                        positiveButton.setTextColor(Color.GREEN);
-
-                        negativeButton.invalidate();
-                        positiveButton.invalidate();
-                    });
-
-                    dialog.show();
-
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    view.getContext().startActivity(intent);
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-
-
-                }
-        );
-    }
 
 
 

@@ -14,4 +14,6 @@ public interface ResponsiveModel {
      */
     void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model);
 
+    //boolean performCommand(Command command);
+
 }

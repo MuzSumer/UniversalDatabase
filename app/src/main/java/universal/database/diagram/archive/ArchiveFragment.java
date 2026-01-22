@@ -54,8 +54,10 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         SoftwareDiagram sd = new SoftwareDiagram(getContext());
         View view = sd.creteDiagram();
 
-        //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
-        createStore(sd.getDiagram(), sd.getScroll());
+        RecyclerView diagram = new RecyclerView(getContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
 
         //registerActions(view);
         registerActions(sd);
@@ -67,7 +69,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(ArchiveFragment.this, R.layout.view_simple)
+                expo().createModelAdapter(ArchiveFragment.this, R.layout.um_view_simple)
         );
 
 
@@ -113,73 +115,6 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         return body;
     }
 
-
-    private void registerActions(View view) {
-
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
-
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = null;
-
-
-                    EditorFolder editor = new EditorFolder(expo(), ArchiveFragment.this, model);
-                    editor.show(getChildFragmentManager(), "");
-
-                    
-
-                }
-        );
-
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    RemoveFolder editor = new RemoveFolder(expo());
-                    editor.show(getChildFragmentManager(), "remove");
-                }
-        );
-
-
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    view.getContext().startActivity(intent);
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-
-
-                }
-        );
-    }
 
 
 

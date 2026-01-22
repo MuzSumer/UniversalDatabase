@@ -41,7 +41,7 @@ public class RemoveMany extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.dialog_selection_multi, null);
+        final View view = inflater.inflate(R.layout.um_dialog_selection_multi, null);
 
 
 

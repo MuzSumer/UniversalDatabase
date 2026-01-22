@@ -145,8 +145,10 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
         SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
         View view = sd.creteDiagram();
 
-        //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
-        createStore(sd.getDiagram(), sd.getScroll());
+        RecyclerView diagram = new RecyclerView(getApplicationContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
 
         //setContentView(R.layout.activity_diagram_drawer);
         //setContentView(view);
@@ -173,7 +175,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.view_with_section)
+                expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.um_view_with_section)
         );
 
     }
@@ -217,129 +219,6 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
 
 
-    private void registerActions() {
-
-
-
-        findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = new DiagramModel();
-
-                    model.setTitle("title");
-                    model.setSubject("subject");
-
-                    model.setSymbol(DiagramUtil.randomSymbol(1000));
-
-                    submitNewModel(model);
-                }
-        );
-
-        findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = expo().getSelectedModel();
-                    if (model == null) return;
-
-                    expo().removeTree(model);
-
-                    model = master().getStore().findModel(model.getId());
-                    if (model != null) master().removeTree(model);
-
-
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                    master().getStore().saveLocalModel(master(), master().getFolder());
-
-                    expo().redraw(true);
-
-                    /* TODO
-                    AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getApplicationContext(), androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog));
-                    //builder = new AlertDialog.Builder(getApplicationContext());
-
-                    final TextView notice = new TextView(getApplicationContext());
-
-                    String warning = getString(R.string.model_delete_warning);
-                    notice.setText(warning);
-                    notice.setPadding(24, 24, 24, 24);
-
-                    builder.setView(notice);
-
-                    String okay = getString(R.string.dialog_add_confirm);
-                    builder.setPositiveButton(okay, (dialog, id) -> {
-
-                        dialog.dismiss();
-
-                        UniversalModel model = expo().getSelectedModel();
-                        if (model == null) return;
-
-                        expo().removeTree(model);
-
-                        model = master().getStore().findModel(model.getId());
-                        if (model != null) master().removeTree(model);
-
-
-                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                        master().getStore().saveLocalModel(master(), master().getFolder());
-
-                        expo().redraw(true);
-
-
-                        String cancel = getString(R.string.dialog_cancel);
-                    builder.setNegativeButton(cancel, (dialog, id) -> {
-                        dialog.cancel();
-                    });
-
-
-                    AlertDialog dialog = builder.create();
-
-                    dialog.setOnShowListener(dialog1 -> {
-                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
-                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
-
-                        negativeButton.setTextColor(Color.RED);
-                        positiveButton.setTextColor(Color.GREEN);
-
-                        negativeButton.invalidate();
-                        positiveButton.invalidate();
-                    });
-
-                    dialog.show();
-                     */
-                });
-
-
-
-
-
-
-
-
-        findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-
-
-                }
-        );
-
-
-        //hidden
-        findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-                }
-        );
-    }
 
 
 

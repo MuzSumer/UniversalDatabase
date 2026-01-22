@@ -1,51 +1,51 @@
-<!--
-/*
-    This file is part of windvolt.
-
-    created 2020 by Max Sumer
-*/
--->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/network"
+    android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginTop="102dp"
+    android:layout_marginBottom="82dp"
+    android:orientation="vertical">
 
-    android:background="@color/design_default_color_background"
-    tools:context=".diagram.archive.ArchiveDiagramActivity">
 
-
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginStart="1dp"
-        android:layout_marginTop="1dp"
-        android:layout_marginEnd="1dp"
-        android:layout_marginBottom="1dp"
-        android:background="@drawable/app_rbox_background"
-        app:layout_constraintBottom_toTopOf="@id/control"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_marginTop="0dp"
+
+        android:layout_marginBottom="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/um_rbox_background"
+        android:fadeScrollbars="false"
+        android:fillViewport="true"
+        android:scrollIndicators="end"
+        android:scrollbarSize="8dp"
+        android:scrollbars="vertical">
 
         <LinearLayout
-            android:id="@+id/record_content"
+            android:id="@+id/content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical" />
-    </ScrollView>
+            android:orientation="vertical">
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/diagram"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/control"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_alignParentBottom="true"
+        android:background="@color/ic_color_night"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/scroll">
+        app:layout_constraintStart_toStartOf="parent">
 
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -62,7 +62,7 @@
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toStartOf="@id/control"
             app:layout_constraintTop_toTopOf="@id/control"
-            app:srcCompat="@android:drawable/ic_input_get" />
+            app:srcCompat="@android:drawable/ic_menu_send" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/record_search"
@@ -73,12 +73,12 @@
             android:contentDescription="@string/app_name"
             android:focusable="true"
             android:tooltipText="@string/action_analyse"
-            android:visibility="visible"
+            android:visibility="invisible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
             app:layout_constraintStart_toEndOf="@id/record_share"
             app:layout_constraintTop_toTopOf="@id/control"
-            app:srcCompat="@android:drawable/ic_dialog_info" />
+            app:srcCompat="@android:drawable/ic_dialog_email" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/record_remove"
@@ -112,7 +112,8 @@
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/diagram_notice2"
+            android:gravity="center"
+            android:text="@string/diagram_notice1"
             android:textColor="@color/lightblue"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -123,5 +124,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

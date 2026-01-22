@@ -9,22 +9,23 @@
         android:id="@+id/nav_tab0"
         android:name="universal.database.diagram.PoolFragment"
         android:label="@string/title_tab0"
-        tools:layout="@layout/activity_diagram" />
+        tools:layout="@layout/um_diagram_activity" />
 
     <fragment
         android:id="@+id/nav_tab1"
         android:name="universal.database.diagram.archive.ArchiveFragment"
         android:label="@string/title_tab1"
-        tools:layout="@layout/activity_diagram" />
+        tools:layout="@layout/um_diagram_activity" />
 
     <fragment
         android:id="@+id/nav_tab2"
         android:name="universal.database.diagram.network.NetworkDiagramFragment"
-        android:label="@string/title_tab2" />
+        android:label="@string/title_tab2"
+        tools:layout="@layout/um_diagram_activity" />
 
     <fragment
         android:id="@+id/nav_tab3"
         android:name="universal.database.diagram.network.NetworkNavigatorFragment"
         android:label="@string/title_tab3"
-        tools:layout="@layout/activity_diagram" />
+        tools:layout="@layout/um_diagram_activity" />
 </navigation>

@@ -40,7 +40,7 @@ public class PoolReport extends Report {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.activity_browser);
+        setContentView(R.layout.um_activity_browser);
 
 
         namespace = getIntent().getStringExtra("namespace");
@@ -75,7 +75,7 @@ public class PoolReport extends Report {
 
 
     private void createBrowser() {
-        String base = "file:///data/user/0/med.prep/files/";
+        String base = "file:///data/user/0/uni.db/files/";
 
 
         String html = ltrPage();

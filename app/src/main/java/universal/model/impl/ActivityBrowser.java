@@ -39,7 +39,7 @@ public class ActivityBrowser extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        View view = getLayoutInflater().inflate(R.layout.activity_browser, null);
+        View view = getLayoutInflater().inflate(R.layout.um_activity_browser, null);
         setContentView(view);
 
         title = getIntent().getStringExtra("title");

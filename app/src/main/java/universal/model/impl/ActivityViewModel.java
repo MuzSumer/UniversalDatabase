@@ -34,7 +34,7 @@ public class ActivityViewModel extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.dialog_model_viewonly);
+        setContentView(R.layout.um_dialog_model_viewonly);
 
         title = getIntent().getStringExtra("title");
         namespace = getIntent().getStringExtra("namespace");

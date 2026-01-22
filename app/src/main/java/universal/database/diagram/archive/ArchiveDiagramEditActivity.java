@@ -102,8 +102,12 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
         View view = sd.creteDiagram();
 
+        RecyclerView diagram = new RecyclerView(getApplication());
+        sd.getContent().addView(diagram);
+
+
         //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
-        createStore(sd.getDiagram(), sd.getScroll());
+        createStore(diagram, sd.getScroll());
 
         //setContentView(R.layout.activity_diagram_drawer);
         setContentView(view);
@@ -162,92 +166,6 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         expo().redraw(true);
         expo().scrollToEnd();
     }
-
-    private void registerActions() {
-
-
-
-        findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = null;
-
-                    Resources res = getApplicationContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, types, states, model);
-                    editor.show(getSupportFragmentManager(), "");
-
-
-                    /*
-                    UniversalModel model = expo().getStore().createDefaultModel("Anwendungsgebiet", "Medikament");
-                        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
-
-                        expo().setFocus(model.getId(), false);
-
-                        expo().scrollToEnd();
-                     */
-                }
-        );
-
-        findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    RemoveMany editor = new RemoveMany(expo());
-                    editor.show(getSupportFragmentManager(), "remove");
-                }
-        );
-
-
-        findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-
-                    // sort
-
-                    sortSubject();
-
-                    /*
-                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    startActivity(intent);
-                     */
-                }
-        );
-
-
-        //hidden
-        findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-                }
-        );
-    }
-
 
 
 
@@ -519,9 +437,9 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
             {
                 if (id.equals(expo().getSelected())) {
-                    view.setBackground(AppCompatResources.getDrawable(expo().getContext(), R.drawable.app_rbox_selected));
+                    view.setBackground(AppCompatResources.getDrawable(expo().getContext(), R.drawable.um_rbox_selected));
                 } else {
-                    view.setBackground(AppCompatResources.getDrawable(expo().getContext(), R.drawable.app_rbox_background));
+                    view.setBackground(AppCompatResources.getDrawable(expo().getContext(), R.drawable.um_rbox_background));
                 }
             }// selection
 
@@ -531,23 +449,23 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
                     layout.post(() -> {
                         int l = layout.getMeasuredWidth()*3/5;
                         // select
-                        Drawable d = expo().getContext().getDrawable(R.drawable.item_dot_green);
+                        Drawable d = expo().getContext().getDrawable(R.drawable.um_dot_green);
                         int t = 23;
                         setDBounds(d, 16, l, t);
 
                         // edit
-                        Drawable e = expo().getContext().getDrawable(R.drawable.item_dot_blue);
+                        Drawable e = expo().getContext().getDrawable(R.drawable.um_dot_blue);
                         t = 77;
                         setDBounds(e, 16, l, t);
 
                         // location
-                        Drawable f = expo().getContext().getDrawable(R.drawable.item_dot_red);
+                        Drawable f = expo().getContext().getDrawable(R.drawable.um_dot_red);
                         t = layout.getMeasuredHeight() - 23;
                         setDBounds(f, 16, l, t);
 
 
                         // image
-                        Drawable g = expo().getContext().getDrawable(R.drawable.item_dot_white);
+                        Drawable g = expo().getContext().getDrawable(R.drawable.um_dot_white);
                         l = mv.getImage().getMeasuredWidth()/2;
                         t = mv.itemView.getMeasuredHeight()/2;
                         setDBounds(g, 32, l, t);
@@ -564,7 +482,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
                     layout.post(() -> {
                         int l = layout.getMeasuredWidth()*3/5;
 
-                        Drawable d = expo().getContext().getDrawable(R.drawable.item_dot_yellow);
+                        Drawable d = expo().getContext().getDrawable(R.drawable.um_dot_yellow);
                         int t = 23;
                         d.setBounds(l-16, t-16, l+16, t+16);
 
@@ -765,7 +683,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
-            return new ModelViewHolder(LayoutInflater.from(expo().getContext()).inflate(R.layout.view_quick_redact, parent, false));
+            return new ModelViewHolder(LayoutInflater.from(expo().getContext()).inflate(R.layout.um_view_quick_redact, parent, false));
         }
 
 

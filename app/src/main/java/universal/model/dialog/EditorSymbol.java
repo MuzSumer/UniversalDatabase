@@ -52,7 +52,7 @@ public class EditorSymbol extends DialogFragment {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.dialog_symbol_edit, null);
+        final View view = inflater.inflate(R.layout.um_dialog_symbol_edit, null);
 
         builder.setView(view);
 
@@ -131,7 +131,7 @@ public class EditorSymbol extends DialogFragment {
             diagram.getStore().loadLocalImage(diagram.getContext(), iv, ii);
 
             if (selected_symbol.equals(ii)) {
-                iv.setBackgroundResource(R.drawable.app_rbox_focused);
+                iv.setBackgroundResource(R.drawable.um_rbox_focused);
             }
             symbols.addView(iv);
 
@@ -174,7 +174,7 @@ public class EditorSymbol extends DialogFragment {
             }
 
 
-            v.setBackgroundResource(R.drawable.app_rbox_focused);
+            v.setBackgroundResource(R.drawable.um_rbox_focused);
             ImageView view = new ImageView(getContext());
             view.setContentDescription(id);
 
@@ -204,7 +204,7 @@ public class EditorSymbol extends DialogFragment {
                 View sample = choices.getChildAt(p);
                 String sid = sample.getContentDescription().toString();
 
-                if (sid.equals(id)) sample.setBackgroundResource(R.drawable.app_rbox_focused);
+                if (sid.equals(id)) sample.setBackgroundResource(R.drawable.um_rbox_focused);
                 else sample.setBackground(null);
             }
 

@@ -91,10 +91,13 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
         SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
         View view = sd.creteDiagram();
 
-        //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
-        createStore(sd.getDiagram(), sd.getScroll());
+        RecyclerView diagram = new RecyclerView(getApplicationContext());
+        sd.getContent().addView(diagram);
 
-        //setContentView(R.layout.activity_diagram_drawer);
+
+        createStore(diagram, sd.getScroll());
+
+
         setContentView(view);
 
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
@@ -117,7 +120,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(ArchiveDiagramActivity.this, R.layout.view_with_content)
+                expo().createModelAdapter(ArchiveDiagramActivity.this, R.layout.um_view_with_content)
         );
 
         expo().setFocus(id, false);
@@ -151,91 +154,6 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
         expo().scrollToEnd();
-    }
-
-    private void registerActions() {
-
-
-
-        findViewById(R.id.record_add).setOnClickListener(
-                v -> {
-
-                    UniversalModel model = null;
-
-                    Resources res = getApplicationContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
-                    editor.show(getSupportFragmentManager(), "");
-
-
-                    /*
-                    UniversalModel model = expo().getStore().createDefaultModel("Anwendungsgebiet", "Medikament");
-                        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
-
-                        expo().setFocus(model.getId(), false);
-
-                        expo().scrollToEnd();
-                     */
-                }
-        );
-
-        findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
-
-                    RemoveMany editor = new RemoveMany(expo());
-                    editor.show(getSupportFragmentManager(), "remove");
-                }
-        );
-
-
-        findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-
-                    // sort
-
-                    sortSubject();
-
-                    /*
-                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    startActivity(intent);
-                     */
-                }
-        );
-
-
-        //hidden
-        findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-                }
-        );
     }
 
 

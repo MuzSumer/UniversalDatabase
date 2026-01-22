@@ -47,7 +47,11 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
         SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
         View view = sd.creteDiagram();
-        createStore(sd.getDiagram(), sd.getScroll());
+
+        RecyclerView diagram = new RecyclerView(getApplicationContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
 
        // setContentView(R.layout.system_guide);
 
@@ -72,14 +76,14 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         String i = getString(R.string.diagram_notice2);
         sd.getInfo().setText(i);
 
-        sd.getControl().setVisibility(View.GONE);
+        sd.getControl().control().setVisibility(View.GONE);
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(AppGuide.this, R.layout.view_with_content)
+                expo().createModelAdapter(AppGuide.this, R.layout.um_view_with_content)
         );
     }
 
