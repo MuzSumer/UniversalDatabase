@@ -7,6 +7,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -23,11 +24,16 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.graphics.Insets;
 import androidx.core.view.MenuCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -43,6 +49,7 @@ import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
@@ -70,6 +77,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
     String symbol;
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -91,8 +99,26 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         }
 
 
-        createStore();
-        registerActions();
+        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
+        View view = sd.creteDiagram();
+
+        //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
+        createStore(sd.getDiagram(), sd.getScroll());
+
+        //setContentView(R.layout.activity_diagram_drawer);
+        setContentView(view);
+
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
+        registerActions(sd);
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
@@ -110,8 +136,8 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
 
 
-    private void createStore() {
-        expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
+    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, folder);
@@ -221,6 +247,98 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
                 }
         );
     }
+
+
+
+
+
+
+
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        //sd.addL("share", android.R.drawable.ic_input_get);
+        //sd.addL("search", android.R.drawable.ic_dialog_email);
+
+        sd.addL("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindClick(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+            switch (action) {
+
+                case "add":
+                    UniversalModel model = null;
+
+                    Resources res = getApplicationContext().getResources();
+
+                    String[] array_type = res.getStringArray(R.array.type);
+                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+                    String[] array_state = res.getStringArray(R.array.state);
+                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+
+                    EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, types, states, model);
+                    editor.show(getSupportFragmentManager(), "");
+
+                    break;
+
+                case "remove":
+
+                    RemoveMany remove = new RemoveMany(expo());
+                    remove.show(getSupportFragmentManager(), "remove");
+
+                    break;
+
+
+
+                case "share":
+                    // sort
+
+                    sortSubject();
+
+                    /*
+                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
+                    intent.putExtra("namespace", namespace);
+
+                    startActivity(intent);
+                     */
+
+                    break;
+
+                case "search":
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    intent.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(intent, "Send Email"));
+
+                    break;
+            }
+        }
+    };
+
+
+
+
 
     private String body() {
 

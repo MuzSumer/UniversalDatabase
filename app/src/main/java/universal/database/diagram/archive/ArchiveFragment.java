@@ -70,6 +70,10 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
                 expo().createModelAdapter(ArchiveFragment.this, R.layout.view_simple)
         );
 
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
         return view;
     }
 
@@ -188,8 +192,8 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         sd.addL("share", android.R.drawable.ic_input_get);
         //sd.addL("search", android.R.drawable.ic_dialog_email);
 
-        sd.addR("remove", android.R.drawable.ic_input_delete);
-        sd.addR("add", android.R.drawable.ic_menu_add);
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
 
         sd.bindClick(sd_action);
     }

@@ -4,6 +4,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -15,6 +16,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
@@ -32,6 +34,7 @@ import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
@@ -55,8 +58,10 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
+        /*
         View view = inflater.inflate(R.layout.fragment_4navigator, container, false);
 
 
@@ -64,6 +69,22 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
         registerActions(view);
 
+         */
+
+        SoftwareDiagram sd = new SoftwareDiagram(getContext());
+        View view = sd.creteDiagram();
+
+        //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
+        createStore(sd.getDiagram(), sd.getScroll());
+
+        //setContentView(R.layout.activity_diagram_drawer);
+        //setContentView(view);
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
+
+        registerActions(sd);
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
@@ -307,6 +328,128 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
     }
 
 
+
+
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        sd.addL("share", android.R.drawable.ic_input_get);
+        sd.addL("search", android.R.drawable.ic_dialog_email);
+
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindClick(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+
+            switch (action) {
+
+                case "add":
+                    UniversalModel model = new DiagramModel();
+
+                    model.setTitle("title");
+                    model.setSubject("subject");
+
+
+
+                    model.setSymbol(DiagramUtil.randomSymbol(1000));
+
+                    submitNewModel(model);
+
+                    break;
+
+                case "remove":
+
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+
+                    final TextView notice = new TextView(getContext());
+
+                    String warning = getString(R.string.record_delete_warning);
+                    notice.setText(warning);
+                    notice.setPadding(24, 24, 24, 24);
+
+                    builder.setView(notice);
+
+                    String okay = getString(R.string.dialog_add_confirm);
+                    builder.setPositiveButton(okay, (dialog, id) -> {
+
+                        dialog.dismiss();
+
+                        UniversalModel selected = expo().getSelectedModel();
+                        if (selected == null) return;
+
+                        expo().removeTree(selected);
+
+                        selected = master().getStore().findModel(selected.getId());
+                        if (selected != null) master().removeTree(selected);
+
+
+                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                        master().getStore().saveLocalModel(master(), master().getFolder());
+
+                        expo().redraw(true);
+                    });
+
+                    String cancel = getString(R.string.dialog_cancel);
+                    builder.setNegativeButton(cancel, (dialog, id) -> {
+                        dialog.cancel();
+                    });
+
+
+                    AlertDialog dialog = builder.create();
+
+                    dialog.setOnShowListener(dialog1 -> {
+                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
+                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
+
+                        negativeButton.setTextColor(Color.RED);
+                        positiveButton.setTextColor(Color.GREEN);
+
+                        negativeButton.invalidate();
+                        positiveButton.invalidate();
+                    });
+
+                    dialog.show();
+
+                    break;
+
+
+
+                case "share":
+                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    Welcome.speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent share = new Intent(getContext(), ArchiveReport.class);
+                    share.putExtra("namespace", namespace);
+
+                    getContext().startActivity(share);
+
+                    break;
+
+                case "search":
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent search = new Intent(Intent.ACTION_SEND);
+                    search.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    search.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(search, "Send Email"));
+
+                    break;
+            }
+        }
+    };
 
 
 

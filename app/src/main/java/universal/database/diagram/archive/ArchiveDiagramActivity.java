@@ -83,27 +83,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
             actionBar.setTitle(title);
 
 
-            try {
-                String s = symbol;
-                while (s.length() < 4) s = "0".concat(s);
-                s = "i".concat(s);
 
-
-                int id = getResources().getIdentifier(s, "drawable", getPackageName());
-                if (id != 0) {
-                    //Drawable d = r.getDrawable(id);
-                    //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
-                    //image.setImageDrawable(d);
-
-                    actionBar.setIcon(id);
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-            actionBar.setDisplayUseLogoEnabled(true);
-
-            actionBar.setDisplayShowHomeEnabled(true);
 
         }
 
@@ -123,6 +103,9 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
             return insets;
         });
 
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
 
 
         registerActions(sd);
@@ -265,8 +248,8 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
         sd.addL("share", android.R.drawable.ic_input_get);
         sd.addL("search", android.R.drawable.ic_dialog_email);
 
-        sd.addR("remove", android.R.drawable.ic_input_delete);
-        sd.addR("add", android.R.drawable.ic_menu_add);
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
 
         sd.bindClick(sd_action);
     }

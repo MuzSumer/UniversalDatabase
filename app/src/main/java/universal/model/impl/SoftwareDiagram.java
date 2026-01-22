@@ -176,8 +176,11 @@ public class SoftwareDiagram {
         b.setContentDescription(action);
         b.setImageResource(res_id);
         b.setBackgroundResource(R.drawable.app_circle);
+        //b.setBackgroundResource(0);
         //b.offsetLeftAndRight(24);
-        b.setMinimumWidth(100);
+        b.setMinimumWidth(120);
+        b.setMinimumHeight(120);
+        b.setClickable(true);
 
         return b;
     }
