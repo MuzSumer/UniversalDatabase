@@ -3,11 +3,17 @@ package universal.database.app;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,6 +25,7 @@ import universal.database.Welcome;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
@@ -33,10 +40,16 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     public Diagram expo() { return expo; }
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.system_guide);
+
+        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
+        View view = sd.creteDiagram();
+        createStore(sd.getDiagram(), sd.getScroll());
+
+       // setContentView(R.layout.system_guide);
 
 
         ActionBar actionBar = getSupportActionBar();
@@ -48,8 +61,18 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         }
 
 
-        createStore();
-        //expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        setContentView(view);
+
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
+        sd.getControl().setVisibility(View.GONE);
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
@@ -68,8 +91,8 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         model.setContent(content);
     }
 
-    private void createStore() {
-        expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
+    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");

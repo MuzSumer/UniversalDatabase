@@ -40,7 +40,7 @@ public class RemoveFolder extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.folder_delete_consent, null);
+        final View view = inflater.inflate(R.layout.dialog_folder_delete, null);
 
 
         builder.setView(view);
@@ -62,7 +62,7 @@ public class RemoveFolder extends DialogFragment {
         }
 
 
-        SpinnerAdapter adapter = new ArrayAdapter<>(diagram.getContext(), R.layout.item_quick_edit, subjects);
+        SpinnerAdapter adapter = new ArrayAdapter<>(diagram.getContext(), R.layout.view_quick_edit, subjects);
         spinner.setAdapter(adapter);
 
 

@@ -47,7 +47,7 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_3network, container, false);
+        View view = inflater.inflate(R.layout.fragment_network, container, false);
 
         createStore();
         registerActions(view);

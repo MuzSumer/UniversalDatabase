@@ -42,7 +42,7 @@ public class RemoveOneX extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.selection_single, null);
+        final View view = inflater.inflate(R.layout.dialog_selection_single, null);
 
 
 
@@ -69,7 +69,7 @@ public class RemoveOneX extends DialogFragment {
         }
 
 
-        SpinnerAdapter adapter = new ArrayAdapter<>(diagram.expo().getContext(), R.layout.item_quick_edit, subjects);
+        SpinnerAdapter adapter = new ArrayAdapter<>(diagram.expo().getContext(), R.layout.view_quick_edit, subjects);
         spinner.setAdapter(adapter);
 
 

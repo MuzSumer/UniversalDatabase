@@ -2,9 +2,13 @@ package universal.database.app;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 
@@ -19,7 +23,8 @@ public class AppSettings extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
 
-        setContentView(R.layout.system_settings);
+        View view = getLayoutInflater().inflate(R.layout.system_settings, null);
+        setContentView(view);
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
@@ -27,6 +32,15 @@ public class AppSettings extends AppCompatActivity {
 
             actionBar.setTitle(getString(R.string.app_preferences));
         }
+
+
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+
 
         //PreferenceFragment pref = new PreferenceFragment();
 

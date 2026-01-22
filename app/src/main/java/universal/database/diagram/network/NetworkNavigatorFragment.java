@@ -339,7 +339,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
         sd.addR("remove", android.R.drawable.ic_delete);
         sd.addR("add", android.R.drawable.ic_input_add);
 
-        sd.bindClick(sd_action);
+        sd.bindActions(sd_action);
     }
     private View.OnClickListener sd_action = new View.OnClickListener() {
         @Override

@@ -81,7 +81,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_diagram_drawer);
+
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -263,7 +263,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         sd.addL("remove", android.R.drawable.ic_delete);
         sd.addR("add", android.R.drawable.ic_input_add);
 
-        sd.bindClick(sd_action);
+        sd.bindActions(sd_action);
     }
     private View.OnClickListener sd_action = new View.OnClickListener() {
         @Override
@@ -765,7 +765,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
-            return new ModelViewHolder(LayoutInflater.from(expo().getContext()).inflate(R.layout.item_quick_redact, parent, false));
+            return new ModelViewHolder(LayoutInflater.from(expo().getContext()).inflate(R.layout.view_quick_redact, parent, false));
         }
 
 

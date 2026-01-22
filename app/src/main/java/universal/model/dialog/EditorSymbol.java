@@ -52,7 +52,7 @@ public class EditorSymbol extends DialogFragment {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.editor_symbol, null);
+        final View view = inflater.inflate(R.layout.dialog_symbol_edit, null);
 
         builder.setView(view);
 

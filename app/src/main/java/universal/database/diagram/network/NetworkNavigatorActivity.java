@@ -129,7 +129,6 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_diagram_drawer);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -354,7 +353,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
         sd.addR("remove", android.R.drawable.ic_delete);
         sd.addR("add", android.R.drawable.ic_input_add);
 
-        sd.bindClick(sd_action);
+        sd.bindActions(sd_action);
     }
     private View.OnClickListener sd_action = new View.OnClickListener() {
         @Override

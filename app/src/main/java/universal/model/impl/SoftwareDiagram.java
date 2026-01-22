@@ -19,7 +19,38 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import universal.database.R;
 
+/**
+ * SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
+ *         View view = sd.creteDiagram();
+ *
+ *         //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
+ *         createStore(sd.getDiagram(), sd.getScroll());
+ *
+ *         //setContentView(R.layout.activity_diagram_drawer);
+ *         setContentView(view);
+ *
+ *         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+ *             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+ *             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+ *             return insets;
+ *         });
+ *
+ *
+ *         String i = getString(R.string.diagram_notice2);
+ *         sd.getInfo().setText(i);
+ *
+ *
+ *         sd.addL("share", android.R.drawable.ic_input_get);
+ *         sd.addL("search", android.R.drawable.ic_dialog_email);
+ *
+ *         sd.addR("remove", android.R.drawable.ic_delete);
+ *         sd.addR("add", android.R.drawable.ic_input_add);
+ *
+ *         sd.bindActions(sd_action);
+ */
 public class SoftwareDiagram {
+
+
 
 
     Context context;
@@ -218,7 +249,7 @@ public class SoftwareDiagram {
         }
     }
 
-    public void bindClick(View.OnClickListener onClick) {
+    public void bindActions(View.OnClickListener onClick) {
         for (int p=0; p<left().getChildCount(); p++) {
             ImageButton b = (ImageButton) left().getChildAt(p);
             b.setOnClickListener(onClick);
