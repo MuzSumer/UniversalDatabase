@@ -178,9 +178,17 @@ public class SoftwareDiagram {
         b.setBackgroundResource(R.drawable.app_circle);
         //b.setBackgroundResource(0);
         //b.offsetLeftAndRight(24);
+
         b.setMinimumWidth(120);
+        b.setMaxWidth(120);
         b.setMinimumHeight(120);
+        b.setMaxHeight(120);
+
         b.setClickable(true);
+
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(8, 1, 8, 1);
+        b.setLayoutParams(lp);
 
         return b;
     }
