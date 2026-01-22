@@ -606,6 +606,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             if (!focused) {
 
                 expo().selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
         }
     }
@@ -616,8 +617,6 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
-
 
 
             UniversalModel focused = expo().getSelectedModel();
@@ -625,7 +624,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(false);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -635,7 +634,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             if (!isFocused) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 

@@ -727,6 +727,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
             if (!focused) {
                 expo.selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
 
             expo().setFocus(id, false);
@@ -739,7 +740,6 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
 
 
 
@@ -747,7 +747,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -756,7 +756,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
             if (!isFocused) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -786,7 +786,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
             if (!isFocused) {
 
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 

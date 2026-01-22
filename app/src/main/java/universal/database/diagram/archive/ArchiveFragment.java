@@ -2,6 +2,7 @@ package universal.database.diagram.archive;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -11,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -23,6 +25,7 @@ import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
@@ -43,14 +46,19 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_2archive, container, false);
+        //View view = inflater.inflate(R.layout.fragment_2archive, container, false);
 
+        SoftwareDiagram sd = new SoftwareDiagram(getContext());
+        View view = sd.creteDiagram();
 
-        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        createStore(sd.getDiagram(), sd.getScroll());
 
-        registerActions(view);
+        //registerActions(view);
+        registerActions(sd);
 
 
 
@@ -170,6 +178,81 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
     }
 
 
+
+
+
+
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        sd.addL("share", android.R.drawable.ic_input_get);
+        //sd.addL("search", android.R.drawable.ic_dialog_email);
+
+        sd.addR("remove", android.R.drawable.ic_input_delete);
+        sd.addR("add", android.R.drawable.ic_menu_add);
+
+        sd.bindClick(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+            switch (action) {
+
+                case "add":
+                    UniversalModel model = null;
+
+
+                    EditorFolder add = new EditorFolder(expo(), ArchiveFragment.this, model);
+                    add.show(getChildFragmentManager(), "");
+
+                    break;
+
+                case "remove":
+
+                    RemoveFolder remove = new RemoveFolder(expo());
+                    remove.show(getChildFragmentManager(), "remove");
+
+                    break;
+
+
+
+                case "share":
+                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    Welcome.speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent share = new Intent(getContext(), ArchiveReport.class);
+                    share.putExtra("namespace", namespace);
+
+                    getContext().startActivity(share);
+
+                    break;
+
+                case "search":
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent search = new Intent(Intent.ACTION_SEND);
+                    search.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    search.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(search, "Send Email"));
+
+                    break;
+            }
+        }
+    };
+
+
+
+
+
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
         DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
@@ -255,6 +338,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             if (!focused) {
                 expo.selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
         }
     }
@@ -273,7 +357,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -282,7 +366,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             if (!isFocused) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -303,20 +387,20 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
             if (!isFocused) {
 
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
 
-            Intent intent = new Intent(getActivity(), ArchiveDiagramActivity.class);
-            intent.putExtra("namespace", "model.xml");
-            intent.putExtra("folder", model.getContent());
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("symbol", model.getSymbol());
+            Intent open = new Intent(getActivity(), ArchiveDiagramActivity.class);
+            open.putExtra("namespace", "model.xml");
+            open.putExtra("folder", model.getContent());
+            open.putExtra("title", model.getSubject());
+            open.putExtra("symbol", model.getSymbol());
             //intent.putExtra("id", id);
 
-            startActivity(intent);
-
+            startActivity(open);
+            Welcome.speak(model.getSubject());
 
             /*
             // ask for edit mode
@@ -379,7 +463,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             dialog = builder.create();
             dialog.show();
-             */
+             *///view/edit dialog
 
         }
     }

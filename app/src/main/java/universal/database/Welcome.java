@@ -34,7 +34,7 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.welcome_main);
+        setContentView(R.layout.welcome_drawer);
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
 
@@ -120,8 +120,8 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
             String result = "vorlesen";
             if (old) result = "leise";
 
-            speak("");
-            speak(result);
+
+            say(result);
             aloud = !old;
 
             SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
@@ -148,6 +148,11 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
         prevSubject = subject;
 
         if (!aloud) return;
+
+        say(subject);
+    }
+
+    public static void say(String subject) {
 
         tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
         //Toast.makeText(getContext(), subject, Toast.LENGTH_SHORT).show();

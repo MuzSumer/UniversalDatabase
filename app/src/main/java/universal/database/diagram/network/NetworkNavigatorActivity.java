@@ -520,7 +520,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
             if (!isFocused) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -548,6 +548,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
             if (!focused) {
 
                 expo().selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
         }
     }
@@ -558,15 +559,11 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
-
-
-
             UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -575,7 +572,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
             if (!isFocused) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 

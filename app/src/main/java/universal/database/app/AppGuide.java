@@ -160,6 +160,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
             if (!focused) {
                 expo.selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
         }
     }
@@ -170,7 +171,6 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
 
 
 
@@ -179,7 +179,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(false);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -189,7 +189,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             if (!isFocused) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 

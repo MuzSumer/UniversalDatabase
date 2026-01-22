@@ -18,7 +18,7 @@ import universal.model.meta.UniversalModel;
 /**
  * shows the model
  */
-public class ModelViewActivity extends AppCompatActivity {
+public class ActivityViewModel extends AppCompatActivity {
 
 
     Diagram expo;

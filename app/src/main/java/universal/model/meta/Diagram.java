@@ -101,4 +101,8 @@ public interface Diagram {
     void removeCell(UniversalModel model);
 
     RecyclerView getDiagram();
+
+
+    //void say(String subject);
+    //void speak(String subject);
 }

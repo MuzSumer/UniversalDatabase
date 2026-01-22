@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import universal.database.R;
-import universal.database.Welcome;
 import universal.model.DiagramUtil;
 import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
@@ -531,7 +530,7 @@ public class EditorProperties extends DialogFragment {
 
             if (requestView == null) return;
 
-            Welcome.speak(textForVoiceInput);
+            //Welcome.speak(textForVoiceInput);
             requestView.setText(textForVoiceInput);
         }
 
