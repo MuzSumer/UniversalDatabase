@@ -87,31 +87,18 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
 
         }
 
-
-        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
-        View view = sd.creteDiagram();
-
-        RecyclerView diagram = new RecyclerView(getApplicationContext());
-        sd.getContent().addView(diagram);
-
-
-        createStore(diagram, sd.getScroll());
-
-
+        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
         setContentView(view);
+
+        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
+        registerActions(view);
 
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-
-        String i = getString(R.string.diagram_notice2);
-        sd.getInfo().setText(i);
-
-
-        registerActions(sd);
 
 
 
@@ -158,57 +145,40 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
 
 
 
+    private void performAction(String action) {
+        switch (action) {
+
+            case "add":
+                UniversalModel model = null;
+
+                Resources res = getApplicationContext().getResources();
+
+                String[] array_type = res.getStringArray(R.array.type);
+                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-    private void registerActions(SoftwareDiagram sd) {
+                String[] array_state = res.getStringArray(R.array.state);
+                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-        sd.addL("share", android.R.drawable.ic_input_get);
-        sd.addL("search", android.R.drawable.ic_dialog_email);
+                EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
+                editor.show(getSupportFragmentManager(), "");
 
-        sd.addR("remove", android.R.drawable.ic_delete);
-        sd.addR("add", android.R.drawable.ic_input_add);
+                break;
 
-        sd.bindActions(sd_action);
-    }
-    private View.OnClickListener sd_action = new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            String action = v.getContentDescription().toString();
+            case "remove":
 
-            switch (action) {
+                RemoveMany remove = new RemoveMany(expo());
+                remove.show(getSupportFragmentManager(), "remove");
 
-                case "add":
-                    UniversalModel model = null;
-
-                    Resources res = getApplicationContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
-                    editor.show(getSupportFragmentManager(), "");
-
-                    break;
-
-                case "remove":
-
-                    RemoveMany remove = new RemoveMany(expo());
-                    remove.show(getSupportFragmentManager(), "remove");
-
-                    break;
+                break;
 
 
 
-                case "share":
-                    // sort
+            case "share":
+                // sort
 
-                    sortSubject();
+                sortSubject();
 
                     /*
                     Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
@@ -223,22 +193,62 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
                     startActivity(intent);
                      */
 
-                    break;
+                break;
 
-                case "search":
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
+            case "search":
+                Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/html");
+                //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                intent.putExtra(Intent.EXTRA_TEXT, body());
 
-                    startActivity(Intent.createChooser(intent, "Send Email"));
+                startActivity(Intent.createChooser(intent, "Send Email"));
 
-                    break;
-            }
+                break;
+        }
+    }
+    private void registerActions(View view) {
+
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> { performAction("add"); }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> { performAction("remove"); }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> { performAction("share"); }
+        );
+
+
+        view.findViewById(R.id.record_search).setOnClickListener(
+                v -> { performAction("search");}
+        );
+    }
+
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
+        sd.addL("search", android.R.drawable.ic_menu_share);
+
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindActions(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+            performAction(action);
         }
     };
 

@@ -61,32 +61,12 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
     @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        /*
-        View view = inflater.inflate(R.layout.fragment_4navigator, container, false);
-
+        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
 
         createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
         registerActions(view);
 
-         */
-
-        SoftwareDiagram sd = new SoftwareDiagram(getContext());
-        View view = sd.creteDiagram();
-
-        RecyclerView diagram = new RecyclerView(getContext());
-        sd.getContent().addView(diagram);
-
-        createStore(diagram, sd.getScroll());
-
-        //setContentView(R.layout.activity_diagram_drawer);
-        //setContentView(view);
-
-        String i = getString(R.string.diagram_notice2);
-        sd.getInfo().setText(i);
-
-
-        registerActions(sd);
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
@@ -209,14 +189,136 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
     }
 
 
+    private void performAction(String action) {
+        switch (action) {
+
+            case "add":
+                UniversalModel model = new DiagramModel();
+
+                model.setTitle("title");
+                model.setSubject("subject");
 
 
 
+                model.setSymbol(DiagramUtil.randomSymbol(1000));
+
+                submitNewModel(model);
+
+                break;
+
+            case "remove":
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+
+                final TextView notice = new TextView(getContext());
+
+                String warning = getString(R.string.record_delete_warning);
+                notice.setText(warning);
+                notice.setPadding(24, 24, 24, 24);
+
+                builder.setView(notice);
+
+                String okay = getString(R.string.dialog_add_confirm);
+                builder.setPositiveButton(okay, (dialog, id) -> {
+
+                    dialog.dismiss();
+
+                    UniversalModel selected = expo().getSelectedModel();
+                    if (selected == null) return;
+
+                    expo().removeTree(selected);
+
+                    selected = master().getStore().findModel(selected.getId());
+                    if (selected != null) master().removeTree(selected);
+
+
+                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                    master().getStore().saveLocalModel(master(), master().getFolder());
+
+                    expo().redraw(true);
+                });
+
+                String cancel = getString(R.string.dialog_cancel);
+                builder.setNegativeButton(cancel, (dialog, id) -> {
+                    dialog.cancel();
+                });
+
+
+                AlertDialog dialog = builder.create();
+
+                dialog.setOnShowListener(dialog1 -> {
+                    Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
+                    Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
+
+                    negativeButton.setTextColor(Color.RED);
+                    positiveButton.setTextColor(Color.GREEN);
+
+                    negativeButton.invalidate();
+                    positiveButton.invalidate();
+                });
+
+                dialog.show();
+
+                break;
+
+
+
+            case "share":
+                Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                Welcome.speak(getString(R.string.report_generation));
+
+                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.speak(getString(R.string.action_data_warning));
+
+                Intent share = new Intent(getContext(), ArchiveReport.class);
+                share.putExtra("namespace", namespace);
+
+                getContext().startActivity(share);
+
+                break;
+
+            case "search":
+                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.speak(getString(R.string.action_data_warning));
+
+                Intent search = new Intent(Intent.ACTION_SEND);
+                search.setType("text/html");
+                //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                search.putExtra(Intent.EXTRA_TEXT, body());
+
+                startActivity(Intent.createChooser(search, "Send Email"));
+
+                break;
+        }
+    }
+
+    private void registerActions(View view) {
+
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> { performAction("add"); }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> { performAction("remove"); }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> { performAction("share"); }
+        );
+
+
+        view.findViewById(R.id.record_search).setOnClickListener(
+                v -> { performAction("search");}
+        );
+    }
     private void registerActions(SoftwareDiagram sd) {
 
 
-        sd.addL("share", android.R.drawable.ic_input_get);
-        sd.addL("search", android.R.drawable.ic_dialog_email);
+        sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
+        sd.addL("search", android.R.drawable.ic_menu_share);
 
         sd.addR("remove", android.R.drawable.ic_delete);
         sd.addR("add", android.R.drawable.ic_input_add);
@@ -228,108 +330,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
         public void onClick(View v) {
             String action = v.getContentDescription().toString();
 
-
-            switch (action) {
-
-                case "add":
-                    UniversalModel model = new DiagramModel();
-
-                    model.setTitle("title");
-                    model.setSubject("subject");
-
-
-
-                    model.setSymbol(DiagramUtil.randomSymbol(1000));
-
-                    submitNewModel(model);
-
-                    break;
-
-                case "remove":
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-
-                    final TextView notice = new TextView(getContext());
-
-                    String warning = getString(R.string.record_delete_warning);
-                    notice.setText(warning);
-                    notice.setPadding(24, 24, 24, 24);
-
-                    builder.setView(notice);
-
-                    String okay = getString(R.string.dialog_add_confirm);
-                    builder.setPositiveButton(okay, (dialog, id) -> {
-
-                        dialog.dismiss();
-
-                        UniversalModel selected = expo().getSelectedModel();
-                        if (selected == null) return;
-
-                        expo().removeTree(selected);
-
-                        selected = master().getStore().findModel(selected.getId());
-                        if (selected != null) master().removeTree(selected);
-
-
-                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                        master().getStore().saveLocalModel(master(), master().getFolder());
-
-                        expo().redraw(true);
-                    });
-
-                    String cancel = getString(R.string.dialog_cancel);
-                    builder.setNegativeButton(cancel, (dialog, id) -> {
-                        dialog.cancel();
-                    });
-
-
-                    AlertDialog dialog = builder.create();
-
-                    dialog.setOnShowListener(dialog1 -> {
-                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
-                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
-
-                        negativeButton.setTextColor(Color.RED);
-                        positiveButton.setTextColor(Color.GREEN);
-
-                        negativeButton.invalidate();
-                        positiveButton.invalidate();
-                    });
-
-                    dialog.show();
-
-                    break;
-
-
-
-                case "share":
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent share = new Intent(getContext(), ArchiveReport.class);
-                    share.putExtra("namespace", namespace);
-
-                    getContext().startActivity(share);
-
-                    break;
-
-                case "search":
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent search = new Intent(Intent.ACTION_SEND);
-                    search.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    search.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(search, "Send Email"));
-
-                    break;
-            }
+            performAction(action);
         }
     };
 

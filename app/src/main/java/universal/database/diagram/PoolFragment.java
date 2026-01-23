@@ -67,11 +67,9 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
-        View view = inflater.inflate(R.layout.um_diagram_activity, container, false);
-
+        View view = inflater.inflate(R.layout.um_diagram, container, false);
 
         createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
-
 
         registerActions(view);
 
@@ -107,6 +105,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
 
+
     private String body() {
 
         String body = "<username>\n\n";
@@ -123,74 +122,82 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
     }
 
 
-    private void registerActions(View view) {
 
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
+    private void performAction(String action) {
 
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
+        switch (action) {
+            case "add":
+                UniversalModel model = null;
 
-                    UniversalModel model = null;
+                Resources res = getContext().getResources();
 
-                    Resources res = getContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+                String[] array_type = res.getStringArray(R.array.type);
+                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+                String[] array_state = res.getStringArray(R.array.state);
+                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                    EditorProperties editor = new EditorProperties(expo(), PoolFragment.this, types, states, model);
-                    editor.show(getChildFragmentManager(), "");
+                EditorProperties properties = new EditorProperties(expo(), PoolFragment.this, types, states, model);
+                properties.show(getChildFragmentManager(), "");
 
-                }
-        );
+                break;
 
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
+                case "remove":
+                    RemoveMany remove = new RemoveMany(expo());
+                    remove.show(getChildFragmentManager(), "remove");
 
-                    RemoveMany editor = new RemoveMany(expo());
-                    editor.show(getChildFragmentManager(), "remove");
-                }
-        );
+                    break;
 
-
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
+                case "share":
                     Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
                     Welcome.speak(getString(R.string.report_generation));
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     Welcome.speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getContext(), PoolReport.class);
-                    intent.putExtra("namespace", namespace);
+                    Intent share = new Intent(getContext(), PoolReport.class);
+                    share.putExtra("namespace", namespace);
 
-                    view.getContext().startActivity(intent);
+                    getContext().startActivity(share);
 
-                }
+                    break;
+
+                case "search":
+                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent search = new Intent(Intent.ACTION_SEND);
+                    search.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    search.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(search, "Send Email"));
+
+                    break;
+        }
+    }
+    private void registerActions(View view) {
+
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> { performAction("add"); }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> { performAction("remove"); }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> { performAction("share"); }
         );
 
 
         view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-
-                }
+                v -> { performAction("search");}
         );
     }
 

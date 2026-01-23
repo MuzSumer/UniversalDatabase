@@ -9,9 +9,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -50,15 +52,12 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
     @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        SoftwareDiagram sd = new SoftwareDiagram(getContext());
-        View view = sd.creteDiagram();
+        View view = inflater.inflate(R.layout.um_diagram_light, container, false);
+
+        createStore(null, null);
 
 
-        createStore();
-
-        registerActions(sd);
-
-
+        registerActions(view);
 
 
         Point displaySize = new Point();
@@ -72,11 +71,8 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
         network.setDiagram(expo(), w, h);
 
 
-        sd.getContent().addView(network);
-
-
-        String i = getString(R.string.diagram_notice3);
-        sd.getInfo().setText(i);
+        LinearLayout content = view.findViewById(R.id.record_content);
+        content.addView(network);
 
         return view;
     }
@@ -85,8 +81,8 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
         setFocus(null, false);
     }
 
-    private void createStore() {
-        expo = new DiagramExpose(getContext(), null, null);
+    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+        expo = new DiagramExpose(getContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
@@ -102,12 +98,98 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
     }
 
 
+    private void performAction(String action) {
+        switch (action) {
+
+            case "add":
+                UniversalModel selected = expo().getSelectedModel();
+                if (selected == null) return;
+
+                UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
+
+                model.setSymbol(DiagramUtil.randomSymbol(1000));
+
+
+                String targets = selected.getTargets();
+                if (targets.isEmpty()) targets = model.getId();
+                else targets += "," + model.getId();
+
+                selected.setTargets(targets);
+
+                expo().getStore().saveLocalModel(expo(), expo().getFolder());
+
+                setFocus(selected.getId(), true);
+
+
+                collapseTargets(selected, null);
+                expandTargets(selected);
+
+                break;
+
+            case "remove":
+                UniversalModel remove = expo().getSelectedModel();
+                if (remove == null) return;
+
+                Cell cell = findCell(remove);
+
+                collapseTargets(remove, null);
+                expo().removeTree(remove);
+
+                if (cell != null) network.removeView(cell.getView());
+
+                expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                expo().setFocus(null, false);
+
+                break;
+
+
+
+            case "share":
+                Intent intent = new Intent(getActivity(), NetworkNavigatorActivity.class);
+                intent.putExtra("namespace", "network.xml");
+                intent.putExtra("folder", "");
+                intent.putExtra("title", "network");
+                //intent.putExtra("id", id);
+
+                startActivity(intent);
+
+                break;
+
+            case "search":
+
+
+                break;
+        }
+    }
+
+    private void registerActions(View view) {
+
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> { performAction("add"); }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> { performAction("remove"); }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> { performAction("share"); }
+        );
+
+
+        view.findViewById(R.id.record_search).setOnClickListener(
+                v -> { performAction("search");}
+        );
+    }
 
     private void registerActions(SoftwareDiagram sd) {
 
 
-        sd.addL("share", android.R.drawable.ic_input_get);
-        //sd.addL("search", android.R.drawable.ic_dialog_email);
+        sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
+        sd.addL("search", android.R.drawable.ic_menu_share);
+
 
         sd.addR("remove", android.R.drawable.ic_delete);
         sd.addR("add", android.R.drawable.ic_input_add);
@@ -119,67 +201,7 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
         public void onClick(View v) {
             String action = v.getContentDescription().toString();
 
-            switch (action) {
-
-                case "add":
-                    UniversalModel selected = expo().getSelectedModel();
-                    if (selected == null) return;
-
-                    UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
-
-                    model.setSymbol(DiagramUtil.randomSymbol(1000));
-
-
-                    String targets = selected.getTargets();
-                    if (targets.isEmpty()) targets = model.getId();
-                    else targets += "," + model.getId();
-
-                    selected.setTargets(targets);
-
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-
-                    setFocus(selected.getId(), true);
-
-
-                    collapseTargets(selected, null);
-                    expandTargets(selected);
-
-                    break;
-
-                case "remove":
-                    UniversalModel remove = expo().getSelectedModel();
-                    if (remove == null) return;
-
-                    Cell cell = findCell(remove);
-
-                    collapseTargets(remove, null);
-                    expo().removeTree(remove);
-
-                    if (cell != null) network.removeView(cell.getView());
-
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                    expo().setFocus(null, false);
-
-                    break;
-
-
-
-                case "share":
-                    Intent intent = new Intent(getActivity(), NetworkNavigatorActivity.class);
-                    intent.putExtra("namespace", "network.xml");
-                    intent.putExtra("folder", "");
-                    intent.putExtra("title", "network");
-                    //intent.putExtra("id", id);
-
-                    startActivity(intent);
-
-                    break;
-
-                case "search":
-
-
-                    break;
-            }
+            performAction(action);
         }
     };
 

@@ -13,9 +13,8 @@
         android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="0dp"
-
-        android:layout_marginBottom="0dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="1dp"
         android:layout_weight="1"
         android:background="@drawable/um_rbox_background"
         android:fadeScrollbars="false"
@@ -34,8 +33,9 @@
                 android:id="@+id/diagram"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="8dp" />
+                android:padding="2dp" />
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
     <androidx.constraintlayout.widget.ConstraintLayout

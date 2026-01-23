@@ -12,7 +12,7 @@
 
         <include
             android:id="@+id/app_main"
-            layout="@layout/um_diagram_activity"
+            layout="@layout/um_diagram"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 

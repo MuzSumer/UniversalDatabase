@@ -51,17 +51,10 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
         //View view = inflater.inflate(R.layout.fragment_2archive, container, false);
 
-        SoftwareDiagram sd = new SoftwareDiagram(getContext());
-        View view = sd.creteDiagram();
+        View view = inflater.inflate(R.layout.um_diagram, container, false);
+        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
-        RecyclerView diagram = new RecyclerView(getContext());
-        sd.getContent().addView(diagram);
-
-        createStore(diagram, sd.getScroll());
-
-        //registerActions(view);
-        registerActions(sd);
-
+        registerActions(view);
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
@@ -73,8 +66,6 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         );
 
 
-        String i = getString(R.string.diagram_notice2);
-        sd.getInfo().setText(i);
 
         return view;
     }
@@ -117,74 +108,101 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 
 
+    private void performAction(String action) {
+        switch (action) {
+
+            case "add":
+                UniversalModel model = null;
+
+
+                EditorFolder add = new EditorFolder(expo(), ArchiveFragment.this, model);
+                add.show(getChildFragmentManager(), "");
+
+                break;
+
+            case "remove":
+
+                RemoveFolder remove = new RemoveFolder(expo());
+                remove.show(getChildFragmentManager(), "remove");
+
+                break;
 
 
 
+            case "share":
+                Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                Welcome.speak(getString(R.string.report_generation));
+
+                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.speak(getString(R.string.action_data_warning));
+
+                Intent share = new Intent(getContext(), ArchiveReport.class);
+                share.putExtra("namespace", namespace);
+
+                getContext().startActivity(share);
+
+                break;
+
+            case "search":
+                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.speak(getString(R.string.action_data_warning));
+
+                Intent search = new Intent(Intent.ACTION_SEND);
+                search.setType("text/html");
+                //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                search.putExtra(Intent.EXTRA_TEXT, body());
+
+                startActivity(Intent.createChooser(search, "Send Email"));
+
+                break;
+        }
+    }
+
+    private void registerActions(View view) {
+
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> { performAction("add"); }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> { performAction("remove"); }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> { performAction("share"); }
+        );
+
+
+        view.findViewById(R.id.record_search).setOnClickListener(
+                v -> { performAction("search");}
+        );
+    }
 
     private void registerActions(SoftwareDiagram sd) {
 
 
-        sd.addL("share", android.R.drawable.ic_input_get);
-        //sd.addL("search", android.R.drawable.ic_dialog_email);
+        sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
+        sd.addL("search", android.R.drawable.ic_menu_share);
 
         sd.addR("remove", android.R.drawable.ic_delete);
         sd.addR("add", android.R.drawable.ic_input_add);
 
         sd.bindActions(sd_action);
     }
+
+
+
+
+
     private View.OnClickListener sd_action = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
             String action = v.getContentDescription().toString();
 
-            switch (action) {
-
-                case "add":
-                    UniversalModel model = null;
-
-
-                    EditorFolder add = new EditorFolder(expo(), ArchiveFragment.this, model);
-                    add.show(getChildFragmentManager(), "");
-
-                    break;
-
-                case "remove":
-
-                    RemoveFolder remove = new RemoveFolder(expo());
-                    remove.show(getChildFragmentManager(), "remove");
-
-                    break;
-
-
-
-                case "share":
-                    Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    Welcome.speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent share = new Intent(getContext(), ArchiveReport.class);
-                    share.putExtra("namespace", namespace);
-
-                    getContext().startActivity(share);
-
-                    break;
-
-                case "search":
-                    Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent search = new Intent(Intent.ACTION_SEND);
-                    search.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    search.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(search, "Send Email"));
-
-                    break;
-            }
+            performAction(action);
         }
     };
 

@@ -99,18 +99,12 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         }
 
 
-        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
-        View view = sd.creteDiagram();
-
-        RecyclerView diagram = new RecyclerView(getApplication());
-        sd.getContent().addView(diagram);
-
-
-        //createStore(findViewById(R.id.diagram), findViewById(R.id.scroll));
-        createStore(diagram, sd.getScroll());
-
-        //setContentView(R.layout.activity_diagram_drawer);
+        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
         setContentView(view);
+
+        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
+        registerActions(view);
 
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -119,10 +113,6 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         });
 
 
-        String i = getString(R.string.diagram_notice2);
-        sd.getInfo().setText(i);
-
-        registerActions(sd);
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
@@ -169,8 +159,94 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
 
 
+    private void performAction(String action) {
+        switch (action) {
+
+            case "add":
+                UniversalModel model = null;
+
+                Resources res = getApplicationContext().getResources();
+
+                String[] array_type = res.getStringArray(R.array.type);
+                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
+                String[] array_state = res.getStringArray(R.array.state);
+                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+
+                EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, types, states, model);
+                editor.show(getSupportFragmentManager(), "");
+
+                break;
+
+            case "remove":
+
+                RemoveMany remove = new RemoveMany(expo());
+                remove.show(getSupportFragmentManager(), "remove");
+
+                break;
+
+
+
+            case "share":
+                // sort
+
+                sortSubject();
+
+                    /*
+                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    speak(getString(R.string.report_generation));
+
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    speak(getString(R.string.action_data_warning));
+
+                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
+                    intent.putExtra("namespace", namespace);
+
+                    startActivity(intent);
+                     */
+
+                break;
+
+            case "search":
+                Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.speak(getString(R.string.action_data_warning));
+
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/html");
+                //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                intent.putExtra(Intent.EXTRA_TEXT, body());
+
+                startActivity(Intent.createChooser(intent, "Send Email"));
+
+                break;
+        }
+    }
+
+
+    private void registerActions(View view) {
+
+
+        view.findViewById(R.id.record_add).setOnClickListener(
+                v -> { performAction("add"); }
+        );
+
+        view.findViewById(R.id.record_remove).setOnClickListener(
+                v -> { performAction("remove"); }
+        );
+
+
+        view.findViewById(R.id.record_share).setOnClickListener(
+                v -> { performAction("share"); }
+        );
+
+
+        view.findViewById(R.id.record_search).setOnClickListener(
+                v -> { performAction("search");}
+        );
+    }
 
     private void registerActions(SoftwareDiagram sd) {
 
@@ -188,69 +264,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         public void onClick(View v) {
             String action = v.getContentDescription().toString();
 
-            switch (action) {
-
-                case "add":
-                    UniversalModel model = null;
-
-                    Resources res = getApplicationContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.state);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, types, states, model);
-                    editor.show(getSupportFragmentManager(), "");
-
-                    break;
-
-                case "remove":
-
-                    RemoveMany remove = new RemoveMany(expo());
-                    remove.show(getSupportFragmentManager(), "remove");
-
-                    break;
-
-
-
-                case "share":
-                    // sort
-
-                    sortSubject();
-
-                    /*
-                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
-
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    startActivity(intent);
-                     */
-
-                    break;
-
-                case "search":
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    Welcome.speak(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
-
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-
-                    break;
-            }
+            performAction(action);
         }
     };
 
