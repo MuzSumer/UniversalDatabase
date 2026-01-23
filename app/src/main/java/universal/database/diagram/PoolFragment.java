@@ -67,7 +67,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
 
-        View view = inflater.inflate(R.layout.fragment_1pool, container, false);
+        View view = inflater.inflate(R.layout.um_diagram_activity, container, false);
 
 
         createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
@@ -80,7 +80,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         expo().getDiagram().setLayoutManager(manager);
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(PoolFragment.this, R.layout.view_with_date)
+                expo().createModelAdapter(PoolFragment.this, R.layout.um_view_with_date)
         );
 
         return view;
