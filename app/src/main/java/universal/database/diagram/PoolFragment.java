@@ -70,11 +70,6 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         View view = inflater.inflate(R.layout.fragment_1pool, container, false);
 
 
-        //SoftwareDiagram sd = new SoftwareDiagram();
-        //View view = sd.creteDiagram(getContext());
-        //createStore(sd.getDiagram(), sd.getScroll());
-
-
         createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
 

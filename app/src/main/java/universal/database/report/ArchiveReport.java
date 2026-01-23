@@ -74,7 +74,8 @@ public class ArchiveReport extends Report {
     /* --------------------------------ExpoDrive-------------------------------- */
 
     private void createBrowser() {
-        String base = "file:///data/user/0/med.prep/files/";
+        String base = "file://" + getFilesDir().getAbsolutePath() + "/";
+
 
 
         String html = ltrPage();
