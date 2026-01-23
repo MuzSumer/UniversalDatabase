@@ -1,14 +1,24 @@
 package universal.database.diagram.network;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -17,11 +27,13 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
+import universal.database.report.ArchiveReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
@@ -113,10 +125,10 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_diagram_drawer);
 
         namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
@@ -130,8 +142,32 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
         }
 
 
-        createStore();
-        registerActions();
+        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
+        View view = sd.creteDiagram();
+
+        RecyclerView diagram = new RecyclerView(getApplicationContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
+
+        //setContentView(R.layout.activity_diagram_drawer);
+        //setContentView(view);
+
+        setContentView(view);
+
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
+
+        registerActions(sd);
+
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
@@ -139,7 +175,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.view_with_section)
+                expo().createModelAdapter(NetworkNavigatorActivity.this, R.layout.um_view_with_section)
         );
 
     }
@@ -147,8 +183,8 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
 
 
-    private void createStore() {
-        expo = new DiagramExpose(getApplicationContext(), findViewById(R.id.diagram), findViewById(R.id.scroll));
+    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
+        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
         String ns = "navigator.xml";
         Store store = new DiagramStore(expo(), ns);
@@ -183,48 +219,50 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
 
 
-    private void registerActions() {
 
 
 
-        findViewById(R.id.record_add).setOnClickListener(
-                v -> {
 
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        sd.addL("share", android.R.drawable.ic_input_get);
+        sd.addL("search", android.R.drawable.ic_dialog_email);
+
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindActions(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+
+            switch (action) {
+
+                case "add":
                     UniversalModel model = new DiagramModel();
 
                     model.setTitle("title");
                     model.setSubject("subject");
 
+
+
                     model.setSymbol(DiagramUtil.randomSymbol(1000));
 
                     submitNewModel(model);
-                }
-        );
 
-        findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
+                    break;
 
-                    UniversalModel model = expo().getSelectedModel();
-                    if (model == null) return;
+                case "remove":
 
-                    expo().removeTree(model);
-
-                    model = master().getStore().findModel(model.getId());
-                    if (model != null) master().removeTree(model);
-
-
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                    master().getStore().saveLocalModel(master(), master().getFolder());
-
-                    expo().redraw(true);
-
-                    /* TODO
-                    AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getApplicationContext(), androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog));
-                    //builder = new AlertDialog.Builder(getApplicationContext());
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getApplicationContext());
 
                     final TextView notice = new TextView(getApplicationContext());
 
-                    String warning = getString(R.string.model_delete_warning);
+                    String warning = getString(R.string.record_delete_warning);
                     notice.setText(warning);
                     notice.setPadding(24, 24, 24, 24);
 
@@ -235,22 +273,22 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
                         dialog.dismiss();
 
-                        UniversalModel model = expo().getSelectedModel();
-                        if (model == null) return;
+                        UniversalModel selected = expo().getSelectedModel();
+                        if (selected == null) return;
 
-                        expo().removeTree(model);
+                        expo().removeTree(selected);
 
-                        model = master().getStore().findModel(model.getId());
-                        if (model != null) master().removeTree(model);
+                        selected = master().getStore().findModel(selected.getId());
+                        if (selected != null) master().removeTree(selected);
 
 
                         expo().getStore().saveLocalModel(expo(), expo().getFolder());
                         master().getStore().saveLocalModel(master(), master().getFolder());
 
                         expo().redraw(true);
+                    });
 
-
-                        String cancel = getString(R.string.dialog_cancel);
+                    String cancel = getString(R.string.dialog_cancel);
                     builder.setNegativeButton(cancel, (dialog, id) -> {
                         dialog.cancel();
                     });
@@ -270,42 +308,41 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
                     });
 
                     dialog.show();
-                     */
-                });
+
+                    break;
 
 
 
-
-
-
-
-
-        findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-
-
-                }
-        );
-
-
-        //hidden
-        findViewById(R.id.record_search).setOnClickListener(
-                v -> {
+                case "share":
+                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                    Welcome.speak(getString(R.string.report_generation));
 
                     Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     Welcome.speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
-                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
+                    Intent share = new Intent(getApplicationContext(), ArchiveReport.class);
+                    share.putExtra("namespace", namespace);
 
-                    startActivity(Intent.createChooser(intent, "Send Email"));
-                }
-        );
-    }
+                    getApplicationContext().startActivity(share);
+
+                    break;
+
+                case "search":
+                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                    Welcome.speak(getString(R.string.action_data_warning));
+
+                    Intent search = new Intent(Intent.ACTION_SEND);
+                    search.setType("text/html");
+                    //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    search.putExtra(Intent.EXTRA_TEXT, body());
+
+                    startActivity(Intent.createChooser(search, "Send Email"));
+
+                    break;
+            }
+        }
+    };
 
 
 
@@ -520,7 +557,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
             if (!isFocused) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -548,6 +585,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
             if (!focused) {
 
                 expo().selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
         }
     }
@@ -558,15 +596,11 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
-
-
-
             UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -575,7 +609,7 @@ public class NetworkNavigatorActivity extends AppCompatActivity implements Respo
 
             if (!isFocused) {
                 expo().selectAndFocusModel(model);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 

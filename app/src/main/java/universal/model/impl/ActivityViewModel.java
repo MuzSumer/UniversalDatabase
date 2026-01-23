@@ -18,7 +18,7 @@ import universal.model.meta.UniversalModel;
 /**
  * shows the model
  */
-public class ModelViewActivity extends AppCompatActivity {
+public class ActivityViewModel extends AppCompatActivity {
 
 
     Diagram expo;
@@ -34,7 +34,7 @@ public class ModelViewActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.editor_model_view);
+        setContentView(R.layout.um_dialog_model_viewonly);
 
         title = getIntent().getStringExtra("title");
         namespace = getIntent().getStringExtra("namespace");

@@ -4,6 +4,8 @@
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginTop="102dp"
+    android:layout_marginBottom="82dp"
     android:orientation="vertical">
 
 
@@ -11,15 +13,16 @@
         android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_marginTop="0dp"
 
-        android:background="@drawable/app_rbox_background"
+        android:layout_marginBottom="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/um_rbox_background"
         android:fadeScrollbars="false"
         android:fillViewport="true"
         android:scrollIndicators="end"
         android:scrollbarSize="8dp"
-        android:scrollbars="vertical"
-        >
+        android:scrollbars="vertical">
 
         <LinearLayout
             android:id="@+id/content"
@@ -42,8 +45,7 @@
         android:layout_alignParentBottom="true"
         android:background="@color/ic_color_night"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        >
+        app:layout_constraintStart_toStartOf="parent">
 
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton

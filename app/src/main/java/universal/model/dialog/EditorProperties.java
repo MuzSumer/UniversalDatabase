@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import universal.database.R;
-import universal.database.Welcome;
 import universal.model.DiagramUtil;
 import universal.model.impl.DiagramModel;
 import universal.model.meta.Diagram;
@@ -74,7 +73,7 @@ public class EditorProperties extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.editor_model, null);
+        final View view = inflater.inflate(R.layout.um_dialog_model_edit, null);
 
 
         builder.setView(view);
@@ -208,11 +207,11 @@ public class EditorProperties extends DialogFragment {
 
 
         if (types != null) {
-            edit_type.setAdapter(new ArrayAdapter<>(getContext(), R.layout.item_quick_edit, types));
+            edit_type.setAdapter(new ArrayAdapter<>(getContext(), R.layout.um_view_quick_edit, types));
         }
 
         if (states != null) {
-            edit_state.setAdapter(new ArrayAdapter<>(getContext(), R.layout.item_quick_edit, states));
+            edit_state.setAdapter(new ArrayAdapter<>(getContext(), R.layout.um_view_quick_edit, states));
         }
 
 
@@ -531,7 +530,7 @@ public class EditorProperties extends DialogFragment {
 
             if (requestView == null) return;
 
-            Welcome.speak(textForVoiceInput);
+            //Welcome.speak(textForVoiceInput);
             requestView.setText(textForVoiceInput);
         }
 

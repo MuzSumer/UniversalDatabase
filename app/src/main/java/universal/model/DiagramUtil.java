@@ -17,10 +17,10 @@ import java.text.DecimalFormat;
 import java.util.Random;
 
 import universal.database.R;
-import universal.database.report.ReportBrowser;
+import universal.model.impl.ActivityBrowser;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.impl.ModelViewActivity;
+import universal.model.impl.ActivityViewModel;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
@@ -221,7 +221,7 @@ public final class DiagramUtil {
 
 
         if (content.isEmpty()) {
-            Intent intent = new Intent(activity, ModelViewActivity.class);
+            Intent intent = new Intent(activity, ActivityViewModel.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("namespace", namespace);
             intent.putExtra("folder", folder);
@@ -236,7 +236,7 @@ public final class DiagramUtil {
         if (DiagramUtil.isRemote(content)) {
             Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(activity, ReportBrowser.class);
+            Intent intent = new Intent(activity, ActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", content);
 
@@ -250,7 +250,7 @@ public final class DiagramUtil {
 
             Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(activity, ReportBrowser.class);
+            Intent intent = new Intent(activity, ActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
 

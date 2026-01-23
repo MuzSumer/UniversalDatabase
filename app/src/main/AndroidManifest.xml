@@ -26,12 +26,13 @@
         <activity android:name=".report.NetworkReport" />
 
         <activity android:name=".diagram.archive.ArchiveDiagramActivity" />
+
         <activity android:name=".diagram.archive.ArchiveDiagramEditActivity" />
         <activity android:name=".diagram.network.NetworkNavigatorActivity" />
-        <activity android:name="universal.model.impl.ModelViewActivity" />
+        <activity android:name="universal.model.impl.ActivityViewModel" />
 
 
-        <activity android:name=".report.ReportBrowser" />
+        <activity android:name="universal.model.impl.ActivityBrowser" />
 
 
         <activity

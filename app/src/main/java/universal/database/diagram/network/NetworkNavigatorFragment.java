@@ -4,6 +4,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -15,6 +16,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
@@ -32,6 +34,7 @@ import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.Store;
@@ -55,8 +58,10 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
+        /*
         View view = inflater.inflate(R.layout.fragment_4navigator, container, false);
 
 
@@ -64,6 +69,24 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
         registerActions(view);
 
+         */
+
+        SoftwareDiagram sd = new SoftwareDiagram(getContext());
+        View view = sd.creteDiagram();
+
+        RecyclerView diagram = new RecyclerView(getContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
+
+        //setContentView(R.layout.activity_diagram_drawer);
+        //setContentView(view);
+
+        String i = getString(R.string.diagram_notice2);
+        sd.getInfo().setText(i);
+
+
+        registerActions(sd);
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
@@ -71,7 +94,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
 
         expo().getDiagram().setAdapter(
-                expo().createModelAdapter(NetworkNavigatorFragment.this, R.layout.view_with_section)
+                expo().createModelAdapter(NetworkNavigatorFragment.this, R.layout.um_view_with_section)
         );
 
         return view;
@@ -186,14 +209,29 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
     }
 
 
-    private void registerActions(View view) {
 
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
 
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
 
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        sd.addL("share", android.R.drawable.ic_input_get);
+        sd.addL("search", android.R.drawable.ic_dialog_email);
+
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindActions(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+
+            switch (action) {
+
+                case "add":
                     UniversalModel model = new DiagramModel();
 
                     model.setTitle("title");
@@ -204,12 +242,10 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
                     model.setSymbol(DiagramUtil.randomSymbol(1000));
 
                     submitNewModel(model);
-                }
-        );
 
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
+                    break;
 
+                case "remove":
 
                     AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 
@@ -226,13 +262,13 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
                         dialog.dismiss();
 
-                        UniversalModel model = expo().getSelectedModel();
-                        if (model == null) return;
+                        UniversalModel selected = expo().getSelectedModel();
+                        if (selected == null) return;
 
-                        expo().removeTree(model);
+                        expo().removeTree(selected);
 
-                        model = master().getStore().findModel(model.getId());
-                        if (model != null) master().removeTree(model);
+                        selected = master().getStore().findModel(selected.getId());
+                        if (selected != null) master().removeTree(selected);
 
 
                         expo().getStore().saveLocalModel(expo(), expo().getFolder());
@@ -262,51 +298,40 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
 
                     dialog.show();
 
-
-                }
-        );
+                    break;
 
 
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
 
+                case "share":
                     Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
                     Welcome.speak(getString(R.string.report_generation));
 
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     Welcome.speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(getContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
+                    Intent share = new Intent(getContext(), ArchiveReport.class);
+                    share.putExtra("namespace", namespace);
 
-                    view.getContext().startActivity(intent);
+                    getContext().startActivity(share);
 
-                }
-        );
+                    break;
 
-
-        view.findViewById(R.id.record_search).setOnClickListener(
-                v -> {
-
-
-
+                case "search":
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     Welcome.speak(getString(R.string.action_data_warning));
 
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/html");
+                    Intent search = new Intent(Intent.ACTION_SEND);
+                    search.setType("text/html");
                     //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                    intent.putExtra(Intent.EXTRA_TEXT, body());
+                    search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                    search.putExtra(Intent.EXTRA_TEXT, body());
 
-                    startActivity(Intent.createChooser(intent, "Send Email"));
+                    startActivity(Intent.createChooser(search, "Send Email"));
 
-
-                }
-        );
-    }
-
-
+                    break;
+            }
+        }
+    };
 
 
 
@@ -606,6 +631,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             if (!focused) {
 
                 expo().selectAndFocusModel(model);
+                Welcome.speak(model.getSubject());
             }
         }
     }
@@ -616,8 +642,6 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             String id = v.getContentDescription().toString();
             UniversalModel model = expo().getStore().findModel(id);
 
-            Welcome.speak(model.getSubject());
-
 
 
             UniversalModel focused = expo().getSelectedModel();
@@ -625,7 +649,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(false);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 
@@ -635,7 +659,7 @@ public class NetworkNavigatorFragment extends Fragment implements ResponsiveMode
             if (!isFocused) {
                 expo().setFocus(model.getId(), false);
                 expo().redraw(true);
-
+                Welcome.speak(model.getSubject());
                 return;
             }
 

@@ -41,7 +41,7 @@ public class NetworkReport extends Report {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.system_web_browser);
+        setContentView(R.layout.um_activity_browser);
 
 
         namespace = getIntent().getStringExtra("namespace");
@@ -75,7 +75,7 @@ public class NetworkReport extends Report {
     /* --------------------------------ExpoDrive-------------------------------- */
 
     private void createBrowser() {
-        String base = "file:///data/user/0/med.prep/files/";
+        String base = "file:///data/user/0/uni.db/files/";
 
 
         String html = ltrPage();

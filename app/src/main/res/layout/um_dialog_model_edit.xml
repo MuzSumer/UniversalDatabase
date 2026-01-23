@@ -10,7 +10,7 @@
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/app_rbox_background"
+    android:background="@drawable/um_rbox_background"
     android:orientation="vertical"
     android:padding="8dp"
     app:layout_constraintBottom_toBottomOf="parent"

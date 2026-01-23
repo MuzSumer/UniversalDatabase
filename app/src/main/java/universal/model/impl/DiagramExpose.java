@@ -26,7 +26,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 
 import universal.database.R;
-import universal.database.Welcome;
 import universal.model.DiagramUtil;
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
@@ -112,6 +111,47 @@ public class DiagramExpose implements Diagram {
         //Toast.makeText(getContext(), selected, Toast.LENGTH_SHORT).show();
     }
 
+
+
+    /*
+    static TextToSpeech tts = null;
+
+    static boolean aloud = true;
+
+    static String prevSubject = "";
+
+
+    @Override
+    public void speak(String subject) {
+
+        if (subject.equals(prevSubject)) return;
+
+        prevSubject = subject;
+
+        if (!aloud) return;
+
+        say(subject);
+    }
+
+    @Override
+    public void say(String subject) {
+        if (tts == null) tts = new TextToSpeech(getContext(), this);
+
+        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
+    }
+
+    @Override
+    public void onInit(int status) {
+        if (status == TextToSpeech.SUCCESS) {
+            int result = tts.setLanguage(Locale.GERMAN);
+
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                Toast.makeText(getContext(), "TTS error", Toast.LENGTH_LONG).show();
+            }
+
+        }
+    }
+     *///TextToSpeech
 
     public void redraw(boolean full_redraw) {
 
@@ -254,16 +294,16 @@ public class DiagramExpose implements Diagram {
 
         {
             if (model.getId().equals(getSelected())) {
-                mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_selected));
+                mv.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.um_rbox_selected));
 
                 //registerForContextMenu(mv.getImage());
             } else {
 
                 if (even) mv.itemView.setBackground(
-                        AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background));
+                        AppCompatResources.getDrawable(getContext(), R.drawable.um_rbox_background));
 
                 else mv.itemView.setBackground(
-                        AppCompatResources.getDrawable(getContext(), R.drawable.app_rbox_background_odd));
+                        AppCompatResources.getDrawable(getContext(), R.drawable.um_rbox_background_odd));
                 //unregisterForContextMenu(mv.getImage());
             }
         }// selection
@@ -273,18 +313,18 @@ public class DiagramExpose implements Diagram {
                 layout.post(() -> {
                     int l = layout.getMeasuredWidth()*3/5;
                     // select
-                    Drawable green = AppCompatResources.getDrawable(getContext(), R.drawable.item_dot_green);
+                    Drawable green = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_green);
                     int t = 23;
                     DiagramUtil.setDBounds(green, 16, l, t);
 
                     // edit
-                    Drawable blue = AppCompatResources.getDrawable(getContext(), R.drawable.item_dot_blue);
+                    Drawable blue = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_blue);
                     t = 77;
                     //int il = mv.getImage().getRight() + 16;
                     DiagramUtil.setDBounds(blue, 16, l, t);
 
                     // location
-                    Drawable red = AppCompatResources.getDrawable(getContext(), R.drawable.item_dot_red);
+                    Drawable red = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_red);
                     t = layout.getMeasuredHeight() - 23;
                     DiagramUtil.setDBounds(red, 16, l, t);
 
@@ -307,7 +347,7 @@ public class DiagramExpose implements Diagram {
                 layout.post(() -> {
                     int l = layout.getMeasuredWidth()*3/5;
 
-                    Drawable yellow = AppCompatResources.getDrawable(getContext(), R.drawable.item_dot_yellow);
+                    Drawable yellow = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_yellow);
                     int t = 23;
                     DiagramUtil.setDBounds(yellow, 16, t, l);
 
@@ -516,7 +556,7 @@ public class DiagramExpose implements Diagram {
 
     public void selectAndFocusModel(UniversalModel model) {
 
-        Welcome.speak(model.getSubject());
+        //speak(model.getSubject());
 
         setFocus(model.getId(), false);
         redraw(false);

@@ -4,13 +4,14 @@ import static android.view.View.GONE;
 
 import android.content.Intent;
 import android.graphics.Point;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,6 +23,7 @@ import universal.model.DiagramUtil;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
+import universal.model.impl.SoftwareDiagram;
 import universal.model.meta.Cell;
 import universal.model.meta.Diagram;
 import universal.model.meta.ResponsiveModel;
@@ -45,40 +47,36 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.Q)
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_3network, container, false);
+        SoftwareDiagram sd = new SoftwareDiagram(getContext());
+        View view = sd.creteDiagram();
+
 
         createStore();
-        registerActions(view);
+
+        registerActions(sd);
 
 
-        network = new NetworkLayout(getContext());
 
 
         Point displaySize = new Point();
         getActivity().getWindowManager().getDefaultDisplay().getRealSize(displaySize);
 
-
-
         int w = displaySize.x;
-        //w = network.getMeasuredWidth();
-
         int h = displaySize.y;
-        //h = network.getMeasuredHeight();
 
-        //w = 400;
-        //h = 700;
 
+        network = new NetworkLayout(getContext());
         network.setDiagram(expo(), w, h);
 
 
+        sd.getContent().addView(network);
 
 
-        LinearLayout content = view.findViewById(R.id.record_content);
-        content.addView(network);
-
-
+        String i = getString(R.string.diagram_notice3);
+        sd.getInfo().setText(i);
 
         return view;
     }
@@ -105,14 +103,25 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
 
 
-    private void registerActions(View view) {
+    private void registerActions(SoftwareDiagram sd) {
 
-        //FloatingActionButton b = view.findViewById(R.id.record_add);
-        //b.setTooltipText("test");
 
-        view.findViewById(R.id.record_add).setOnClickListener(
-                v -> {
+        sd.addL("share", android.R.drawable.ic_input_get);
+        //sd.addL("search", android.R.drawable.ic_dialog_email);
 
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindActions(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+            switch (action) {
+
+                case "add":
                     UniversalModel selected = expo().getSelectedModel();
                     if (selected == null) return;
 
@@ -134,85 +143,28 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
                     collapseTargets(selected, null);
                     expandTargets(selected);
-                }
-        );
 
-        view.findViewById(R.id.record_remove).setOnClickListener(
-                v -> {
+                    break;
 
+                case "remove":
+                    UniversalModel remove = expo().getSelectedModel();
+                    if (remove == null) return;
 
-                    UniversalModel model = expo().getSelectedModel();
-                    if (model == null) return;
+                    Cell cell = findCell(remove);
 
-                    Cell cell = findCell(model);
-
-                    collapseTargets(model, null);
-                    expo().removeTree(model);
+                    collapseTargets(remove, null);
+                    expo().removeTree(remove);
 
                     if (cell != null) network.removeView(cell.getView());
 
                     expo().getStore().saveLocalModel(expo(), expo().getFolder());
                     expo().setFocus(null, false);
 
-                    /*
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-
-                    final TextView notice = new TextView(getContext());
-
-                    String warning = getString(R.string.model_delete_warning);
-                    notice.setText(warning);
-                    notice.setPadding(24, 24, 24, 24);
-
-                    builder.setView(notice);
-
-                    String okay = getString(R.string.dialog_add_confirm);
-                    builder.setPositiveButton(okay, (dialog, id) -> {
-
-                        dialog.dismiss();
-
-                        UniversalModel model = expo().getSelectedModel();
-                        if (model == null) return;
-
-                        collapseTargets(model, null);
-                        expo().removeTree(model);
-
-                        expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                        expo().setFocus(null, false);
-
-                    });
-
-                    String cancel = getString(R.string.dialog_cancel);
-                    builder.setNegativeButton(cancel, (dialog, id) -> {
-                        dialog.cancel();
-                    });
+                    break;
 
 
 
-                    AlertDialog dialog = builder.create();
-
-                    dialog.setOnShowListener(dialog1 -> {
-                        Button negativeButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_NEGATIVE);
-                        Button positiveButton = ((AlertDialog) dialog1).getButton(DialogInterface.BUTTON_POSITIVE);
-
-                        negativeButton.setTextColor(Color.RED);
-                        positiveButton.setTextColor(Color.GREEN);
-
-                        negativeButton.invalidate();
-                        positiveButton.invalidate();
-                    });
-
-                    dialog.show();
-                     */
-
-                }
-        );
-
-
-        view.findViewById(R.id.record_share).setTooltipText("view model");
-        view.findViewById(R.id.record_share).setOnClickListener(
-                v -> {
-
-
+                case "share":
                     Intent intent = new Intent(getActivity(), NetworkNavigatorActivity.class);
                     intent.putExtra("namespace", "network.xml");
                     intent.putExtra("folder", "");
@@ -221,10 +173,17 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
                     startActivity(intent);
 
-                }
-        );
+                    break;
 
-    }
+                case "search":
+
+
+                    break;
+            }
+        }
+    };
+
+
 
 
 

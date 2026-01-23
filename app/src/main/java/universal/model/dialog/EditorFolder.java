@@ -82,7 +82,7 @@ public class EditorFolder extends DialogFragment {
 
 
         LayoutInflater inflater = requireActivity().getLayoutInflater();
-        final View view = inflater.inflate(R.layout.editor_folder, null);
+        final View view = inflater.inflate(R.layout.um_dialog_folder, null);
 
 
 
