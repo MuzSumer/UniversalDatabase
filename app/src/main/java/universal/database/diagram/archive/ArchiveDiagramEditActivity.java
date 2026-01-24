@@ -106,6 +106,11 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
         registerActions(view);
 
+
+        TextView info = view.findViewById(R.id.textView);
+        info.setText(getString(R.string.diagram_notice4));
+
+
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -175,7 +180,8 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
                 ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, types, states, model);
+                EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, model,
+                        types, states);
                 editor.show(getSupportFragmentManager(), "");
 
                 break;
@@ -211,7 +217,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
 
             case "search":
                 Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Welcome.speak(getString(R.string.action_data_warning));
+                Welcome.say(getString(R.string.action_data_warning));
 
                 Intent intent = new Intent(Intent.ACTION_SEND);
                 intent.setType("text/html");
@@ -820,7 +826,8 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramEditActivity.this, model,
+                    types, states);
             editor.show(getSupportFragmentManager(), "");
         }
     }

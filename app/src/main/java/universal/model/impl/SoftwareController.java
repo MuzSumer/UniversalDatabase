@@ -102,6 +102,7 @@ public class SoftwareController {
 
     public void addL(String action, int res_id) {
         ImageButton b = createButton(action, res_id);
+        //FloatingActionButton b = createFab(action, res_id);
 
 
         left().addView(b);
@@ -109,14 +110,15 @@ public class SoftwareController {
 
     public void addR(String action, int res_id) {
         ImageButton b = createButton(action, res_id);
+        ///FloatingActionButton b = createFab(action, res_id);
 
         right().addView(b);
     }
 
 
-    final int BUTTON_SIZE = 102;
+    final int BUTTON_SIZE = 128;
     private ImageButton createButton(String action, int res_id) {
-        ImageButton b = new ImageButton(context);
+        StyleButton b = new StyleButton(context);
         b.setTooltipText(action);
         b.setContentDescription(action);
         b.setImageResource(res_id);
@@ -139,41 +141,36 @@ public class SoftwareController {
     }
 
 
+
+    class StyleButton extends ImageButton {
+
+        public StyleButton(Context context) {
+            super(context);
+            //super(context, null, android.R.style.Theme_Material);
+            //1super(context, null, android.R.style.Widget_Material_Button_Borderless_Colored);
+            //super(new ContextThemeWrapper(context, android.R.style.Theme_Material_NoActionBar));
+
+        }
+    }
+
+
+
+
+
     public void bindActions(View.OnClickListener onClick) {
         for (int p=0; p<left().getChildCount(); p++) {
             ImageButton b = (ImageButton) left().getChildAt(p);
+            //FloatingActionButton b = (FloatingActionButton) left().getChildAt(p);
             b.setOnClickListener(onClick);
         }
 
         for (int p=0; p<right().getChildCount(); p++) {
             ImageButton b = (ImageButton) right().getChildAt(p);
+            //FloatingActionButton b = (FloatingActionButton) right().getChildAt(p);
             b.setOnClickListener(onClick);
         }
     }
 
 
-    /*
-    private FloatingActionButton createFab(String action, int res_id) {
-        StyleButton fab = new StyleButton(context);
-        //fab.setId();
-        fab.setTooltipText(action);
-        fab.setContentDescription(action);
-        fab.setImageResource(res_id);
 
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(12, 1, 12, 1);
-        fab.setLayoutParams(lp);
-
-        return fab;
-    }
-
-    class StyleButton extends FloatingActionButton {
-
-        public StyleButton(@NonNull Context context) {
-            super(context, null, android.R.style.Theme_Black_NoTitleBar);
-            //1super(context, null, android.R.style.Widget_Material_Button_Borderless_Colored);
-            //super(new ContextThemeWrapper(context, android.R.style.Theme_Material_NoActionBar));
-        }
-    }
-     */
 }

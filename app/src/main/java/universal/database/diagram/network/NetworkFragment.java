@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -36,7 +37,7 @@ import universal.model.meta.UniversalModel;
  * NetworkDiagram is a cell oriented view of the model
  * with hierarchy functions
  */
-public class NetworkDiagramFragment extends Fragment implements ResponsiveModel {
+public class NetworkFragment extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "network.xml";
@@ -58,6 +59,11 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
 
         registerActions(view);
+
+        TextView info = view.findViewById(R.id.textView);
+        info.setText(getString(R.string.diagram_notice3));
+
+
 
 
         Point displaySize = new Point();
@@ -145,7 +151,7 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
 
 
             case "share":
-                Intent intent = new Intent(getActivity(), NetworkNavigatorActivity.class);
+                Intent intent = new Intent(getActivity(), NavigatorActivity.class);
                 intent.putExtra("namespace", "network.xml");
                 intent.putExtra("folder", "");
                 intent.putExtra("title", "network");
@@ -567,7 +573,7 @@ public class NetworkDiagramFragment extends Fragment implements ResponsiveModel 
                 return;
             }
 
-            EditorCell dialog = new EditorCell(expo(), NetworkDiagramFragment.this, model);
+            EditorCell dialog = new EditorCell(expo(), NetworkFragment.this, model);
             dialog.show(getChildFragmentManager(), "cell");
 
         }

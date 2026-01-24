@@ -10,6 +10,7 @@ import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -94,6 +95,9 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
 
         registerActions(view);
 
+        TextView info = view.findViewById(R.id.textView);
+        info.setText(getString(R.string.diagram_notice4));
+
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -161,7 +165,8 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
                 ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
+                EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, model,
+                        types, states);
                 editor.show(getSupportFragmentManager(), "");
 
                 break;
@@ -185,7 +190,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
                     speak(getString(R.string.report_generation));
 
                     Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    speak(getString(R.string.action_data_warning));
+                    say(getString(R.string.action_data_warning));
 
                     Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
                     intent.putExtra("namespace", namespace);
@@ -197,7 +202,7 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
 
             case "search":
                 Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Welcome.speak(getString(R.string.action_data_warning));
+                Welcome.say(getString(R.string.action_data_warning));
 
                 Intent intent = new Intent(Intent.ACTION_SEND);
                 intent.setType("text/html");
@@ -426,7 +431,8 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, types, states, model);
+            EditorProperties editor = new EditorProperties(expo(), ArchiveDiagramActivity.this, model,
+                    types, states);
             editor.show(getSupportFragmentManager(), "");
         }
     }

@@ -1,7 +1,6 @@
 package universal.database.app;
 
 import android.content.Intent;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -10,7 +9,6 @@ import android.view.View;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -56,10 +54,24 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
         }
 
-        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
+
+        //View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
+        //setContentView(view);
+
+        //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
+        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
+        View view = sd.creteDiagram();
+
         setContentView(view);
 
-        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        RecyclerView diagram = new RecyclerView(getApplicationContext());
+        sd.getContent().addView(diagram);
+
+        createStore(diagram, sd.getScroll());
+
+        registerActions(sd);
+
 
 
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
@@ -69,8 +81,9 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         });
 
 
-        ConstraintLayout control = findViewById(R.id.control);
-        control.setVisibility(View.GONE);
+
+        sd.getInfo().setText(getString(R.string.app_guide));
+
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
@@ -118,6 +131,34 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     }
 
 
+
+    private void performAction(String action) {
+
+    }
+
+
+    private void registerActions(SoftwareDiagram sd) {
+
+
+        sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
+        sd.addL("search", android.R.drawable.ic_menu_share);
+
+        sd.addR("remove", android.R.drawable.ic_delete);
+        sd.addR("add", android.R.drawable.ic_input_add);
+
+        sd.bindActions(sd_action);
+    }
+    private View.OnClickListener sd_action = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String action = v.getContentDescription().toString();
+
+            performAction(action);
+        }
+    };
+
+
+
     @Override
     public void submitModel(UniversalModel model) {
 
@@ -143,11 +184,14 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
         DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
 
+
+
         {
             mv.getSubject().setTooltipText(model.getContent());
 
             mv.itemView.setOnClickListener(openCell());
-            mv.getImage().setOnClickListener(openCell());
+            mv.getImage().setOnClickListener(editCell());
+
             mv.getSubject().setOnClickListener(openCell());
 
         }//subject
@@ -215,16 +259,16 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             }
 
 
-            Resources res = getResources();
 
-            String[] array_type = res.getStringArray(R.array.type_speak);
+            String[] array_type = getResources().getStringArray(R.array.type_speak);
             ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
-
-            String[] array_state = res.getStringArray(R.array.state);
+            String[] array_state = getResources().getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), AppGuide.this, types, states, model);
+
+            EditorProperties editor = new EditorProperties(expo(), AppGuide.this, model,
+                    types, states);
             editor.show(getSupportFragmentManager(), "");
         }
     }

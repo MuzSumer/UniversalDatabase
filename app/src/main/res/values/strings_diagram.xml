@@ -48,18 +48,22 @@
 
 
     <!-- diagram -->
+
+    <string name="diagram_notice">info</string>
+
     <string name="diagram_notice1">image > edit\n
-        text > open</string>
+        text  >  open</string>
 
     <string name="diagram_notice2">image > edit\n
+        text  >  open</string>
+
+
+
+    <string name="diagram_notice3">image > browse\n
         text  >  edit</string>
 
-    <string name="diagram_notice3">image > navigate\n
-        text    >    edit</string>
-
-    <string name="diagram_notice4">image > browse\n
-        text > focus
-        \ntext double > open</string>
+    <string name="diagram_notice4">section > browse\n
+        image  >  edit</string>
 
     <string name="diagram_error">Das ist hier nicht möglich.</string>
     <!--

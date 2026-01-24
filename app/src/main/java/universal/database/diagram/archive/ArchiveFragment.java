@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -55,6 +56,9 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
         createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
         registerActions(view);
+
+        TextView info = view.findViewById(R.id.textView);
+        info.setText(getString(R.string.diagram_notice2));
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
@@ -134,7 +138,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
                 Welcome.speak(getString(R.string.report_generation));
 
                 Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Welcome.speak(getString(R.string.action_data_warning));
+                Welcome.say(getString(R.string.action_data_warning));
 
                 Intent share = new Intent(getContext(), ArchiveReport.class);
                 share.putExtra("namespace", namespace);
@@ -145,7 +149,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
             case "search":
                 Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Welcome.speak(getString(R.string.action_data_warning));
+                Welcome.say(getString(R.string.action_data_warning));
 
                 Intent search = new Intent(Intent.ACTION_SEND);
                 search.setType("text/html");

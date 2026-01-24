@@ -28,7 +28,7 @@
         <activity android:name=".diagram.archive.ArchiveDiagramActivity" />
 
         <activity android:name=".diagram.archive.ArchiveDiagramEditActivity" />
-        <activity android:name=".diagram.network.NetworkNavigatorActivity" />
+        <activity android:name=".diagram.network.NavigatorActivity" />
         <activity android:name="universal.model.impl.ActivityViewModel" />
 
 

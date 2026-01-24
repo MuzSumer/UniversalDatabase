@@ -53,7 +53,8 @@ public class EditorProperties extends DialogFragment {
     UniversalModel model;
 
 
-    public EditorProperties(Diagram set_diagram, ResponsiveModel set_parent, ArrayList<String> set_types, ArrayList<String> set_states, UniversalModel set_model) {
+    public EditorProperties(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model,
+                            ArrayList<String> set_types, ArrayList<String> set_states) {
         diagram = set_diagram;
         parent = set_parent;
         types = set_types;
