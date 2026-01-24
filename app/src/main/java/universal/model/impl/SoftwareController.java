@@ -114,6 +114,7 @@ public class SoftwareController {
     }
 
 
+    final int BUTTON_SIZE = 102;
     private ImageButton createButton(String action, int res_id) {
         ImageButton b = new ImageButton(context);
         b.setTooltipText(action);
@@ -123,10 +124,10 @@ public class SoftwareController {
         //b.setBackgroundResource(0);
         //b.offsetLeftAndRight(24);
 
-        b.setMinimumWidth(120);
-        b.setMaxWidth(120);
-        b.setMinimumHeight(120);
-        b.setMaxHeight(120);
+        b.setMinimumWidth(BUTTON_SIZE);
+        b.setMaxWidth(BUTTON_SIZE);
+        b.setMinimumHeight(BUTTON_SIZE);
+        b.setMaxHeight(BUTTON_SIZE);
 
         b.setClickable(true);
 

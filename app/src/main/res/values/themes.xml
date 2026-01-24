@@ -23,5 +23,4 @@
 
     <style name="Theme.UniversalDatabase.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
-    <style name="Theme.UniversalDatabase.AppCompat" parent="Theme.AppCompat" />
 </resources>

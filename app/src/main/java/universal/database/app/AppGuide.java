@@ -10,6 +10,7 @@ import android.view.View;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -45,15 +46,6 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
-        View view = sd.creteDiagram();
-
-        RecyclerView diagram = new RecyclerView(getApplicationContext());
-        sd.getContent().addView(diagram);
-
-        createStore(diagram, sd.getScroll());
-
-       // setContentView(R.layout.system_guide);
 
 
         ActionBar actionBar = getSupportActionBar();
@@ -64,8 +56,11 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
         }
 
-
+        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
         setContentView(view);
+
+        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+
 
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -73,10 +68,9 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             return insets;
         });
 
-        String i = getString(R.string.diagram_notice2);
-        sd.getInfo().setText(i);
 
-        sd.getControl().control().setVisibility(View.GONE);
+        ConstraintLayout control = findViewById(R.id.control);
+        control.setVisibility(View.GONE);
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
         expo().getDiagram().setLayoutManager(manager);
