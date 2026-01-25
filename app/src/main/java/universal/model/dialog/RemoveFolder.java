@@ -62,7 +62,7 @@ public class RemoveFolder extends DialogFragment {
         }
 
 
-        SpinnerAdapter adapter = new ArrayAdapter<>(diagram.getContext(), R.layout.um_view_quick_edit, subjects);
+        SpinnerAdapter adapter = new ArrayAdapter<>(diagram.getContext(), R.layout.um_quick_edit, subjects);
         spinner.setAdapter(adapter);
 
 

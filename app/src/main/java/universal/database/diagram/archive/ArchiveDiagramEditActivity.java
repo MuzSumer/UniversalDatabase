@@ -701,7 +701,7 @@ public class ArchiveDiagramEditActivity extends AppCompatActivity implements Res
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
-            return new ModelViewHolder(LayoutInflater.from(expo().getContext()).inflate(R.layout.um_view_quick_redact, parent, false));
+            return new ModelViewHolder(LayoutInflater.from(expo().getContext()).inflate(R.layout.um_quick_redact, parent, false));
         }
 
 
