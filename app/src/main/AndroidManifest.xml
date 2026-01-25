@@ -21,8 +21,7 @@
         <activity android:name=".app.AppGuide" />
         <activity android:name=".app.AppGuideWithVideo" />
 
-        <activity android:name=".report.PoolReport" />
-        <activity android:name=".report.ArchiveReport" />
+        <activity android:name=".report.SoftwareReport" />
         <activity android:name=".report.NetworkReport" />
 
         <activity android:name=".diagram.archive.ArchiveDiagramActivity" />

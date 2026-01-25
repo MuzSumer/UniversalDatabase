@@ -31,6 +31,7 @@ import java.util.Comparator;
 
 import universal.database.R;
 import universal.database.Welcome;
+import universal.database.report.SoftwareReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
@@ -181,22 +182,18 @@ public class ArchiveDiagramActivity extends AppCompatActivity implements Respons
 
 
             case "share":
-                // sort
+                Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
+                Welcome.speak(getString(R.string.report_generation));
 
-                sortSubject();
+                Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Welcome.say(getString(R.string.action_data_warning));
 
-                    /*
-                    Toast.makeText(getApplicationContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                    speak(getString(R.string.report_generation));
+                Intent share = new Intent(getApplicationContext(), SoftwareReport.class);
+                share.putExtra("namespace", namespace);
+                share.putExtra("folder", folder);
+                share.putExtra("title", "Bestand");
 
-                    Toast.makeText(getApplicationContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                    say(getString(R.string.action_data_warning));
-
-                    Intent intent = new Intent(getApplicationContext(), ArchiveReport.class);
-                    intent.putExtra("namespace", namespace);
-
-                    startActivity(intent);
-                     */
+                startActivity(share);
 
                 break;
 

@@ -1,6 +1,7 @@
 package universal.database.report;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
@@ -15,7 +16,9 @@ import android.webkit.WebView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.MenuCompat;
+import androidx.preference.PreferenceManager;
 
 import universal.database.R;
 import universal.model.impl.DiagramExpose;
@@ -24,17 +27,18 @@ import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
 
+public class SoftwareReport extends AppCompatActivity {
 
-public class ArchiveReport extends Report {
 
+    String namespace;
+    String folder;
 
+    String title;
+
+    Diagram expo;
     WebView web;
 
     boolean directPrint = false;
-
-    String namespace;
-
-    Diagram expo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,18 +48,20 @@ public class ArchiveReport extends Report {
 
 
         namespace = getIntent().getStringExtra("namespace");
+        folder = getIntent().getStringExtra("folder");
+        title = getIntent().getStringExtra("title");
 
         expo = new DiagramExpose(getApplicationContext(), null, null);
 
         Store store = new DiagramStore(expo, namespace);
-        expo.createStore(store, namespace, "");
+        expo.createStore(store, namespace, folder);
 
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
-            actionBar.setTitle("Report");
+            actionBar.setTitle(getString(R.string.action_report));
         }
 
 
@@ -71,14 +77,59 @@ public class ArchiveReport extends Report {
 
 
 
+
+
+
+
+
+    public String createHeader(String title) {
+
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+
+
+        String firstname = preferences.getString("FirstName", "FirstName");
+        String lastname = preferences.getString("LastName", "LastName");
+        String birthdate = preferences.getString("BirthDate", "BirthDate");
+
+
+
+        // >>> header
+        String html = "<head><center>" + "MEDPREP" + "</center></head><body>";
+
+        // >>> subject
+        html += "<br>";
+        html += "<H0 style='color:darkblue'; 'ul'><center><u>" + title + "</u></center></H0>";
+        html += "<br>";
+
+
+        html += "<table width='100%' border='0'>";
+
+
+
+        // *** name, birth ***
+
+
+        html += "<tr>";
+        html += "<th colspan='1' style='text-align:left;font-size:13'>" + firstname + " " + lastname + "</th>";
+        html += "<th colspan='2' style='text-align:right;font-size:13'>" + birthdate + "</th>";
+        html += "</tr>";
+
+
+        return html;
+    }
+
+
+
     /* --------------------------------ExpoDrive-------------------------------- */
+
+
 
     private void createBrowser() {
         String base = "file://" + getFilesDir().getAbsolutePath() + "/";
 
 
-
         String html = ltrPage();
+
 
         web.loadDataWithBaseURL(base, html, "text/html", "UTF-8", null);
 
@@ -86,21 +137,27 @@ public class ArchiveReport extends Report {
     }
 
 
+    public String collectModels(String html) {
 
-    private String ltrPage() {
-
-        // >>> header
-        String html = createHeader("Analyse");
-
-        // >>> model
         for (UniversalModel model : expo.getStore().getModels()) {
 
-            html = append(html, ltrModel(model));
+            boolean qualified = true;
+
+            if (qualified) html = append(html, ltrModel(model));
 
 
         }//next model
 
+        return html;
+    }
 
+    private String ltrPage() {
+
+        // >>> header
+        String html = createHeader(title);
+
+
+        html = collectModels(html);
 
 
         // >>> end
@@ -139,8 +196,7 @@ public class ArchiveReport extends Report {
 
                     html += "<tr>";
                     html += "<th style='text-align:left'>" + model.getTitle() + "</th>";
-                    //html += "<th style='text-align:left'>noch " + restdays + " Tage</th>";
-                    //html += "<th style='text-align:right;font-size:9'>" + model.getDate() + "</th>";
+                    html += "<th style='text-align:right;font-size:9'>" + model.getDate() + "</th>";
                     html += "</tr>";
 
 
@@ -160,38 +216,36 @@ public class ArchiveReport extends Report {
                     //html += "</tr>";
 
 
-                    // *** subject ***
-                    html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left;font-size:19'><br>" + model.getSubject() + " " + model.getContent() + "</th>";
-                    html += "</tr>";
+
 
                     // *** title ***
 
+                    //html += "<tr>";
+                    //html += "<th colspan='2' style='text-align:left;font-size:17;color:darkgreen'><br>" + model.getTitle() + "</th>";
+                    //html += "</tr>";
+
+                    // *** subject ***
                     html += "<tr>";
-                    html += "<th colspan='2' style='text-align:left;font-size:17;color:red'><br>";
-
-                    html += model.getTitle() + "</th>";
+                    html += "<th colspan='2' style='text-align:left;font-size:19'><br>" + model.getSubject() + "</th>";
                     html += "</tr>";
-
-
 
 
 
 
                     // *** content ***
-                    //html += "<tr>";
-                    //html += "<th colspan='2' style='text-align:left'><br><br>" + model.getContent() + "</th>";
-                    //html += "</tr>";
+                    html += "<tr>";
+                    html += "<th colspan='2' style='text-align:left'><br><br>" + model.getContent() + "</th>";
+                    html += "</tr>";
 
                     // *** specs ***
-                    //html += "<tr>";
-                    //html += "<th colspan='2' style='text-align:left'>" + model.getSpecs() + "</th>";
-                    //html += "</tr>";
+                    html += "<tr>";
+                    html += "<th colspan='2' style='text-align:left'>" + model.getSpecs() + "</th>";
+                    html += "</tr>";
 
                     // *** tags ***
-                    //html += "<tr>";
-                    //html += "<th colspan='2' style='text-align:left;color:darkblue'>" + model.getTags() + "</th>";
-                    //html += "</tr>";
+                    html += "<tr>";
+                    html += "<th colspan='2' style='text-align:left;color:darkblue'>" + model.getTags() + "</th>";
+                    html += "</tr>";
 
 
                     html += "</table>";
@@ -201,9 +255,9 @@ public class ArchiveReport extends Report {
 
                 // *** bottom ***
 
-                //html += "<tr>";
-                //html += "<th style='text-align:right;vertical-align:bottom'>" + model.getTags() + "</th>";
-                //html += "</tr>";
+                html += "<tr>";
+                html += "<th style='text-align:right;vertical-align:bottom'>" + model.getTags() + "</th>";
+                html += "</tr>";
 
                 html += "</table>";
             }// inner table
@@ -228,46 +282,10 @@ public class ArchiveReport extends Report {
 
 
 
-
     private String append(String source, String text) {
 
-        return source + text;
+        return source.concat(text);
     }
-
-
-    private void createPrintJob() {
-
-        // Get a PrintManager instance
-        PrintManager printManager = (PrintManager) this.getSystemService(Context.PRINT_SERVICE);
-
-
-        String jobName = "Analyse";
-
-        PrintDocumentAdapter printAdapter = web.createPrintDocumentAdapter(jobName);
-        PrintJob printJob = printManager.print(jobName, printAdapter, new PrintAttributes.Builder().build());
-
-        if (printJob.isBlocked() || printJob.isFailed()) {
-            Toast.makeText(this, "error", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    class ExposePrinter extends PrintDocumentAdapter {
-
-        @Override
-        public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes, CancellationSignal cancellationSignal, LayoutResultCallback callback, Bundle extras) {
-        }
-
-        @Override
-        public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancellationSignal, WriteResultCallback callback) {
-        }
-
-        @Override
-        public void onFinish() {
-            finish();
-        }
-
-    }
-
 
 
 
@@ -316,4 +334,43 @@ public class ArchiveReport extends Report {
 
         return super.onOptionsItemSelected(item);
     }//menu
+
+
+
+
+
+
+    private void createPrintJob() {
+
+        // Get a PrintManager instance
+        PrintManager printManager = (PrintManager) this.getSystemService(Context.PRINT_SERVICE);
+
+
+        String jobName = title;
+
+        PrintDocumentAdapter printAdapter = web.createPrintDocumentAdapter(jobName);
+        PrintJob printJob = printManager.print(jobName, printAdapter, new PrintAttributes.Builder().build());
+
+        if (printJob.isBlocked() || printJob.isFailed()) {
+            Toast.makeText(this, "printer error", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    class ExposePrinter extends PrintDocumentAdapter {
+
+        @Override
+        public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes, CancellationSignal cancellationSignal, LayoutResultCallback callback, Bundle extras) {
+        }
+
+        @Override
+        public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancellationSignal, WriteResultCallback callback) {
+        }
+
+        @Override
+        public void onFinish() {
+            finish();
+        }
+
+    }
+
 }

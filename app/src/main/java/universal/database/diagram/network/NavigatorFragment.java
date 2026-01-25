@@ -28,7 +28,7 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.report.ArchiveReport;
+import universal.database.report.SoftwareReport;
 import universal.model.DiagramUtil;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
@@ -271,10 +271,13 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
                 Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                 Welcome.say(getString(R.string.action_data_warning));
 
-                Intent share = new Intent(getContext(), ArchiveReport.class);
+                Intent share = new Intent(getContext(), SoftwareReport.class);
                 share.putExtra("namespace", namespace);
+                share.putExtra("folder", "");
+                share.putExtra("title", "Netzerk");
 
-                getContext().startActivity(share);
+
+                startActivity(share);
 
                 break;
 

@@ -18,9 +18,9 @@ import java.util.Random;
 
 import universal.database.R;
 import universal.model.impl.ActivityBrowser;
+import universal.model.impl.ActivityViewModel;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.impl.ActivityViewModel;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
