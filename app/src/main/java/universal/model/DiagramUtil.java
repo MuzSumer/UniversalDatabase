@@ -1,9 +1,13 @@
 package universal.model;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.StrictMode;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,8 +21,8 @@ import java.text.DecimalFormat;
 import java.util.Random;
 
 import universal.database.R;
-import universal.model.impl.ActivityBrowser;
-import universal.model.impl.ActivityViewModel;
+import universal.model.components.UMActivityBrowser;
+import universal.model.components.UMActivityViewModel;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
@@ -28,6 +32,55 @@ import universal.model.meta.UniversalModel;
 public final class DiagramUtil {
 
     private DiagramUtil() {}
+
+
+    public static void loadSymbol(Context context, ImageView image, String name) {
+
+        int s = Integer.parseInt(name);
+
+        if (s < 0) name = Integer.toString(1000);
+        if (s > 1000) name = Integer.toString(1000);
+
+        String ii = name;
+        while (ii.length() < 4) {
+            ii = "0".concat(ii);
+        }
+
+        try {
+            int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
+            if (image_id != 0) {
+
+                image.setImageResource(image_id);
+            }
+        } catch (Exception e) {}
+
+    }
+
+    public static void loadScaledSymbol(Context context, ImageView image, String name, int w, int h) {
+
+        int s = Integer.parseInt(name);
+
+        if (s < 0) name = Integer.toString(1000);
+        if (s > 1000) name = Integer.toString(1000);
+
+        String ii = name;
+        while (ii.length() < 4) {
+            ii = "0".concat(ii);
+        }
+
+        try {
+            int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
+            if (image_id != 0) {
+                Drawable drawable = context.getResources().getDrawable(image_id, context.getTheme());
+                Bitmap bitmap = ((BitmapDrawable)drawable).getBitmap();
+                Bitmap scaled = Bitmap.createScaledBitmap(bitmap, w, h, false);
+
+                image.setImageBitmap(scaled);
+            }
+        } catch (Exception e) {}
+
+    }
+
 
 
 
@@ -221,7 +274,7 @@ public final class DiagramUtil {
 
 
         if (content.isEmpty()) {
-            Intent intent = new Intent(activity, ActivityViewModel.class);
+            Intent intent = new Intent(activity, UMActivityViewModel.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("namespace", namespace);
             intent.putExtra("folder", folder);
@@ -236,7 +289,7 @@ public final class DiagramUtil {
         if (DiagramUtil.isRemote(content)) {
             Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(activity, ActivityBrowser.class);
+            Intent intent = new Intent(activity, UMActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", content);
 
@@ -250,7 +303,7 @@ public final class DiagramUtil {
 
             Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(activity, ActivityBrowser.class);
+            Intent intent = new Intent(activity, UMActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
 

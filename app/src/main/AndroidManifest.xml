@@ -15,23 +15,23 @@
         android:theme="@style/Theme.UniversalDatabase"
         tools:targetApi="31">
 
-        <activity android:name=".app.AppSettings" />
-        <activity android:name=".app.AppBackup" />
-        <activity android:name=".app.AppAbout" />
-        <activity android:name=".app.AppGuide" />
-        <activity android:name=".app.AppGuideWithVideo" />
+        <activity android:name=".AppSettings" />
+        <activity android:name=".AppBackup" />
+        <activity android:name=".AppAbout" />
+        <activity android:name=".AppGuide" />
+        <activity android:name=".AppGuideWithVideo" />
 
-        <activity android:name=".report.SoftwareReport" />
-        <activity android:name=".report.NetworkReport" />
+        <activity android:name="universal.model.components.UMReport" />
+        <activity android:name=".diagram.NetworkReport" />
 
-        <activity android:name=".diagram.archive.ArchiveDiagramActivity" />
+        <activity android:name="universal.model.components.UMArchiveActivity" />
 
-        <activity android:name=".diagram.archive.ArchiveDiagramEditActivity" />
-        <activity android:name=".diagram.network.NavigatorActivity" />
-        <activity android:name="universal.model.impl.ActivityViewModel" />
+        <activity android:name="universal.model.components.UMArchiveditActivity" />
+        <activity android:name="universal.model.components.UMNavigatorActivity" />
+        <activity android:name="universal.model.components.UMActivityViewModel" />
 
 
-        <activity android:name="universal.model.impl.ActivityBrowser" />
+        <activity android:name="universal.model.components.UMActivityBrowser" />
 
 
         <activity

@@ -9,7 +9,6 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.media.ThumbnailUtils;
 import android.os.AsyncTask;
 import android.os.Environment;
@@ -44,6 +43,7 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 
+import universal.model.DiagramUtil;
 import universal.model.meta.Diagram;
 import universal.model.meta.Store;
 import universal.model.meta.UniversalModel;
@@ -379,7 +379,6 @@ public class DiagramStore extends XMLStore implements Store {
 
 
 
-
     public void loadViewImage(ImageView view, String url) {
         loadViewImage(view, url, -1, -1);
     }
@@ -402,25 +401,7 @@ public class DiagramStore extends XMLStore implements Store {
             return;
         }
 
-        String ii = name;
-        while (ii.length() < 4) {
-            ii = concat0(ii);
-        }
-
-        try {
-            //int image_id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
-            int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
-            if (image_id != 0) {
-                //Drawable d = r.getDrawable(id);
-                //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
-                //image.setImageDrawable(d);
-
-                image.setImageResource(image_id);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
+        DiagramUtil.loadSymbol(context, image, name);
     }
 
     public void loadScaledImage(Context context, ImageView image, String name, int w, int h) {
@@ -430,33 +411,9 @@ public class DiagramStore extends XMLStore implements Store {
             return;
         }
 
-        String ii = name;
-        while (ii.length() < 4) {
-            ii = concat0(ii);
-        }
 
-        try {
-            //int image_id = context.getResources().getIdentifier("actn" + ii, "drawable", context.getPackageName());
-            int image_id = context.getResources().getIdentifier("i" + ii, "drawable", context.getPackageName());
-            if (image_id != 0) {
-                //Drawable d = r.getDrawable(id);
-                //Drawable d = AppCompatResources.getDrawable(diagram.getContext(), id);
-                //image.setImageDrawable(d);
 
-                Drawable drawable = context.getResources().getDrawable(image_id, context.getTheme());
-                Bitmap bitmap = ((BitmapDrawable)drawable).getBitmap();
-
-                //image.setImageResource(image_resource);
-                //image.setImageDrawable(drawable);
-
-                Bitmap scaled = Bitmap.createScaledBitmap(bitmap, w, h, false);
-
-                image.setImageBitmap(scaled);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
+        DiagramUtil.loadScaledSymbol(context, image, name, 80, 80);
     }
 
     /* --------------------------------windvolt-------------------------------- */

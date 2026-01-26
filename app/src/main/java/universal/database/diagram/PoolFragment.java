@@ -23,10 +23,10 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.database.report.SoftwareReport;
 import universal.model.DiagramUtil;
-import universal.model.dialog.EditorProperties;
-import universal.model.dialog.RemoveMany;
+import universal.model.components.UMReport;
+import universal.model.dialog.UMEditorProperties;
+import universal.model.dialog.UMRemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
 import universal.model.meta.Diagram;
@@ -49,6 +49,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
 
+
     public void submitModel(UniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
@@ -66,7 +67,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        //Tab0PoolBinding binding = Tab0PoolBinding.inflate(inflater, container, false);
+
 
         View view = inflater.inflate(R.layout.um_diagram, container, false);
 
@@ -93,6 +94,8 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         expo = new DiagramExpose(getContext(), diagram, scroll);
 
         Store store = new DiagramStore(expo(), namespace);
+        //store.setSymbols(new Symbols1000());
+
         expo().createStore(store, namespace, folder);
 
 
@@ -143,14 +146,14 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
                 ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                EditorProperties properties = new EditorProperties(expo(), PoolFragment.this, model,
+                UMEditorProperties properties = new UMEditorProperties(expo(), PoolFragment.this, model,
                         types, states);
                 properties.show(getChildFragmentManager(), "");
 
                 break;
 
                 case "remove":
-                    RemoveMany remove = new RemoveMany(expo());
+                    UMRemoveMany remove = new UMRemoveMany(expo());
                     remove.show(getChildFragmentManager(), "remove");
 
                     break;
@@ -162,7 +165,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
                     Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                     Welcome.say(getString(R.string.action_data_warning));
 
-                    Intent share = new Intent(getContext(), SoftwareReport.class);
+                    Intent share = new Intent(getContext(), UMReport.class);
                     share.putExtra("namespace", namespace);
                     share.putExtra("folder", "");
                     share.putExtra("title", "Bestand");
@@ -255,7 +258,9 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
-        expo().getStore().loadLocalImage(getContext(), mv.getImage(), model.getSymbol());
+
+        DiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
+
 
         UniversalModel focused = expo().getSelectedModel();
 
@@ -342,7 +347,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), PoolFragment.this, model,
+            UMEditorProperties editor = new UMEditorProperties(expo(), PoolFragment.this, model,
                     types, states);
             editor.show(getChildFragmentManager(), "");
         }

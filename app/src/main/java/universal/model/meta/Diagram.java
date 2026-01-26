@@ -20,19 +20,16 @@ public interface Diagram {
 
     /**
      * create the store
-     * you have to implement this method
-     *
-     * sample:
+     * you have to implement this method sample:
      * public void createStore() {
      *     String namespace = "temp.xml";
-     *
      *     setStore(new DiagramStore(namespace);
      *     getStore().loadLocalModel(getContext());
-     *
      *     setFocus(null, false);
      * }
      */
     boolean createStore(Store store, String namespace, String folder);
+
 
 
 
