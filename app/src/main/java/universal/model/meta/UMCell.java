@@ -20,7 +20,7 @@ public interface UMCell {
      * cell model
      * @return @NonNull model
      */
-    UniversalModel getModel();
+    UMUniversalModel getModel();
 
     ImageView getNavigator();
     void setSpace(int value);

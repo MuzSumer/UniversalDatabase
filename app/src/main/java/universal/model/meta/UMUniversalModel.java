@@ -1,14 +1,6 @@
-/*
-    This file is part of windvolt.
-
-    created 2020 by Max Sumer
-*/
 package universal.model.meta;
 
-/**
- * UniverdalModel describes any kind of ogject
- */
-public interface UniversalModel {
+public interface UMUniversalModel {
 
     final String N_ID = "id";
     final String N_TYPE = "type";

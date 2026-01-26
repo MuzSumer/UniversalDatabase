@@ -32,7 +32,7 @@ import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 /**
  * PoolFragment shows the model pool diagram
@@ -50,12 +50,12 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
 
 
 
-    public void submitModel(UniversalModel model) {
+    public void submitModel(UMUniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
     }
 
-    public void submitNewModel(UniversalModel model) {
+    public void submitNewModel(UMUniversalModel model) {
         expo().getStore().addModel(model);
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
@@ -101,7 +101,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
             for (int p=0; p<4; p++) {
                 String ps = Integer.toString(p+1);
 
-                UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
+                UMUniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
                 model.setSymbol(UMDiagramUtil.randomSymbol());
             }
         }
@@ -115,7 +115,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
 
         String body = "<username>\n\n";
 
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UMUniversalModel model : expo().getStore().getModels()) {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -132,7 +132,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
 
         switch (action) {
             case "add":
-                UniversalModel model = null;
+                UMUniversalModel model = null;
 
                 Resources res = getContext().getResources();
 
@@ -211,9 +211,9 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
 
 
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
 
-        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UMUniversalModelViewHolder mv = (UMDiagramExpose.UMUniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -260,7 +260,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
         UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
 
-        UniversalModel focused = expo().getSelectedModel();
+        UMUniversalModel focused = expo().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
         if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
@@ -301,7 +301,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean focused = id.equals(expo().getSelected());
 
@@ -315,10 +315,10 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
 
-            UniversalModel focused = expo().getSelectedModel();
+            UMUniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
@@ -355,7 +355,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             if (!expo().getSelected().equals(id)) {
 
@@ -398,7 +398,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
-        UniversalModel source = expo().getStore().findModel(expo().getSelected());
+        UMUniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
             Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
@@ -413,7 +413,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UniversalModel older = expo().getStore().getModelAt(p1);
+            UMUniversalModel older = expo().getStore().getModelAt(p1);
             expo().getStore().swapModel(source, older);
             expo().setSelected(older.getId());
 
@@ -429,7 +429,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
             if (p1 > expo().getStore().size() - 1) { return false; }
 
 
-            UniversalModel younger = expo().getStore().getModelAt(p1);
+            UMUniversalModel younger = expo().getStore().getModelAt(p1);
             expo().getStore().swapModel(source, younger);
             expo().setSelected(younger.getId());
 
@@ -446,7 +446,7 @@ public class PoolFragment extends Fragment implements UMResponsiveModel {
         int found = -1;
 
         int p = 0;
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UMUniversalModel model : expo().getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first

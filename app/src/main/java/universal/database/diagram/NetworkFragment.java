@@ -34,7 +34,7 @@ import universal.model.meta.UMCell;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 /**
  * NetworkDiagram is a cell oriented view of the model
@@ -99,7 +99,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
         // repair navigation
         if (expo().getStore().size() < 1) {
-            UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
+            UMUniversalModel root = expo().getStore().createDefaultModel("root", "Root");
             root.setSymbol(UMDiagramUtil.randomSymbol());
 
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
@@ -112,10 +112,10 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         switch (action) {
 
             case "add":
-                UniversalModel selected = expo().getSelectedModel();
+                UMUniversalModel selected = expo().getSelectedModel();
                 if (selected == null) return;
 
-                UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
+                UMUniversalModel model = expo().getStore().createDefaultModel("node", "Node");
 
                 model.setSymbol(UMDiagramUtil.randomSymbol());
 
@@ -137,7 +137,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
                 break;
 
             case "remove":
-                UniversalModel remove = expo().getSelectedModel();
+                UMUniversalModel remove = expo().getSelectedModel();
                 if (remove == null) return;
 
                 UMCell cell = findCell(remove);
@@ -238,7 +238,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
             String root_id = expo().getStore().getRootId();
 
-            UniversalModel root = expo().getStore().findModel(root_id);
+            UMUniversalModel root = expo().getStore().findModel(root_id);
             if (root != null) {
 
                 UMCell root_cell = findCell(root);
@@ -254,7 +254,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
         expo().setSelected(id);
 
-        UniversalModel model = expo().getStore().findModel(id);
+        UMUniversalModel model = expo().getStore().findModel(id);
         if (model == null) return;
 
         UMCell cell = findCell(model);
@@ -282,7 +282,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
             UMCell cell = (UMCellNetwork) network.getChildAt(p);
             cell.redraw();
 
-            UniversalModel model = cell.getModel();
+            UMUniversalModel model = cell.getModel();
             String id = model.getId();
 
 
@@ -314,14 +314,14 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
         }//next
     }
-    public void submitModel(UniversalModel model) {
+    public void submitModel(UMUniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         //expo().redraw(true);
 
         redrawCells();
     }
 
-    public void submitNewModel(UniversalModel model) {
+    public void submitNewModel(UMUniversalModel model) {
         expo().getStore().addModel(model);
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         //expo().redraw(true);
@@ -330,7 +330,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
     }
 
     @Override
-    public void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder mv, UMUniversalModel model) {
 
     }
 
@@ -357,7 +357,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
     }
 
-    private void expandTargets(UniversalModel source) {
+    private void expandTargets(UMUniversalModel source) {
 
         collapseSiblings(source);
 
@@ -366,7 +366,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UniversalModel target = expo().getStore().findModel(target_id);
+                UMUniversalModel target = expo().getStore().findModel(target_id);
 
                 if (target != null) {
                     UMCell tcell = findCell(target);
@@ -383,34 +383,34 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
     }
 
 
-    private void collapseElder(UniversalModel younger) {
+    private void collapseElder(UMUniversalModel younger) {
         if (younger == null) return;
 
-        UniversalModel elder = expo().getStore().getElderSibling(younger);
+        UMUniversalModel elder = expo().getStore().getElderSibling(younger);
         if (elder != null) collapseElder(elder);
 
         collapseTargets(younger, null);
 
     }
 
-    private void collapseYounger(UniversalModel elder) {
+    private void collapseYounger(UMUniversalModel elder) {
         if (elder == null) return;
 
-        UniversalModel younger = expo().getStore().getYoungerSibling(elder);
+        UMUniversalModel younger = expo().getStore().getYoungerSibling(elder);
         if (younger != null) collapseYounger(younger);
 
         collapseTargets(elder, null);
 
     }
-    private void collapseSiblings(UniversalModel source) {
-        UniversalModel parent = expo().getStore().findSource(source.getId());
+    private void collapseSiblings(UMUniversalModel source) {
+        UMUniversalModel parent = expo().getStore().findSource(source.getId());
         if (parent == null) return;
 
 
-        UniversalModel elder = expo().getStore().getElderSibling(source);
+        UMUniversalModel elder = expo().getStore().getElderSibling(source);
         collapseElder(elder);
 
-        UniversalModel younger = expo().getStore().getYoungerSibling(source);
+        UMUniversalModel younger = expo().getStore().getYoungerSibling(source);
         collapseYounger(younger);
 
 
@@ -423,7 +423,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
                 if (!target_id.equals(source.getId())) {
-                    UniversalModel target = expo().getStore().findModel(target_id);
+                    UMUniversalModel target = expo().getStore().findModel(target_id);
 
                     if (target != null) {
                         collapseTargets(target, null);
@@ -434,13 +434,13 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
          */
     }
 
-    private void collapseTargets(UniversalModel source, String exception) {
+    private void collapseTargets(UMUniversalModel source, String exception) {
         String targets = source.getTargets();
         String[] list = targets.split(",");
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UniversalModel target = expo().getStore().findModel(target_id);
+                UMUniversalModel target = expo().getStore().findModel(target_id);
 
                 if (target != null) {
 
@@ -463,7 +463,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    public UMCell addCell(UniversalModel model) {
+    public UMCell addCell(UMUniversalModel model) {
         UMCell cell = new UMCellNetwork(expo(), model, 64, 64);
         network.addView(cell.getView());
 
@@ -480,7 +480,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         return cell;
     }
 
-    public UMCell findCell(UniversalModel model) {
+    public UMCell findCell(UMUniversalModel model) {
         UMCell found = null;
 
         String id = model.getId();
@@ -505,7 +505,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         return found;
     }
 
-    public void removeCell(UniversalModel model) {
+    public void removeCell(UMUniversalModel model) {
         UMCell cell = findCell(model);
 
         if (cell != null) {
@@ -525,7 +525,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean isFocused = id.equals(expo().getSelected());
 
@@ -543,7 +543,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View view) {
             String id = view.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             Welcome.speak(model.getSubject());
 
@@ -574,7 +574,7 @@ public class NetworkFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View view) {
             String id = view.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
 
             boolean isFocused = id.equals(expo().getSelected());

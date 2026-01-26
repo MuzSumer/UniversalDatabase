@@ -27,7 +27,7 @@ import universal.model.impl.UMDiagramExpose;
 import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 public final class UMDiagramUtil {
 
@@ -294,7 +294,7 @@ public final class UMDiagramUtil {
 
         diagram.createStore(UMStore, namespace, folder);
 
-        UniversalModel model = diagram.getStore().findModel(id);
+        UMUniversalModel model = diagram.getStore().findModel(id);
         if (model == null) return;
 
 

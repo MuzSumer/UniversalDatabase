@@ -26,7 +26,7 @@ import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
@@ -95,7 +95,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
 
 
     private void addGuideTopic(String title, String subject, String content) {
-        UniversalModel model = expo().getStore().createDefaultModel(title, subject);
+        UMUniversalModel model = expo().getStore().createDefaultModel(title, subject);
         model.setSymbol("");
         model.setContent(content);
     }
@@ -159,16 +159,16 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
 
 
     @Override
-    public void submitModel(UniversalModel model) {
+    public void submitModel(UMUniversalModel model) {
 
     }
 
     @Override
-    public void submitNewModel(UniversalModel model) {
+    public void submitNewModel(UMUniversalModel model) {
 
     }
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -181,7 +181,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
          */
 
-        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UMUniversalModelViewHolder mv = (UMDiagramExpose.UMUniversalModelViewHolder) set_mv;
 
 
 
@@ -217,7 +217,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean focused = id.equals(expo().getSelected());
             expo().setFocus(id, false);
@@ -233,12 +233,12 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
 
 
 
-            UniversalModel focused = expo().getSelectedModel();
+            UMUniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
@@ -276,7 +276,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean isFocus = id.equals(expo().getSelected());
 

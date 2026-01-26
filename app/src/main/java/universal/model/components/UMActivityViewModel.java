@@ -15,7 +15,7 @@ import universal.model.impl.UMDiagramExpose;
 import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 /**
  * shows the model
@@ -31,7 +31,7 @@ public class UMActivityViewModel extends AppCompatActivity {
     String namespace;
     String folder;
 
-    UniversalModel model;
+    UMUniversalModel model;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

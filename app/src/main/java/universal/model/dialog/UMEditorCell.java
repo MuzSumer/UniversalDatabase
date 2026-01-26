@@ -20,7 +20,7 @@ import universal.model.UMDiagramUtil;
 import universal.model.impl.UMDiagramModel;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 public class UMEditorCell extends DialogFragment {
 
@@ -28,8 +28,8 @@ public class UMEditorCell extends DialogFragment {
     UMDiagram diagram;
     UMResponsiveModel parent;
 
-    UniversalModel model;
-    public UMEditorCell(UMDiagram set_diagram, UMResponsiveModel set_parent, UniversalModel set_model) {
+    UMUniversalModel model;
+    public UMEditorCell(UMDiagram set_diagram, UMResponsiveModel set_parent, UMUniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;

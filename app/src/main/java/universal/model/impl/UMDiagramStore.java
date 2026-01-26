@@ -46,7 +46,7 @@ import javax.xml.transform.stream.StreamResult;
 import universal.model.UMDiagramUtil;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class UMDiagramStore extends UMXMLStore implements UMStore {
@@ -489,33 +489,33 @@ public class UMDiagramStore extends UMXMLStore implements UMStore {
 
                 String id;
 
-                Attr node_id = e.getAttributeNode(UniversalModel.N_ID);
+                Attr node_id = e.getAttributeNode(UMUniversalModel.N_ID);
                 if (node_id != null) {
                     id = node_id.getNodeValue();
                 } else {
                     id = readItem(e,"id");
                 }
 
-                String type = readItem(e, UniversalModel.N_TYPE);
-                String date = readItem(e, UniversalModel.N_DATE);
-                String state = readItem(e,UniversalModel.N_STATE);
-                String symbol = readItem(e, UniversalModel.N_SYMBOL);
+                String type = readItem(e, UMUniversalModel.N_TYPE);
+                String date = readItem(e, UMUniversalModel.N_DATE);
+                String state = readItem(e,UMUniversalModel.N_STATE);
+                String symbol = readItem(e, UMUniversalModel.N_SYMBOL);
 
-                String title = readItem(e, UniversalModel.N_TITLE);
-                String subject = readItem(e, UniversalModel.N_SUBJECT);
+                String title = readItem(e, UMUniversalModel.N_TITLE);
+                String subject = readItem(e, UMUniversalModel.N_SUBJECT);
 
-                String content = readItem(e, UniversalModel.N_CONTENT);
-                String targets = readItem(e, UniversalModel.N_TARGETS);
-                String tags = readItem(e, UniversalModel.N_TAGS);
+                String content = readItem(e, UMUniversalModel.N_CONTENT);
+                String targets = readItem(e, UMUniversalModel.N_TARGETS);
+                String tags = readItem(e, UMUniversalModel.N_TAGS);
 
-                String specs = readItem(e, UniversalModel.N_SPECS);
+                String specs = readItem(e, UMUniversalModel.N_SPECS);
 
-                String location = readItem(e, UniversalModel.N_LOCATION);
-                String coordinates = readItem(e, UniversalModel.N_COORDINATES);
+                String location = readItem(e, UMUniversalModel.N_LOCATION);
+                String coordinates = readItem(e, UMUniversalModel.N_COORDINATES);
 
 
 
-                UniversalModel model = new UMDiagramModel();
+                UMUniversalModel model = new UMDiagramModel();
 
                 model.setId(id);
                 model.setType(type);
@@ -587,28 +587,28 @@ public class UMDiagramStore extends UMXMLStore implements UMStore {
 
 
 
-            for (UniversalModel model : getModels()) {
+            for (UMUniversalModel model : getModels()) {
 
                 // create model
                 Element node = build.createElement("model");
-                node.setAttribute(UniversalModel.N_ID, model.getId());
+                node.setAttribute(UMUniversalModel.N_ID, model.getId());
 
                 diagram.appendChild(node);
 
                 //addElement(m,"id", model.getId());
-                writeItem(node, UniversalModel.N_TYPE, model.getType());
-                writeItem(node, UniversalModel.N_DATE, model.getDate());
-                writeItem(node, UniversalModel.N_STATE, model.getState());
-                writeItem(node, UniversalModel.N_SYMBOL, model.getSymbol());
-                writeItem(node, UniversalModel.N_TITLE, model.getTitle());
-                writeItem(node, UniversalModel.N_SUBJECT, model.getSubject());
-                writeItem(node, UniversalModel.N_CONTENT, model.getContent());
-                writeItem(node, UniversalModel.N_TARGETS, model.getTargets());
-                writeItem(node, UniversalModel.N_TAGS, model.getTags());
+                writeItem(node, UMUniversalModel.N_TYPE, model.getType());
+                writeItem(node, UMUniversalModel.N_DATE, model.getDate());
+                writeItem(node, UMUniversalModel.N_STATE, model.getState());
+                writeItem(node, UMUniversalModel.N_SYMBOL, model.getSymbol());
+                writeItem(node, UMUniversalModel.N_TITLE, model.getTitle());
+                writeItem(node, UMUniversalModel.N_SUBJECT, model.getSubject());
+                writeItem(node, UMUniversalModel.N_CONTENT, model.getContent());
+                writeItem(node, UMUniversalModel.N_TARGETS, model.getTargets());
+                writeItem(node, UMUniversalModel.N_TAGS, model.getTags());
 
-                writeItem(node, UniversalModel.N_SPECS, model.getSpecs());
-                writeItem(node, UniversalModel.N_LOCATION, model.getLocation());
-                writeItem(node, UniversalModel.N_COORDINATES, model.getCoordinates());
+                writeItem(node, UMUniversalModel.N_SPECS, model.getSpecs());
+                writeItem(node, UMUniversalModel.N_LOCATION, model.getLocation());
+                writeItem(node, UMUniversalModel.N_COORDINATES, model.getCoordinates());
             }
 
             return build;

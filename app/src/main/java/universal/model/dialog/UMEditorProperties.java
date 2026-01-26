@@ -41,7 +41,7 @@ import universal.model.UMDiagramUtil;
 import universal.model.impl.UMDiagramModel;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class UMEditorProperties extends DialogFragment {
@@ -50,10 +50,10 @@ public class UMEditorProperties extends DialogFragment {
 
     UMResponsiveModel parent;
 
-    UniversalModel model;
+    UMUniversalModel model;
 
 
-    public UMEditorProperties(UMDiagram set_diagram, UMResponsiveModel set_parent, UniversalModel set_model,
+    public UMEditorProperties(UMDiagram set_diagram, UMResponsiveModel set_parent, UMUniversalModel set_model,
                               ArrayList<String> set_types, ArrayList<String> set_states) {
         diagram = set_diagram;
         parent = set_parent;
@@ -295,7 +295,7 @@ public class UMEditorProperties extends DialogFragment {
                 //diagram.getStore().addModel(model);
                 parent.submitNewModel(model);
 
-                UniversalModel source = diagram.getSelectedModel();
+                UMUniversalModel source = diagram.getSelectedModel();
                 if (source != null) {
                     //diagram.getStore().makeTarget(source, model);
                 }

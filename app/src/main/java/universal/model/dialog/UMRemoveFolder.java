@@ -21,7 +21,7 @@ import java.util.ArrayList;
 
 import universal.database.R;
 import universal.model.meta.UMDiagram;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class UMRemoveFolder extends DialogFragment {
@@ -51,7 +51,7 @@ public class UMRemoveFolder extends DialogFragment {
         ArrayList<String> subjects = new ArrayList<>();
 
         // add all store subjects
-        for (UniversalModel model:diagram.getStore().getModels()) {
+        for (UMUniversalModel model:diagram.getStore().getModels()) {
 
 
             String s = model.getSubject();
@@ -79,7 +79,7 @@ public class UMRemoveFolder extends DialogFragment {
             int index = spinner.getSelectedItemPosition();
             if (index < 0) return;
 
-            UniversalModel model = diagram.getStore().getModelAt(index);
+            UMUniversalModel model = diagram.getStore().getModelAt(index);
             String folder = model.getTargets();
 
 

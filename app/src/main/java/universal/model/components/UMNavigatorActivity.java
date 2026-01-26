@@ -35,7 +35,7 @@ import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 /**
  * NetworkNavigator shows e sectioned list of models
@@ -57,11 +57,11 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
 
 
-    public void submitModel(UniversalModel model) {
+    public void submitModel(UMUniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
 
-        UniversalModel master = master().getStore().findModel(model.getId());
+        UMUniversalModel master = master().getStore().findModel(model.getId());
 
         if (master != null) {
             expo().getStore().copyModel(model, master);
@@ -69,15 +69,15 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         }
     }
 
-    public void submitNewModel(UniversalModel model) {
+    public void submitNewModel(UMUniversalModel model) {
 
-        UniversalModel home = null;
+        UMUniversalModel home = null;
 
         model.setId(master().getStore().getNewId());
         expo().getStore().addModel(model);
 
 
-        UniversalModel source = expo().getSelectedModel();
+        UMUniversalModel source = expo().getSelectedModel();
         if (source != null) {
 
             // the source diagram parent
@@ -91,7 +91,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         }
 
         // create a new model for the source diagram
-        UniversalModel master = new UMDiagramModel();
+        UMUniversalModel master = new UMDiagramModel();
         master.setId(model.getId());
 
         // copy the new model
@@ -182,7 +182,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         expo().createStore(UMStore, ns, "");
 
         if (expo().getStore().size() < 0) {
-            UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
+            UMUniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             model.setSymbol("1");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
@@ -195,8 +195,8 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         UMStore = new UMDiagramStore(master(), namespace);
         master().createStore(UMStore, namespace, folder);
 
-        UniversalModel model = master().getRootModel();
-        UniversalModel m = expo().getStore().createDefaultModel("", "");
+        UMUniversalModel model = master().getRootModel();
+        UMUniversalModel m = expo().getStore().createDefaultModel("", "");
 
         expo().getStore().copyModel(model, m);
         m.setId(model.getId());
@@ -213,7 +213,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         switch (action) {
 
             case "add":
-                UniversalModel model = new UMDiagramModel();
+                UMUniversalModel model = new UMDiagramModel();
 
                 model.setTitle("title");
                 model.setSubject("subject");
@@ -243,7 +243,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
                     dialog.dismiss();
 
-                    UniversalModel selected = expo().getSelectedModel();
+                    UMUniversalModel selected = expo().getSelectedModel();
                     if (selected == null) return;
 
                     expo().removeTree(selected);
@@ -364,7 +364,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
         String body = "<username>\n\n";
 
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UMUniversalModel model : expo().getStore().getModels()) {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -378,13 +378,13 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
 
 
-    private void showTargets(UniversalModel model) {
+    private void showTargets(UMUniversalModel model) {
 
         int position = 0;
 
         // find position
         int i = 0;
-        for (UniversalModel im : expo().getStore().getModels()) {
+        for (UMUniversalModel im : expo().getStore().getModels()) {
             if (im.getId().equals(model.getId())) position = i+1;
             i++;
         }
@@ -396,10 +396,10 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UniversalModel master = master().getStore().findModel(target_id);
+                UMUniversalModel master = master().getStore().findModel(target_id);
 
                 if (master != null) {
-                    UniversalModel target = new UMDiagramModel();
+                    UMUniversalModel target = new UMDiagramModel();
 
                     expo().getStore().copyModel(master, target);
                     target.setId(target_id);
@@ -412,7 +412,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
     }
 
-    private void hideTargets(UniversalModel model) {
+    private void hideTargets(UMUniversalModel model) {
         String targets = model.getTargets();
 
         String[] list = targets.split(",");
@@ -421,7 +421,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
             if (!target_id.isEmpty()) {
 
 
-                UniversalModel target = expo().getStore().findModel(target_id);
+                UMUniversalModel target = expo().getStore().findModel(target_id);
                 if (target != null) {
                     hideTargets(target);
 
@@ -445,7 +445,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
     int less = android.R.drawable.arrow_down_float;
 
 
-    private boolean isExpanded(UniversalModel model) {
+    private boolean isExpanded(UMUniversalModel model) {
 
         String targets = model.getTargets();
 
@@ -456,7 +456,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UniversalModel target = expo().getStore().findModel(target_id);
+                UMUniversalModel target = expo().getStore().findModel(target_id);
 
                 if (target == null) expanded = false;
             }//empty
@@ -465,10 +465,10 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         return expanded;
     }
 
-    private int modelLevel(UniversalModel model) {
+    private int modelLevel(UMUniversalModel model) {
         int level = 0;
 
-        UniversalModel source = expo().getStore().findSource(model.getId());
+        UMUniversalModel source = expo().getStore().findSource(model.getId());
 
         while (source != null) {
             level++;
@@ -480,9 +480,9 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
 
 
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
 
-        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UMUniversalModelViewHolder mv = (UMDiagramExpose.UMUniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -556,9 +556,9 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
-            UniversalModel focused = expo().getSelectedModel();
+            UMUniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
@@ -590,7 +590,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean focused = id.equals(expo().getSelected());
 
@@ -607,9 +607,9 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
-            UniversalModel focused = expo().getSelectedModel();
+            UMUniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
@@ -646,7 +646,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements UMResponsi
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean isFocused = id.equals(expo().getSelected());
 

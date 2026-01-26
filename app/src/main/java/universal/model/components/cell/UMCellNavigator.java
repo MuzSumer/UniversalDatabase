@@ -14,7 +14,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import universal.model.meta.UMDiagram;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class UMCellNavigator extends UMAbstractCell {
@@ -30,7 +30,7 @@ public class UMCellNavigator extends UMAbstractCell {
         super(context);
     }
 
-    public UMCellNavigator(UMDiagram diagram, UniversalModel model, int iw, int ih) {
+    public UMCellNavigator(UMDiagram diagram, UMUniversalModel model, int iw, int ih) {
         super(diagram, model, iw, ih);
 
         setOrientation(LinearLayout.HORIZONTAL);

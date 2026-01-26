@@ -17,7 +17,7 @@ import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
 import universal.model.meta.UMDiagram;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class UMRemoveMany extends DialogFragment {
@@ -62,7 +62,7 @@ public class UMRemoveMany extends DialogFragment {
         });
 
 
-        for (UniversalModel model : diagram.getStore().getModels()) {
+        for (UMUniversalModel model : diagram.getStore().getModels()) {
             CheckBox checkbox = new CheckBox(getContext());
             checkbox.setTextColor(Color.LTGRAY);
             checkbox.setContentDescription(model.getId());
@@ -87,7 +87,7 @@ public class UMRemoveMany extends DialogFragment {
 
                 if (checkbox.isChecked()) {
                     String id = checkbox.getContentDescription().toString();
-                    UniversalModel model = diagram.getStore().findModel(id);
+                    UMUniversalModel model = diagram.getStore().findModel(id);
                     String folder = model.getContent();
 
                     diagram.getStore().removeModel(id);
@@ -98,7 +98,7 @@ public class UMRemoveMany extends DialogFragment {
 
             // cleanup
             int p = 100;
-            for (UniversalModel model : diagram.getStore().getModels()) {
+            for (UMUniversalModel model : diagram.getStore().getModels()) {
                 model.setId(Integer.toString(p));
                 p++;
             }
@@ -134,7 +134,7 @@ public class UMRemoveMany extends DialogFragment {
         for (int p=0; p<selection.getChildCount(); p++) {
             CheckBox checkbox = (CheckBox) selection.getChildAt(p);
 
-            UniversalModel model = diagram.getStore().getModelAt(p);
+            UMUniversalModel model = diagram.getStore().getModelAt(p);
 
             String s = "";
 

@@ -3,7 +3,7 @@ package universal.database.diagram;
 import android.os.Bundle;
 
 import universal.model.components.UMReport;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class NetworkReport extends UMReport {
@@ -22,13 +22,13 @@ public class NetworkReport extends UMReport {
     /* --------------------------------ExpoDrive-------------------------------- */
 
 
-    private void findChildren(UniversalModel model, String html) {
+    private void findChildren(UMUniversalModel model, String html) {
         String target = model.getTargets();
         String[] list = target.split(",");
 
         for (String id : list) {
             if (!id.isEmpty()) {
-                UniversalModel t = expo().getStore().findModel(id);
+                UMUniversalModel t = expo().getStore().findModel(id);
                 if (t != null) {
                     html = append(html, ltrModel(t));
 
@@ -44,7 +44,7 @@ public class NetworkReport extends UMReport {
         int size = expo().getStore().size();
 
         if (size > 0) {
-            UniversalModel root = expo().getStore().getModelAt(0);
+            UMUniversalModel root = expo().getStore().getModelAt(0);
 
             if (root != null) {
                 html = append(html, ltrModel(root));

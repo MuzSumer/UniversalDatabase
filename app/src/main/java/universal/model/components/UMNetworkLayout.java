@@ -11,7 +11,7 @@ import android.widget.AbsoluteLayout;
 import universal.model.components.cell.UMAbstractCell;
 import universal.model.meta.UMCell;
 import universal.model.meta.UMDiagram;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 public class UMNetworkLayout extends AbsoluteLayout {
 
@@ -38,7 +38,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
 
     protected void dispatchDraw(Canvas canvas) {
 
-        UniversalModel model = diagram.getRootModel();
+        UMUniversalModel model = diagram.getRootModel();
         if (model != null) {
             UMCell root = findCell(model);
             if (root != null) {
@@ -58,7 +58,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
      * @param model
      * @return
      */
-    private UMCell findCell(UniversalModel model) {
+    private UMCell findCell(UMUniversalModel model) {
         UMCell found = null;
 
         for (int i=0; i<getChildCount(); i++) {
@@ -84,7 +84,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
 
         for (String target_id : targets) {
             if (!target_id.isEmpty()) {
-                UniversalModel model = diagram.getStore().findModel(target_id);
+                UMUniversalModel model = diagram.getStore().findModel(target_id);
 
                 UMCell target = findCell(model);
                 if (target != null) {
@@ -107,7 +107,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
 
     }//dispatchTargets
     private void dispatchSources(Canvas canvas, UMCell target) {
-        UniversalModel source = diagram.getStore().findSource(target.getModel().getId());
+        UMUniversalModel source = diagram.getStore().findSource(target.getModel().getId());
         if (source == null) return;
 
         UMCell cell = diagram.findCell(source);

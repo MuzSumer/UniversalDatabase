@@ -52,7 +52,7 @@ import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 /**
  * UniversalDiagramActivity is launched by another activity or fragment
@@ -142,7 +142,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         expo().createStore(UMStore, namespace, folder);
 
         if (expo().getStore().size() < 0) {
-            UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
+            UMUniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             model.setSymbol("1");
             expo().getStore().saveLocalModel(expo(), expo().getFolder());
         }
@@ -150,12 +150,12 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
 
 
 
-    public void submitModel(UniversalModel model) {
+    public void submitModel(UMUniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
     }
 
-    public void submitNewModel(UniversalModel model) {
+    public void submitNewModel(UMUniversalModel model) {
         expo().getStore().addModel(model);
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
@@ -168,7 +168,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         switch (action) {
 
             case "add":
-                UniversalModel model = null;
+                UMUniversalModel model = null;
 
                 Resources res = getApplicationContext().getResources();
 
@@ -279,7 +279,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
 
         String body = "<username>\n\n";
 
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UMUniversalModel model : expo().getStore().getModels()) {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -311,8 +311,8 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
 
             for (int p=0; p<expo().getStore().size()-1; p++) {
 
-                UniversalModel m0 = expo().getStore().getModelAt(p);
-                UniversalModel m1 = expo().getStore().getModelAt(p+1);
+                UMUniversalModel m0 = expo().getStore().getModelAt(p);
+                UMUniversalModel m1 = expo().getStore().getModelAt(p+1);
 
                 String s0 = expo().getStore().getModelAt(p).getSubject().toUpperCase();
                 String s1 = expo().getStore().getModelAt(p+1).getSubject().toUpperCase();
@@ -334,7 +334,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
 
         // rebuid index
         int i = 100;
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UMUniversalModel model : expo().getStore().getModels()) {
             model.setId(Integer.toString(i++));
         }
 
@@ -343,7 +343,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
     }
 
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
 
         ModelAdapter.ModelViewHolder mv = (ModelAdapter.ModelViewHolder) set_mv;
         /*
@@ -380,7 +380,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         expo().getStore().loadLocalImage(getApplicationContext(), mv.getImage(), model.getSymbol());
 
 
-        UniversalModel focused = expo().getSelectedModel();
+        UMUniversalModel focused = expo().getSelectedModel();
 
         /*
         unregisterForContextMenu(mv.getImage());
@@ -405,7 +405,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         @SuppressLint("UseCompatLoadingForDrawables")
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            UniversalModel model = expo().getStore().getModelAt(position);
+            UMUniversalModel model = expo().getStore().getModelAt(position);
             String id = model.getId();
 
             ModelViewHolder mv = (ModelViewHolder) holder;
@@ -548,7 +548,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
                     @Override
                     public void onTextChanged(CharSequence s, int start, int before, int count) {
                         String id = mv.getTitle().getContentDescription().toString();
-                        UniversalModel edit = expo().getStore().findModel(id);
+                        UMUniversalModel edit = expo().getStore().findModel(id);
 
                         edit.setTitle(trim(mv.getTitle()));
                         expo().getStore().saveLocalModel(expo(), expo().getFolder());
@@ -570,7 +570,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
                     @Override
                     public void onTextChanged(CharSequence s, int start, int before, int count) {
                         String id = mv.getTitle().getContentDescription().toString();
-                        UniversalModel edit = expo().getStore().findModel(id);
+                        UMUniversalModel edit = expo().getStore().findModel(id);
 
                         edit.setSubject(trim(mv.getSubject()));
                         expo().getStore().saveLocalModel(expo(), expo().getFolder());
@@ -774,7 +774,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean focused = id.equals(expo().getSelected());
 
@@ -791,12 +791,12 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
 
 
 
-            UniversalModel focused = expo().getSelectedModel();
+            UMUniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
@@ -833,7 +833,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UMUniversalModel model = expo().getStore().findModel(id);
 
             boolean isFocused = id.equals(expo().getSelected());
 
@@ -893,7 +893,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
-        UniversalModel source = expo().getStore().findModel(expo().getSelected());
+        UMUniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
             Toast.makeText(getApplicationContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
@@ -908,7 +908,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UniversalModel older = expo().getStore().getModelAt(p1);
+            UMUniversalModel older = expo().getStore().getModelAt(p1);
             expo().getStore().swapModel(source, older);
             expo().setSelected(older.getId());
 
@@ -924,7 +924,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
             if (p1 > expo().getStore().size() - 1) { return false; }
 
 
-            UniversalModel younger = expo().getStore().getModelAt(p1);
+            UMUniversalModel younger = expo().getStore().getModelAt(p1);
             expo().getStore().swapModel(source, younger);
             expo().setSelected(younger.getId());
 
@@ -941,7 +941,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
         int found = -1;
 
         int p = 0;
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UMUniversalModel model : expo().getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first
@@ -960,7 +960,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements UMRespons
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_switch_view, menu);
+        getMenuInflater().inflate(R.menu.um_menu_switch_view, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
 

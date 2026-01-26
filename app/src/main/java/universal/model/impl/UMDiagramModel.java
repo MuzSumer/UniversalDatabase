@@ -6,9 +6,9 @@
 package universal.model.impl;
 
 
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
-public class UMDiagramModel implements UniversalModel {
+public class UMDiagramModel implements UMUniversalModel {
 
 
     private String id = "";
@@ -82,43 +82,43 @@ public class UMDiagramModel implements UniversalModel {
     public String getField(String name) {
 
         switch (name) {
-            case UniversalModel.N_ID:
+            case UMUniversalModel.N_ID:
                 return getId();
 
-            case UniversalModel.N_TYPE:
+            case UMUniversalModel.N_TYPE:
                 return getType();
 
-            case UniversalModel.N_DATE:
+            case UMUniversalModel.N_DATE:
                 return getDate();
 
-            case UniversalModel.N_STATE:
+            case UMUniversalModel.N_STATE:
                 return getState();
 
-            case UniversalModel.N_SYMBOL:
+            case UMUniversalModel.N_SYMBOL:
                 return getSymbol();
 
-            case UniversalModel.N_TITLE:
+            case UMUniversalModel.N_TITLE:
                 return getTitle();
 
-            case UniversalModel.N_SUBJECT:
+            case UMUniversalModel.N_SUBJECT:
                 return getSubject();
 
-            case UniversalModel.N_CONTENT:
+            case UMUniversalModel.N_CONTENT:
                 return getContent();
 
-            case UniversalModel.N_TARGETS:
+            case UMUniversalModel.N_TARGETS:
                 return getTargets();
 
-            case UniversalModel.N_TAGS:
+            case UMUniversalModel.N_TAGS:
                 return getTags();
 
-            case UniversalModel.N_SPECS:
+            case UMUniversalModel.N_SPECS:
                 return getSpecs();
 
-            case UniversalModel.N_LOCATION:
+            case UMUniversalModel.N_LOCATION:
                 return getLocation();
 
-            case UniversalModel.N_COORDINATES:
+            case UMUniversalModel.N_COORDINATES:
                 return getCoordinates();
 
         }
@@ -129,55 +129,55 @@ public class UMDiagramModel implements UniversalModel {
     public void setField(String name, String value) {
 
         switch (name) {
-            case UniversalModel.N_ID:
+            case UMUniversalModel.N_ID:
                 setId(value);
                 break;
 
-            case UniversalModel.N_TYPE:
+            case UMUniversalModel.N_TYPE:
                 setType(value);
                 break;
 
-            case UniversalModel.N_DATE:
+            case UMUniversalModel.N_DATE:
                 setDate(value);
                 break;
 
-            case UniversalModel.N_STATE:
+            case UMUniversalModel.N_STATE:
                 setState(value);
                 break;
 
-            case UniversalModel.N_SYMBOL:
+            case UMUniversalModel.N_SYMBOL:
                 setSymbol(value);
                 break;
 
-            case UniversalModel.N_TITLE:
+            case UMUniversalModel.N_TITLE:
                 setTitle(value);
                 break;
 
-            case UniversalModel.N_SUBJECT:
+            case UMUniversalModel.N_SUBJECT:
                 setSubject(value);
                 break;
 
-            case UniversalModel.N_CONTENT:
+            case UMUniversalModel.N_CONTENT:
                 setContent(value);
                 break;
 
-            case UniversalModel.N_TARGETS:
+            case UMUniversalModel.N_TARGETS:
                 setTargets(value);
                 break;
 
-            case UniversalModel.N_TAGS:
+            case UMUniversalModel.N_TAGS:
                 setTags(value);
                 break;
 
-            case UniversalModel.N_SPECS:
+            case UMUniversalModel.N_SPECS:
                 setSpecs(value);
                 break;
 
-            case UniversalModel.N_LOCATION:
+            case UMUniversalModel.N_LOCATION:
                 setLocation(value);
                 break;
 
-            case UniversalModel.N_COORDINATES:
+            case UMUniversalModel.N_COORDINATES:
                 setCoordinates(value);
                 break;
 

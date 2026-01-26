@@ -25,7 +25,7 @@ import universal.model.impl.UMDiagramExpose;
 import universal.model.impl.UMDiagramStore;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 public class UMReport extends AppCompatActivity {
 
@@ -140,7 +140,7 @@ public class UMReport extends AppCompatActivity {
 
     public String collectModels(String html) {
 
-        for (UniversalModel model : expo.getStore().getModels()) {
+        for (UMUniversalModel model : expo.getStore().getModels()) {
 
             boolean qualified = true;
 
@@ -168,7 +168,7 @@ public class UMReport extends AppCompatActivity {
         return html;
     }
 
-    public String ltrModel(UniversalModel model) {
+    public String ltrModel(UMUniversalModel model) {
         String html = "";
 
         {// outline table
@@ -293,7 +293,7 @@ public class UMReport extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_report, menu);
+        getMenuInflater().inflate(R.menu.um_menu_report, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
         /*

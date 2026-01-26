@@ -43,7 +43,7 @@ public interface UMDiagram {
 
     void redraw(boolean full_redraw);
 
-    void selectAndFocusModel(UniversalModel model);
+    void selectAndFocusModel(UMUniversalModel model);
 
     void scrollToEnd();
     void scrollToTop();
@@ -62,32 +62,32 @@ public interface UMDiagram {
      * the root model of the diagram
      * @return root model or null
      */
-    UniversalModel getRootModel();
+    UMUniversalModel getRootModel();
 
     /**
      * the focused model of the diagram
      * @return focused model or null
      */
-    UniversalModel getSelectedModel();
+    UMUniversalModel getSelectedModel();
 
 
     /**
-     * creates a UniversalModelAdapter
+     * creates a UMUniversalModelAdapter
      */
     RecyclerView.Adapter createModelAdapter(UMResponsiveModel parent, int layout);
 
     /**
      * recursively removes descendants
      */
-    void removeTree(UniversalModel model);
+    void removeTree(UMUniversalModel model);
 
 
 
 
 
-    UMCell findCell(UniversalModel model);
-    UMCell addCell(UniversalModel model);
-    void removeCell(UniversalModel model);
+    UMCell findCell(UMUniversalModel model);
+    UMCell addCell(UMUniversalModel model);
+    void removeCell(UMUniversalModel model);
 
     RecyclerView getDiagram();
 

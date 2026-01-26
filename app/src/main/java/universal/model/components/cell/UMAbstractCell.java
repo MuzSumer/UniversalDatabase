@@ -18,7 +18,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import universal.database.R;
 import universal.model.meta.UMCell;
 import universal.model.meta.UMDiagram;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 
 public class UMAbstractCell extends LinearLayout implements UMCell {
@@ -26,9 +26,9 @@ public class UMAbstractCell extends LinearLayout implements UMCell {
     UMDiagram diagram;
     public UMDiagram getDiagram() { return diagram; }
 
-    UniversalModel model;
+    UMUniversalModel model;
     @Override
-    public UniversalModel getModel() {
+    public UMUniversalModel getModel() {
         return model;
     }
 
@@ -37,7 +37,7 @@ public class UMAbstractCell extends LinearLayout implements UMCell {
         super(context);
     }
 
-    public UMAbstractCell(UMDiagram set_diagram, UniversalModel set_model, int set_iw, int set_ih) {
+    public UMAbstractCell(UMDiagram set_diagram, UMUniversalModel set_model, int set_iw, int set_ih) {
         super(set_diagram.getContext());
 
         diagram = set_diagram;

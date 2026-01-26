@@ -31,7 +31,7 @@ import universal.model.meta.UMCell;
 import universal.model.meta.UMDiagram;
 import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UMStore;
-import universal.model.meta.UniversalModel;
+import universal.model.meta.UMUniversalModel;
 
 /**
  * DiagramExpose encapsules model management and the model-view-controller
@@ -166,10 +166,10 @@ public class UMDiagramExpose implements UMDiagram {
     }
 
 
-    public void removeTree(UniversalModel model) {
+    public void removeTree(UMUniversalModel model) {
         removeChildren(model);
 
-        UniversalModel source = getStore().findSource(model.getId());
+        UMUniversalModel source = getStore().findSource(model.getId());
         if (source != null) {
             String targets = source.getTargets();
 
@@ -181,7 +181,7 @@ public class UMDiagramExpose implements UMDiagram {
         getStore().removeModel(model.getId());
     }
 
-    private void removeChildren(UniversalModel model) {
+    private void removeChildren(UMUniversalModel model) {
 
         String targets = model.getTargets();
 
@@ -190,7 +190,7 @@ public class UMDiagramExpose implements UMDiagram {
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
 
-                UniversalModel target = getStore().findModel(target_id);
+                UMUniversalModel target = getStore().findModel(target_id);
                 if (target != null) removeChildren(target);
 
                 getStore().removeModel(target_id);
@@ -198,22 +198,22 @@ public class UMDiagramExpose implements UMDiagram {
         }//list
     }
 
-    public UniversalModel getRootModel() {
-        UniversalModel model = getStore().findModel(getStore().getRootId());
+    public UMUniversalModel getRootModel() {
+        UMUniversalModel model = getStore().findModel(getStore().getRootId());
         return model;
     }
-    public UniversalModel getSelectedModel() {
+    public UMUniversalModel getSelectedModel() {
         if (getStore() == null) return null;
         return getStore().findModel(getSelected());
     }
 
 
 
-    public UMCell findCell(UniversalModel model) { return null; }
-    public UMCell addCell(UniversalModel model) {
+    public UMCell findCell(UMUniversalModel model) { return null; }
+    public UMCell addCell(UMUniversalModel model) {
         return null;
     }
-    public void removeCell(UniversalModel model) {
+    public void removeCell(UMUniversalModel model) {
 
     }
 
@@ -245,8 +245,8 @@ public class UMDiagramExpose implements UMDiagram {
     }
 
 
-    public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model, int position) {
-        UniversalModelViewHolder mv = (UniversalModelViewHolder) set_mv;
+    public void writeModelToView(RecyclerView.ViewHolder set_mv, UMUniversalModel model, int position) {
+        UMUniversalModelViewHolder mv = (UMUniversalModelViewHolder) set_mv;
 
         mv.itemView.setContentDescription(model.getId());
 
@@ -422,22 +422,22 @@ public class UMDiagramExpose implements UMDiagram {
 
 
     public RecyclerView.Adapter createModelAdapter(UMResponsiveModel parent, int layout) {
-        return new UniversalModelAdapter(parent, layout);
+        return new UMUniversalModelAdapter(parent, layout);
     }
     public RecyclerView.ViewHolder createModelView(View itemView) {
-        return new UniversalModelViewHolder(itemView);
+        return new UMUniversalModelViewHolder(itemView);
     }
 
 
 
 
 
-    public class UniversalModelAdapter extends RecyclerView.Adapter {
+    public class UMUniversalModelAdapter extends RecyclerView.Adapter {
 
         UMResponsiveModel parent;
         int layout;
 
-        public UniversalModelAdapter(UMResponsiveModel set_parent, int set_layout) {
+        public UMUniversalModelAdapter(UMResponsiveModel set_parent, int set_layout) {
             parent = set_parent;
             layout = set_layout;
         }
@@ -453,7 +453,7 @@ public class UMDiagramExpose implements UMDiagram {
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            UniversalModel model = getStore().getModelAt(position);
+            UMUniversalModel model = getStore().getModelAt(position);
 
             writeModelToView(holder, model, position);
             if (parent != null) parent.customizeModelView(holder, model);
@@ -466,7 +466,7 @@ public class UMDiagramExpose implements UMDiagram {
     }
 
 
-    public static class UniversalModelViewHolder extends RecyclerView.ViewHolder {
+    public static class UMUniversalModelViewHolder extends RecyclerView.ViewHolder {
 
         ConstraintLayout layout;
         public ConstraintLayout getLayout() { return layout; }
@@ -506,7 +506,7 @@ public class UMDiagramExpose implements UMDiagram {
         TextView spacer;
         public TextView getSpacer() { return spacer; }
 
-        public UniversalModelViewHolder(@NonNull View itemView) {
+        public UMUniversalModelViewHolder(@NonNull View itemView) {
             super(itemView);
 
             layout = itemView.findViewById(R.id.layout);
@@ -542,7 +542,7 @@ public class UMDiagramExpose implements UMDiagram {
 
 
 
-    private void scrollToView(UniversalModel model) {
+    private void scrollToView(UMUniversalModel model) {
         for (int p=0; p<getDiagram().getChildCount(); p++) {
 
             View view = getDiagram().getChildAt(p);
@@ -554,7 +554,7 @@ public class UMDiagramExpose implements UMDiagram {
         }
     }
 
-    public void selectAndFocusModel(UniversalModel model) {
+    public void selectAndFocusModel(UMUniversalModel model) {
 
         //speak(model.getSubject());
 

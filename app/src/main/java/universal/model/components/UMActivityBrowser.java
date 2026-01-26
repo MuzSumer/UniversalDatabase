@@ -125,7 +125,7 @@ public class UMActivityBrowser extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_report, menu);
+        getMenuInflater().inflate(R.menu.um_menu_report, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
 

@@ -23,7 +23,7 @@ public interface UMStore {
     void close();
 
 
-    ArrayList<UniversalModel> getModels();
+    ArrayList<UMUniversalModel> getModels();
 
     /**
      * root identification
@@ -51,24 +51,24 @@ public interface UMStore {
     /**
      * creates a default model by title and subject
      */
-    UniversalModel createDefaultModel(String title, String subject);
+    UMUniversalModel createDefaultModel(String title, String subject);
 
 
 
-    void copyModel(UniversalModel source, UniversalModel target);
+    void copyModel(UMUniversalModel source, UMUniversalModel target);
 
     /**
      * adds a specified model
      */
-    void addModel(UniversalModel model);
+    void addModel(UMUniversalModel model);
 
-    void insertModel(int position, UniversalModel model);
+    void insertModel(int position, UMUniversalModel model);
 
 
     /**
      * returns the model at position or null
      */
-    UniversalModel getModelAt(int position);
+    UMUniversalModel getModelAt(int position);
 
 
 
@@ -88,12 +88,12 @@ public interface UMStore {
     /**
      * finds a model by identification
      */
-    UniversalModel findModel(String model_id);
+    UMUniversalModel findModel(String model_id);
 
     /**
      * finds the first model that references the identified model
      */
-    UniversalModel findSource(String target_id);
+    UMUniversalModel findSource(String target_id);
 
 
     /**
@@ -106,27 +106,27 @@ public interface UMStore {
     /**
      * makes a model target to a source model
      */
-    void makeTarget(UniversalModel source, UniversalModel target);
+    void makeTarget(UMUniversalModel source, UMUniversalModel target);
 
     /**
      * the number of targets
      */
-    int getTargetCount(UniversalModel source);
+    int getTargetCount(UMUniversalModel source);
 
 
 
     /**
      * finds the elder sibling
      */
-    UniversalModel getElderSibling(UniversalModel model);
+    UMUniversalModel getElderSibling(UMUniversalModel model);
 
     /**
      * finds the younger sibling
      */
-    UniversalModel getYoungerSibling(UniversalModel model);
+    UMUniversalModel getYoungerSibling(UMUniversalModel model);
 
 
-    void swapModel(UniversalModel source, UniversalModel target);
+    void swapModel(UMUniversalModel source, UMUniversalModel target);
 
 
     /**

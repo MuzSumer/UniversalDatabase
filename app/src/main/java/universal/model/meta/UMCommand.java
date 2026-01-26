@@ -7,7 +7,7 @@ public interface UMCommand {
 
     UMDiagram expo();
 
-    void addModel(UniversalModel model);
+    void addModel(UMUniversalModel model);
 
     void removeModel(String id);
 }
