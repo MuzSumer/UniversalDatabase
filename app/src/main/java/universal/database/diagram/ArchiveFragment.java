@@ -21,29 +21,29 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.DiagramUtil;
+import universal.model.UMDiagramUtil;
 import universal.model.components.UMArchiveActivity;
 import universal.model.components.UMReport;
 import universal.model.components.UMSoftwareDiagram;
 import universal.model.dialog.UMEditorFolder;
 import universal.model.dialog.UMRemoveFolder;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.impl.UMDiagramExpose;
+import universal.model.impl.UMDiagramStore;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
+import universal.model.meta.UMStore;
 import universal.model.meta.UniversalModel;
 
 /**
  * ArchiveFragment manages expose stored in folders
  */
-public class ArchiveFragment extends Fragment implements ResponsiveModel {
+public class ArchiveFragment extends Fragment implements UMResponsiveModel {
 
 
     final static String namespace = "archive.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UMDiagram expo;
+    public UMDiagram expo() { return expo; }
 
 
 
@@ -78,11 +78,11 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getContext(), diagram, scroll);
+        expo = new UMDiagramExpose(getContext(), diagram, scroll);
 
-        Store store = new DiagramStore(expo(), namespace);
+        UMStore UMStore = new UMDiagramStore(expo(), namespace);
 
-        expo().createStore(store, namespace, "");
+        expo().createStore(UMStore, namespace, "");
     }
 
 
@@ -221,7 +221,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -253,7 +253,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
-        DiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
+        UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
         UniversalModel focused = expo().getSelectedModel();
 

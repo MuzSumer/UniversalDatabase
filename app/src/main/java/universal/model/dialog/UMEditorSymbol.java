@@ -17,8 +17,8 @@ import androidx.fragment.app.DialogFragment;
 import androidx.gridlayout.widget.GridLayout;
 
 import universal.database.R;
-import universal.model.DiagramUtil;
-import universal.model.meta.Diagram;
+import universal.model.UMDiagramUtil;
+import universal.model.meta.UMDiagram;
 
 public class UMEditorSymbol extends DialogFragment {
 
@@ -27,7 +27,7 @@ public class UMEditorSymbol extends DialogFragment {
     String selected_symbol = "1";
 
 
-    Diagram diagram;
+    UMDiagram diagram;
     TextView symbol_text;
 
     ImageView image;
@@ -36,7 +36,7 @@ public class UMEditorSymbol extends DialogFragment {
     GridLayout symbols;
 
 
-    public UMEditorSymbol(Diagram set_diagram, TextView set_symboltext, ImageView set_image) {
+    public UMEditorSymbol(UMDiagram set_diagram, TextView set_symboltext, ImageView set_image) {
         diagram = set_diagram;
         symbol_text = set_symboltext;
         image = set_image;
@@ -116,7 +116,7 @@ public class UMEditorSymbol extends DialogFragment {
         view.setMaxWidth(ISIZE);
         view.setMaxHeight(ISIZE);
 
-        DiagramUtil.loadSymbol(getContext(), view, selected_symbol);
+        UMDiagramUtil.loadSymbol(getContext(), view, selected_symbol);
 
 
         choices.addView(view);
@@ -125,7 +125,7 @@ public class UMEditorSymbol extends DialogFragment {
     }
 
     private void populateSymbols() {
-        for (int i=1; i<1000; i++) {
+        for (int i = 1; i< UMDiagramUtil.getSymbolsMaxSize()-1; i++) {
             String ii = Integer.toString(i);
 
             ImageView iv = createImage(ii, ISIZE, ISIZE);
@@ -141,10 +141,10 @@ public class UMEditorSymbol extends DialogFragment {
         }//next
 
 
-        ImageView view = createImage("1000", ISIZE, ISIZE);
+        ImageView view = createImage(Integer.toString(UMDiagramUtil.getSymbolsMaxSize()), ISIZE, ISIZE);
 
-        DiagramUtil.loadSymbol(getContext(), view, Integer.toString(1000));
-        DiagramUtil.loadSymbol(diagram.getContext(), view, "1000");
+        UMDiagramUtil.loadSymbol(getContext(), view, Integer.toString(UMDiagramUtil.getSymbolsMaxSize()));
+
 
         symbols.addView(view);
 

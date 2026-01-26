@@ -35,26 +35,25 @@ import androidx.fragment.app.DialogFragment;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Random;
 
 import universal.database.R;
-import universal.model.DiagramUtil;
-import universal.model.impl.DiagramModel;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
+import universal.model.UMDiagramUtil;
+import universal.model.impl.UMDiagramModel;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 
 public class UMEditorProperties extends DialogFragment {
 
-    Diagram diagram;
+    UMDiagram diagram;
 
-    ResponsiveModel parent;
+    UMResponsiveModel parent;
 
     UniversalModel model;
 
 
-    public UMEditorProperties(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model,
+    public UMEditorProperties(UMDiagram set_diagram, UMResponsiveModel set_parent, UniversalModel set_model,
                               ArrayList<String> set_types, ArrayList<String> set_states) {
         diagram = set_diagram;
         parent = set_parent;
@@ -192,15 +191,10 @@ public class UMEditorProperties extends DialogFragment {
             Button button = view.findViewById(R.id.button);
             button.setOnClickListener(v -> {
 
-                Random random = new Random();
-                int n = random.nextInt(1000);
+                String name = UMDiagramUtil.randomSymbol();
+                edit_symbol.setText(name);
 
-                String ns = Integer.toString(n + 1);
-
-                //set_symbol.setText(ns);
-                edit_symbol.setText(ns);
-
-                diagram.getStore().loadLocalImage(getContext(), image, ns);
+                UMDiagramUtil.loadSymbol(getContext(), image, name);
             });
 
         }// fields
@@ -294,7 +288,7 @@ public class UMEditorProperties extends DialogFragment {
         builder.setPositiveButton(okay, (dialog, id) -> {
 
             if (create) {
-                model = new DiagramModel();
+                model = new UMDiagramModel();
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
 
@@ -312,13 +306,13 @@ public class UMEditorProperties extends DialogFragment {
             model.setId(edit_id.getText().toString());
 
             model.setSymbol(edit_symbol.getText().toString());
-            model.setTitle(DiagramUtil.trim(edit_title));
-            model.setSubject(DiagramUtil.trim(edit_subject));
-            model.setContent(DiagramUtil.trim(edit_content));
-            model.setTargets(DiagramUtil.trim(edit_targets));
-            model.setTags(DiagramUtil.trim(edit_tags));
+            model.setTitle(UMDiagramUtil.trim(edit_title));
+            model.setSubject(UMDiagramUtil.trim(edit_subject));
+            model.setContent(UMDiagramUtil.trim(edit_content));
+            model.setTargets(UMDiagramUtil.trim(edit_targets));
+            model.setTags(UMDiagramUtil.trim(edit_tags));
 
-            model.setSpecs(DiagramUtil.trim(edit_specs));
+            model.setSpecs(UMDiagramUtil.trim(edit_specs));
 
 
             //model.setDate(diagram.getStore().today());

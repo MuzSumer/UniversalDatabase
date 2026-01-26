@@ -9,8 +9,8 @@ import android.graphics.Point;
 import android.widget.AbsoluteLayout;
 
 import universal.model.components.cell.UMAbstractCell;
-import universal.model.meta.Cell;
-import universal.model.meta.Diagram;
+import universal.model.meta.UMCell;
+import universal.model.meta.UMDiagram;
 import universal.model.meta.UniversalModel;
 
 public class UMNetworkLayout extends AbsoluteLayout {
@@ -23,8 +23,8 @@ public class UMNetworkLayout extends AbsoluteLayout {
         super(context);
     }
 
-    Diagram diagram;
-    public void setDiagram(Diagram set_diagram, int width, int height) {
+    UMDiagram diagram;
+    public void setDiagram(UMDiagram set_diagram, int width, int height) {
         diagram = set_diagram;
 
         mid_x = width/2;
@@ -40,7 +40,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
 
         UniversalModel model = diagram.getRootModel();
         if (model != null) {
-            Cell root = findCell(model);
+            UMCell root = findCell(model);
             if (root != null) {
                 pinCell(root, 0, 0);
 
@@ -58,11 +58,11 @@ public class UMNetworkLayout extends AbsoluteLayout {
      * @param model
      * @return
      */
-    private Cell findCell(UniversalModel model) {
-        Cell found = null;
+    private UMCell findCell(UniversalModel model) {
+        UMCell found = null;
 
         for (int i=0; i<getChildCount(); i++) {
-            Cell cell = (UMAbstractCell) getChildAt(i);
+            UMCell cell = (UMAbstractCell) getChildAt(i);
 
             if (cell.getModel().getId().equals(model.getId())) {
                 if (found == null) { found = cell; }
@@ -73,7 +73,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
     }
 
 
-    private void dispatchTargets(Canvas canvas, Cell source) {
+    private void dispatchTargets(Canvas canvas, UMCell source) {
 
         int angle = 0;
         int stepangle = 48;
@@ -86,7 +86,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
             if (!target_id.isEmpty()) {
                 UniversalModel model = diagram.getStore().findModel(target_id);
 
-                Cell target = findCell(model);
+                UMCell target = findCell(model);
                 if (target != null) {
 
                     if (first) {
@@ -106,11 +106,11 @@ public class UMNetworkLayout extends AbsoluteLayout {
         }
 
     }//dispatchTargets
-    private void dispatchSources(Canvas canvas, Cell target) {
+    private void dispatchSources(Canvas canvas, UMCell target) {
         UniversalModel source = diagram.getStore().findSource(target.getModel().getId());
         if (source == null) return;
 
-        Cell cell = diagram.findCell(source);
+        UMCell cell = diagram.findCell(source);
         if (cell == null) return;
 
         relateCellByAngle(target, cell, -REL_DISTANCE, 0);
@@ -120,7 +120,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    private void pinCell(Cell cell, int x, int y) {
+    private void pinCell(UMCell cell, int x, int y) {
         cell.set_xy(x, y);
         cell.setAngle(0);
 
@@ -139,7 +139,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
         cell.setLayoutParams(params);
     }
 
-    private void relateCellByAngle(Cell source, Cell target, int distance, int angle) {
+    private void relateCellByAngle(UMCell source, UMCell target, int distance, int angle) {
         int x0 = source.x();
         int y0 = source.y();
 
@@ -152,7 +152,7 @@ public class UMNetworkLayout extends AbsoluteLayout {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    private void connectCell(Cell source, Cell target, Canvas canvas) {
+    private void connectCell(UMCell source, UMCell target, Canvas canvas) {
         int x0 = mid_x() + source.x();
         int y0 = mid_y() + source.y();
 

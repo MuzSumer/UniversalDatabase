@@ -23,29 +23,29 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.DiagramUtil;
+import universal.model.UMDiagramUtil;
 import universal.model.components.UMReport;
 import universal.model.dialog.UMEditorProperties;
 import universal.model.dialog.UMRemoveMany;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.impl.UMDiagramExpose;
+import universal.model.impl.UMDiagramStore;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
+import universal.model.meta.UMStore;
 import universal.model.meta.UniversalModel;
 
 /**
  * PoolFragment shows the model pool diagram
  */
-public class PoolFragment extends Fragment implements ResponsiveModel {
+public class PoolFragment extends Fragment implements UMResponsiveModel {
 
 
     final static String namespace = "pool.xml";
 
     final static String folder = "";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UMDiagram expo;
+    public UMDiagram expo() { return expo; }
 
 
 
@@ -91,12 +91,10 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getContext(), diagram, scroll);
+        expo = new UMDiagramExpose(getContext(), diagram, scroll);
 
-        Store store = new DiagramStore(expo(), namespace);
-        //store.setSymbols(new Symbols1000());
-
-        expo().createStore(store, namespace, folder);
+        UMStore UMStore = new UMDiagramStore(expo(), namespace);
+        expo().createStore(UMStore, namespace, folder);
 
 
         if (expo().getStore().size() < 1) {
@@ -104,7 +102,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
                 String ps = Integer.toString(p+1);
 
                 UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
-                model.setSymbol(DiagramUtil.randomSymbol(1000));
+                model.setSymbol(UMDiagramUtil.randomSymbol());
             }
         }
     }
@@ -215,7 +213,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -259,7 +257,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
         // model editor
         mv.getImage().setOnClickListener(editCell());
 
-        DiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
+        UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
 
         UniversalModel focused = expo().getSelectedModel();
@@ -368,7 +366,7 @@ public class PoolFragment extends Fragment implements ResponsiveModel {
 
 
 
-            DiagramUtil.openCell(getActivity(), namespace, "", id);
+            UMDiagramUtil.openCell(getActivity(), namespace, "", id);
         }
     }
 

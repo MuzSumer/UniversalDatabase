@@ -30,7 +30,8 @@ public class Welcome extends AppCompatActivity implements TextToSpeech.OnInitLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
+        // switch default symbol set
+        //DiagramUtil.setSymbolSet(1);
 
         setContentView(R.layout.welcome_drawer);
 

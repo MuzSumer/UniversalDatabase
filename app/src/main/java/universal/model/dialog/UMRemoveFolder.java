@@ -20,15 +20,15 @@ import java.io.File;
 import java.util.ArrayList;
 
 import universal.database.R;
-import universal.model.meta.Diagram;
+import universal.model.meta.UMDiagram;
 import universal.model.meta.UniversalModel;
 
 
 public class UMRemoveFolder extends DialogFragment {
 
-    Diagram diagram;
+    UMDiagram diagram;
 
-    public UMRemoveFolder(Diagram activity) {
+    public UMRemoveFolder(UMDiagram activity) {
         diagram = activity;
     }
 

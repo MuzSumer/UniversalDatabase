@@ -21,14 +21,14 @@ import java.io.File;
 import java.util.ArrayList;
 
 import universal.database.R;
-import universal.model.meta.Command;
+import universal.model.meta.UMCommand;
 import universal.model.meta.UniversalModel;
 
 
 public class UMRemoveOne extends DialogFragment {
 
-    Command diagram;
-    public UMRemoveOne(Command set_diagram) {
+    UMCommand diagram;
+    public UMRemoveOne(UMCommand set_diagram) {
         diagram = set_diagram;
     }
 

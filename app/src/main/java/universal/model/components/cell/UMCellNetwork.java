@@ -11,7 +11,7 @@ import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import universal.model.meta.Diagram;
+import universal.model.meta.UMDiagram;
 import universal.model.meta.UniversalModel;
 
 
@@ -24,7 +24,7 @@ public class UMCellNetwork extends UMAbstractCell {
         super(context);
     }
 
-    public UMCellNetwork(Diagram diagram, UniversalModel model, int iw, int ih) {
+    public UMCellNetwork(UMDiagram diagram, UniversalModel model, int iw, int ih) {
         super(diagram, model, iw, ih);
 
 

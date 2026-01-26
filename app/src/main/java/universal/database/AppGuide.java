@@ -21,20 +21,20 @@ import java.util.Arrays;
 
 import universal.model.components.UMSoftwareDiagram;
 import universal.model.dialog.UMEditorProperties;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.impl.UMDiagramExpose;
+import universal.model.impl.UMDiagramStore;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
+import universal.model.meta.UMStore;
 import universal.model.meta.UniversalModel;
 
 
-public class AppGuide extends AppCompatActivity implements ResponsiveModel {
+public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
 
     final static String namespace = "guide.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UMDiagram expo;
+    public UMDiagram expo() { return expo; }
 
 
     @RequiresApi(api = Build.VERSION_CODES.Q)
@@ -101,11 +101,11 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     }
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
+        expo = new UMDiagramExpose(getApplicationContext(), diagram, scroll);
 
-        Store store = new DiagramStore(expo(), namespace);
+        UMStore UMStore = new UMDiagramStore(expo(), namespace);
 
-        expo().createStore(store, namespace, "");
+        expo().createStore(UMStore, namespace, "");
 
         expo().getStore().close();
 
@@ -181,7 +181,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
          */
 
-        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
 
 
 

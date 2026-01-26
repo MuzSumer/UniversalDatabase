@@ -27,27 +27,27 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.DiagramUtil;
+import universal.model.UMDiagramUtil;
 import universal.model.dialog.UMEditorProperties;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramModel;
-import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.impl.UMDiagramExpose;
+import universal.model.impl.UMDiagramModel;
+import universal.model.impl.UMDiagramStore;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
+import universal.model.meta.UMStore;
 import universal.model.meta.UniversalModel;
 
 /**
  * NetworkNavigator shows e sectioned list of models
  */
-public class UMNavigatorActivity extends AppCompatActivity implements ResponsiveModel {
+public class UMNavigatorActivity extends AppCompatActivity implements UMResponsiveModel {
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UMDiagram expo;
+    public UMDiagram expo() { return expo; }
 
 
-    Diagram master;
-    public Diagram master() { return master; }
+    UMDiagram master;
+    public UMDiagram master() { return master; }
 
 
     String namespace;
@@ -91,7 +91,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
         }
 
         // create a new model for the source diagram
-        UniversalModel master = new DiagramModel();
+        UniversalModel master = new UMDiagramModel();
         master.setId(model.getId());
 
         // copy the new model
@@ -174,12 +174,12 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
+        expo = new UMDiagramExpose(getApplicationContext(), diagram, scroll);
 
         String ns = "navigator.xml";
-        Store store = new DiagramStore(expo(), ns);
+        UMStore UMStore = new UMDiagramStore(expo(), ns);
 
-        expo().createStore(store, ns, "");
+        expo().createStore(UMStore, ns, "");
 
         if (expo().getStore().size() < 0) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
@@ -191,9 +191,9 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
 
 
 
-        master = new DiagramExpose(getApplicationContext(), null, null);
-        store = new DiagramStore(master(), namespace);
-        master().createStore(store, namespace, folder);
+        master = new UMDiagramExpose(getApplicationContext(), null, null);
+        UMStore = new UMDiagramStore(master(), namespace);
+        master().createStore(UMStore, namespace, folder);
 
         UniversalModel model = master().getRootModel();
         UniversalModel m = expo().getStore().createDefaultModel("", "");
@@ -213,14 +213,14 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
         switch (action) {
 
             case "add":
-                UniversalModel model = new DiagramModel();
+                UniversalModel model = new UMDiagramModel();
 
                 model.setTitle("title");
                 model.setSubject("subject");
 
 
 
-                model.setSymbol(DiagramUtil.randomSymbol(1000));
+                model.setSymbol(UMDiagramUtil.randomSymbol());
 
                 submitNewModel(model);
 
@@ -399,7 +399,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
                 UniversalModel master = master().getStore().findModel(target_id);
 
                 if (master != null) {
-                    UniversalModel target = new DiagramModel();
+                    UniversalModel target = new UMDiagramModel();
 
                     expo().getStore().copyModel(master, target);
                     target.setId(target_id);
@@ -482,7 +482,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -658,7 +658,7 @@ public class UMNavigatorActivity extends AppCompatActivity implements Responsive
 
 
 
-            DiagramUtil.openCell(UMNavigatorActivity.this, namespace, folder, id);
+            UMDiagramUtil.openCell(UMNavigatorActivity.this, namespace, folder, id);
 
         }
     }

@@ -44,14 +44,14 @@ import java.util.Comparator;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.DiagramUtil;
+import universal.model.UMDiagramUtil;
 import universal.model.dialog.UMEditorProperties;
 import universal.model.dialog.UMRemoveMany;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.impl.UMDiagramExpose;
+import universal.model.impl.UMDiagramStore;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
+import universal.model.meta.UMStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -62,10 +62,10 @@ import universal.model.meta.UniversalModel;
  * intent.setDataString("title", "title");
  * startActivity(intent);
  */
-public class UMArchiveditActivity extends AppCompatActivity implements ResponsiveModel {
+public class UMArchiveditActivity extends AppCompatActivity implements UMResponsiveModel {
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UMDiagram expo;
+    public UMDiagram expo() { return expo; }
 
     String namespace;
     String folder;
@@ -135,11 +135,11 @@ public class UMArchiveditActivity extends AppCompatActivity implements Responsiv
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
+        expo = new UMDiagramExpose(getApplicationContext(), diagram, scroll);
 
-        Store store = new DiagramStore(expo(), namespace);
+        UMStore UMStore = new UMDiagramStore(expo(), namespace);
 
-        expo().createStore(store, namespace, folder);
+        expo().createStore(UMStore, namespace, folder);
 
         if (expo().getStore().size() < 0) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
@@ -845,7 +845,7 @@ public class UMArchiveditActivity extends AppCompatActivity implements Responsiv
             }
 
 
-            DiagramUtil.openCell(UMArchiveditActivity.this, namespace, folder, id);
+            UMDiagramUtil.openCell(UMArchiveditActivity.this, namespace, folder, id);
         }
     }
 

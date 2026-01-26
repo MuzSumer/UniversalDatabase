@@ -28,32 +28,32 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.DiagramUtil;
+import universal.model.UMDiagramUtil;
 import universal.model.components.UMReport;
 import universal.model.components.UMSoftwareDiagram;
 import universal.model.dialog.UMEditorProperties;
-import universal.model.impl.DiagramExpose;
-import universal.model.impl.DiagramModel;
-import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.impl.UMDiagramExpose;
+import universal.model.impl.UMDiagramModel;
+import universal.model.impl.UMDiagramStore;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
+import universal.model.meta.UMStore;
 import universal.model.meta.UniversalModel;
 
 /**
  * NetworkNavigator shows e sectioned list of models
  */
-public class NavigatorFragment extends Fragment implements ResponsiveModel {
+public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
 
     final static String namespace = "navigator.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UMDiagram expo;
+    public UMDiagram expo() { return expo; }
 
 
-    DiagramExpose master;
-    public DiagramExpose master() { return master; }
+    UMDiagramExpose master;
+    public UMDiagramExpose master() { return master; }
 
 
 
@@ -84,25 +84,25 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getContext(), diagram, scroll);
+        expo = new UMDiagramExpose(getContext(), diagram, scroll);
 
-        Store store = new DiagramStore(expo(), namespace);
+        UMStore UMStore = new UMDiagramStore(expo(), namespace);
 
-        expo().createStore(store, namespace, "");
+        expo().createStore(UMStore, namespace, "");
 
         expo().getStore().close();
 
 
 
-        master = new DiagramExpose(getContext(), null, null);
+        master = new UMDiagramExpose(getContext(), null, null);
 
-        store = new DiagramStore(master(), "network.xml");
-        master().createStore(store, "network.xml", "");
+        UMStore = new UMDiagramStore(master(), "network.xml");
+        master().createStore(UMStore, "network.xml", "");
 
         UniversalModel master = master().getStore().findModel(expo().getStore().getRootId());
 
         if (master != null) {
-            UniversalModel root = new DiagramModel();
+            UniversalModel root = new UMDiagramModel();
 
             expo().getStore().copyModel(master, root);
             root.setId(master.getId());
@@ -148,7 +148,7 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
         }
 
         // create a new model for the source diagram
-        UniversalModel master = new DiagramModel();
+        UniversalModel master = new UMDiagramModel();
         master.setId(model.getId());
 
         // copy the new model
@@ -196,14 +196,14 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
         switch (action) {
 
             case "add":
-                UniversalModel model = new DiagramModel();
+                UniversalModel model = new UMDiagramModel();
 
                 model.setTitle("title");
                 model.setSubject("subject");
 
 
 
-                model.setSymbol(DiagramUtil.randomSymbol(1000));
+                model.setSymbol(UMDiagramUtil.randomSymbol());
 
                 submitNewModel(model);
 
@@ -347,7 +347,7 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
+        UMDiagramExpose.UniversalModelViewHolder mv = (UMDiagramExpose.UniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -408,7 +408,7 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
-        DiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
+        UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
     }//custom
 
@@ -512,7 +512,7 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
                 UniversalModel master = master().getStore().findModel(target_id);
 
                 if (master != null) {
-                    UniversalModel newmodel = new DiagramModel();
+                    UniversalModel newmodel = new UMDiagramModel();
 
                     expo().getStore().copyModel(master, newmodel);
                     newmodel.setId(target_id);
@@ -701,7 +701,7 @@ public class NavigatorFragment extends Fragment implements ResponsiveModel {
             }
 
 
-            DiagramUtil.openCell(getActivity(), namespace, "", id);
+            UMDiagramUtil.openCell(getActivity(), namespace, "", id);
         }
     }
 

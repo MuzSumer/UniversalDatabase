@@ -31,28 +31,27 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import java.io.File;
-import java.util.Random;
 
 import universal.database.R;
-import universal.model.DiagramUtil;
-import universal.model.impl.DiagramModel;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
+import universal.model.UMDiagramUtil;
+import universal.model.impl.UMDiagramModel;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 
 public class UMEditorFolder extends DialogFragment {
 
-    Diagram diagram;
+    UMDiagram diagram;
 
-    ResponsiveModel parent;
+    UMResponsiveModel parent;
 
 
     UniversalModel model;
 
 
 
-    public UMEditorFolder(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
+    public UMEditorFolder(UMDiagram set_diagram, UMResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;
@@ -108,7 +107,7 @@ public class UMEditorFolder extends DialogFragment {
             if (!create) selected_symbol = model.getSymbol();
             if (selected_symbol == "") selected_symbol = "1";
 
-            DiagramUtil.loadSymbol(getContext(), image, selected_symbol);
+            UMDiagramUtil.loadSymbol(getContext(), image, selected_symbol);
 
 
             TextView set_id = view.findViewById(R.id.set_id);
@@ -130,15 +129,13 @@ public class UMEditorFolder extends DialogFragment {
             button.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Random random = new Random();
-                    int n = random.nextInt(1000);
 
-                    String ns = Integer.toString(n + 1);
+                    String name = UMDiagramUtil.randomSymbol();
 
                     //set_symbol.setText(ns);
-                    edit_symbol.setText(ns);
+                    edit_symbol.setText(name);
 
-                    diagram.getStore().loadLocalImage(getContext(), image, ns);
+                    UMDiagramUtil.loadSymbol(getContext(), image, name);
                 }
             });
 
@@ -218,7 +215,7 @@ public class UMEditorFolder extends DialogFragment {
                 dir.mkdirs();
 
 
-                model = new DiagramModel();
+                model = new UMDiagramModel();
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
 
@@ -235,9 +232,9 @@ public class UMEditorFolder extends DialogFragment {
 
 
             model.setSymbol(edit_symbol.getText().toString());
-            model.setTitle(DiagramUtil.trim(edit_title));
-            model.setSubject(DiagramUtil.trim(edit_subject));
-            model.setContent(DiagramUtil.trim(edit_content));
+            model.setTitle(UMDiagramUtil.trim(edit_title));
+            model.setSubject(UMDiagramUtil.trim(edit_subject));
+            model.setContent(UMDiagramUtil.trim(edit_content));
 
 
 

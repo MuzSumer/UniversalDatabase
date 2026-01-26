@@ -15,22 +15,21 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
-import java.util.Random;
-
 import universal.database.R;
-import universal.model.impl.DiagramModel;
-import universal.model.meta.Diagram;
-import universal.model.meta.ResponsiveModel;
+import universal.model.UMDiagramUtil;
+import universal.model.impl.UMDiagramModel;
+import universal.model.meta.UMDiagram;
+import universal.model.meta.UMResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 public class UMEditorCell extends DialogFragment {
 
 
-    Diagram diagram;
-    ResponsiveModel parent;
+    UMDiagram diagram;
+    UMResponsiveModel parent;
 
     UniversalModel model;
-    public UMEditorCell(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
+    public UMEditorCell(UMDiagram set_diagram, UMResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;
@@ -66,7 +65,7 @@ public class UMEditorCell extends DialogFragment {
         boolean create = model == null;
 
         if (create) {
-            model = new DiagramModel();
+            model = new UMDiagramModel();
             model.setId(diagram.getStore().getNewId());
             model.setSymbol("1");
         }
@@ -93,16 +92,13 @@ public class UMEditorCell extends DialogFragment {
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Random random = new Random();
-                int n = random.nextInt(1000);
 
-                String ns = Integer.toString(n + 1);
 
-                //set_symbol.setText(ns);
-                symbol_id.setText(ns);
+                String name = UMDiagramUtil.randomSymbol();
 
-                //diagram.getStore().loadLocalImage(getContext(), symbol, ns);
-                diagram.getStore().loadScaledImage(getContext(), symbol, ns, 80, 80);
+                symbol_id.setText(name);
+
+                UMDiagramUtil.loadScaledSymbol(getContext(), symbol, name, 80, 80);
             }
         });
 

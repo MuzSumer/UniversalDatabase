@@ -16,19 +16,19 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
-import universal.model.meta.Diagram;
+import universal.model.meta.UMDiagram;
 import universal.model.meta.UniversalModel;
 
 
 public class UMRemoveMany extends DialogFragment {
 
-    Diagram diagram;
+    UMDiagram diagram;
 
 
     LinearLayout selection;
     boolean mode;
 
-    public UMRemoveMany(Diagram set_diagram) {
+    public UMRemoveMany(UMDiagram set_diagram) {
         diagram = set_diagram;
     }
 
@@ -129,7 +129,7 @@ public class UMRemoveMany extends DialogFragment {
     }
 
 
-    private void refreshSelection(Diagram diagram, boolean mode) {
+    private void refreshSelection(UMDiagram diagram, boolean mode) {
 
         for (int p=0; p<selection.getChildCount(); p++) {
             CheckBox checkbox = (CheckBox) selection.getChildAt(p);
