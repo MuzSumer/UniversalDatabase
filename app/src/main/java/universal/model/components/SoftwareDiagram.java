@@ -30,7 +30,7 @@ import universal.database.R;
  *         sd.addR("add", android.R.drawable.ic_input_add);
  *         sd.bindActions(sd_action);
  */
-public class UMSoftwareDiagram {
+public class SoftwareDiagram {
 
 
     Context context;
@@ -44,12 +44,12 @@ public class UMSoftwareDiagram {
 
 
 
-    UMSoftwareController control;
-    public UMSoftwareController getControl() { return control; }
+    SoftwareController control;
+    public SoftwareController getControl() { return control; }
 
 
 
-    public UMSoftwareDiagram(Context set_context) {
+    public SoftwareDiagram(Context set_context) {
         context = set_context;
     }
 
@@ -80,7 +80,7 @@ public class UMSoftwareDiagram {
 
         display.addView(scroll);
 
-        control = new UMSoftwareController(context);
+        control = new SoftwareController(context);
         display.addView(control.creteControl());
 
         return display;

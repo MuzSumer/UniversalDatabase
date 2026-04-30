@@ -14,7 +14,7 @@ import java.util.ArrayList;
 /**
  * A collection of models with code to add/remove/manage models
  */
-public interface UMStore {
+public interface Store {
     int size();
 
     /**
@@ -23,7 +23,7 @@ public interface UMStore {
     void close();
 
 
-    ArrayList<UMUniversalModel> getModels();
+    ArrayList<UniversalModel> getModels();
 
     /**
      * root identification
@@ -51,24 +51,24 @@ public interface UMStore {
     /**
      * creates a default model by title and subject
      */
-    UMUniversalModel createDefaultModel(String title, String subject);
+    UniversalModel createDefaultModel(String title, String subject);
 
 
 
-    void copyModel(UMUniversalModel source, UMUniversalModel target);
+    void copyModel(UniversalModel source, UniversalModel target);
 
     /**
      * adds a specified model
      */
-    void addModel(UMUniversalModel model);
+    void addModel(UniversalModel model);
 
-    void insertModel(int position, UMUniversalModel model);
+    void insertModel(int position, UniversalModel model);
 
 
     /**
      * returns the model at position or null
      */
-    UMUniversalModel getModelAt(int position);
+    UniversalModel getModelAt(int position);
 
 
 
@@ -88,12 +88,12 @@ public interface UMStore {
     /**
      * finds a model by identification
      */
-    UMUniversalModel findModel(String model_id);
+    UniversalModel findModel(String model_id);
 
     /**
      * finds the first model that references the identified model
      */
-    UMUniversalModel findSource(String target_id);
+    UniversalModel findSource(String target_id);
 
 
     /**
@@ -106,51 +106,51 @@ public interface UMStore {
     /**
      * makes a model target to a source model
      */
-    void makeTarget(UMUniversalModel source, UMUniversalModel target);
+    void makeTarget(UniversalModel source, UniversalModel target);
 
     /**
      * the number of targets
      */
-    int getTargetCount(UMUniversalModel source);
+    int getTargetCount(UniversalModel source);
 
 
 
     /**
      * finds the elder sibling
      */
-    UMUniversalModel getElderSibling(UMUniversalModel model);
+    UniversalModel getElderSibling(UniversalModel model);
 
     /**
      * finds the younger sibling
      */
-    UMUniversalModel getYoungerSibling(UMUniversalModel model);
+    UniversalModel getYoungerSibling(UniversalModel model);
 
 
-    void swapModel(UMUniversalModel source, UMUniversalModel target);
+    void swapModel(UniversalModel source, UniversalModel target);
 
 
     /**
      * loads a local model from /data
      */
-    boolean loadLocalModel(UMDiagram diagram, String folder);
+    boolean loadLocalModel(Diagram diagram, String folder);
 
     /**
      * saves local model to /data
      */
-    boolean saveLocalModel(UMDiagram diagram, String folder);
+    boolean saveLocalModel(Diagram diagram, String folder);
 
 
 
     /**
      * loads a remote model from a server and starts the diagram
      */
-    boolean loadRemoteModel(UMDiagram diagram, String url);
+    boolean loadRemoteModel(Diagram diagram, String url);
 
     /**
      * deprecated: publish model instead
      * saves a xml model to a remote server
      */
-    boolean saveRemoteModel(UMDiagram diagram, String hostname, String username, String password, String url);
+    boolean saveRemoteModel(Diagram diagram, String hostname, String username, String password, String url);
 
 
 
@@ -158,7 +158,7 @@ public interface UMStore {
     /**
      * imports a remote model to the diagrams store
      */
-    boolean importModel(UMDiagram diagram, String url);
+    boolean importModel(Diagram diagram, String url);
 
 
     /**

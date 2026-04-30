@@ -16,19 +16,19 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMUniversalModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.UniversalModel;
 
 
-public class UMRemoveMany extends DialogFragment {
+public class RemoveMany extends DialogFragment {
 
-    UMDiagram diagram;
+    Diagram diagram;
 
 
     LinearLayout selection;
     boolean mode;
 
-    public UMRemoveMany(UMDiagram set_diagram) {
+    public RemoveMany(Diagram set_diagram) {
         diagram = set_diagram;
     }
 
@@ -62,7 +62,7 @@ public class UMRemoveMany extends DialogFragment {
         });
 
 
-        for (UMUniversalModel model : diagram.getStore().getModels()) {
+        for (UniversalModel model : diagram.getStore().getModels()) {
             CheckBox checkbox = new CheckBox(getContext());
             checkbox.setTextColor(Color.LTGRAY);
             checkbox.setContentDescription(model.getId());
@@ -87,7 +87,7 @@ public class UMRemoveMany extends DialogFragment {
 
                 if (checkbox.isChecked()) {
                     String id = checkbox.getContentDescription().toString();
-                    UMUniversalModel model = diagram.getStore().findModel(id);
+                    UniversalModel model = diagram.getStore().findModel(id);
                     String folder = model.getContent();
 
                     diagram.getStore().removeModel(id);
@@ -98,7 +98,7 @@ public class UMRemoveMany extends DialogFragment {
 
             // cleanup
             int p = 100;
-            for (UMUniversalModel model : diagram.getStore().getModels()) {
+            for (UniversalModel model : diagram.getStore().getModels()) {
                 model.setId(Integer.toString(p));
                 p++;
             }
@@ -129,12 +129,12 @@ public class UMRemoveMany extends DialogFragment {
     }
 
 
-    private void refreshSelection(UMDiagram diagram, boolean mode) {
+    private void refreshSelection(Diagram diagram, boolean mode) {
 
         for (int p=0; p<selection.getChildCount(); p++) {
             CheckBox checkbox = (CheckBox) selection.getChildAt(p);
 
-            UMUniversalModel model = diagram.getStore().getModelAt(p);
+            UniversalModel model = diagram.getStore().getModelAt(p);
 
             String s = "";
 

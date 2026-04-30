@@ -26,7 +26,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import universal.database.R;
 
-public class UMActivityBrowser extends AppCompatActivity {
+public class ActivityBrowser extends AppCompatActivity {
 
     String  title;
     String content;

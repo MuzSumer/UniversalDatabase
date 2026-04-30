@@ -11,27 +11,27 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import universal.database.R;
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMStore;
-import universal.model.meta.UMUniversalModel;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 /**
  * shows the model
  */
-public class UMActivityViewModel extends AppCompatActivity {
+public class ActivityViewModel extends AppCompatActivity {
 
 
-    UMDiagram expo;
-    public UMDiagram expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     String title;
     String namespace;
     String folder;
 
-    UMUniversalModel model;
+    UniversalModel model;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,10 +61,10 @@ public class UMActivityViewModel extends AppCompatActivity {
     }
 
     private void createStore() {
-        expo = new UMDiagramExpose(getApplicationContext(), null, null);
+        expo = new DiagramExpose(getApplicationContext(), null, null);
 
-        UMStore UMStore = new UMDiagramStore(expo(), namespace);
-        expo().createStore(UMStore, namespace, folder);
+        Store Store = new DiagramStore(expo(), namespace);
+        expo().createStore(Store, namespace, folder);
     }
 
     private void writeModelToView() {

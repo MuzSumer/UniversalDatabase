@@ -5,10 +5,10 @@ import android.view.View;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-public interface UMDiagram {
+public interface Diagram {
 
     Context getContext();
-    UMStore getStore();
+    Store getStore();
 
     /**
      * create the store
@@ -20,7 +20,7 @@ public interface UMDiagram {
      *     setFocus(null, false);
      * }
      */
-    boolean createStore(UMStore UMStore, String namespace, String folder);
+    boolean createStore(Store Store, String namespace, String folder);
 
 
 
@@ -43,7 +43,7 @@ public interface UMDiagram {
 
     void redraw(boolean full_redraw);
 
-    void selectAndFocusModel(UMUniversalModel model);
+    void selectAndFocusModel(UniversalModel model);
 
     void scrollToEnd();
     void scrollToTop();
@@ -62,32 +62,32 @@ public interface UMDiagram {
      * the root model of the diagram
      * @return root model or null
      */
-    UMUniversalModel getRootModel();
+    UniversalModel getRootModel();
 
     /**
      * the focused model of the diagram
      * @return focused model or null
      */
-    UMUniversalModel getSelectedModel();
+    UniversalModel getSelectedModel();
 
 
     /**
      * creates a UMUniversalModelAdapter
      */
-    RecyclerView.Adapter createModelAdapter(UMResponsiveModel parent, int layout);
+    RecyclerView.Adapter createModelAdapter(ResponsiveModel parent, int layout);
 
     /**
      * recursively removes descendants
      */
-    void removeTree(UMUniversalModel model);
+    void removeTree(UniversalModel model);
 
 
 
 
 
-    UMCell findCell(UMUniversalModel model);
-    UMCell addCell(UMUniversalModel model);
-    void removeCell(UMUniversalModel model);
+    Cell findCell(UniversalModel model);
+    Cell addCell(UniversalModel model);
+    void removeCell(UniversalModel model);
 
     RecyclerView getDiagram();
 

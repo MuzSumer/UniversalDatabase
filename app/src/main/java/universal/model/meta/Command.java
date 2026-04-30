@@ -3,11 +3,11 @@ package universal.model.meta;
 /**
  * Commands transform a model
  */
-public interface UMCommand {
+public interface Command {
 
-    UMDiagram expo();
+    Diagram expo();
 
-    void addModel(UMUniversalModel model);
+    void addModel(UniversalModel model);
 
     void removeModel(String id);
 }

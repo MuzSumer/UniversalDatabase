@@ -1,16 +1,32 @@
+/*
+    This file is part of windvolt.
+
+    created 2020 by Max Sumer
+*/
 package universal.model.impl;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 
-import universal.model.meta.UMUniversalModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 
-public class UMXMLStore {
+public class DiagramStore extends XMLStore implements Store {
 
-    private final ArrayList<UMUniversalModel> store = new ArrayList<>();
-    public ArrayList<UMUniversalModel> getModels() { return store; }
+    public DiagramStore(Diagram diagram, String set_namespace) {
+        setNamespace(set_namespace);
+
+        close();
+
+        //SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(diagram.getContext());
+
+    }//DiagramStore
+
+    private final ArrayList<UniversalModel> store = new ArrayList<>();
+    public ArrayList<UniversalModel> getModels() { return store; }
 
 
     final int rootId = 100;
@@ -26,7 +42,7 @@ public class UMXMLStore {
 
         int found = 1;
 
-        for (UMUniversalModel model : store) {
+        for (UniversalModel model : store) {
             int id = Integer.parseInt(model.getId());
             int d = id - rootId;
 
@@ -48,7 +64,7 @@ public class UMXMLStore {
     }//store clear
 
 
-    public UMUniversalModel getModelAt(int p) {
+    public UniversalModel getModelAt(int p) {
         if (p < 0) return null;
 
         if (p > size() - 1) return null;
@@ -56,10 +72,10 @@ public class UMXMLStore {
         return store.get(p);
     }//getModel
 
-    public UMUniversalModel getElderSibling(UMUniversalModel model) {
-        UMUniversalModel found = null;
+    public UniversalModel getElderSibling(UniversalModel model) {
+        UniversalModel found = null;
 
-        UMUniversalModel source = findSource(model.getId());
+        UniversalModel source = findSource(model.getId());
 
         if (source != null) {
             String[] targets = source.getTargets().split(",");
@@ -85,10 +101,10 @@ public class UMXMLStore {
     }
 
 
-    public UMUniversalModel getYoungerSibling(UMUniversalModel model) {
-        UMUniversalModel found = null;
+    public UniversalModel getYoungerSibling(UniversalModel model) {
+        UniversalModel found = null;
 
-        UMUniversalModel source = findSource(model.getId());
+        UniversalModel source = findSource(model.getId());
 
         if (source != null) {
             String[] targets = source.getTargets().split(",");
@@ -117,7 +133,7 @@ public class UMXMLStore {
     /* --------------------------------windvolt-------------------------------- */
 
 
-    public void copyModel(UMUniversalModel source, UMUniversalModel target) {
+    public void copyModel(UniversalModel source, UniversalModel target) {
         //target.setId(source.getId());
         target.setSymbol(source.getSymbol());
         target.setDate(source.getDate());
@@ -133,7 +149,7 @@ public class UMXMLStore {
 
         target.setTargets(source.getTargets());
     }
-    public void swapModel(UMUniversalModel s, UMUniversalModel t) {
+    public void swapModel(UniversalModel s, UniversalModel t) {
 
 
         String title = s.getTitle();
@@ -189,11 +205,11 @@ public class UMXMLStore {
         t.setLocation(location);
     }
 
-    public void addModel(UMUniversalModel model) {
+    public void addModel(UniversalModel model) {
         store.add(model);
     }//addModel
 
-    public void insertModel(int position, UMUniversalModel model) {
+    public void insertModel(int position, UniversalModel model) {
         store.add(position, model);
     }
 
@@ -208,7 +224,7 @@ public class UMXMLStore {
         }
 
 
-        UMUniversalModel model = getModelAt(position);
+        UniversalModel model = getModelAt(position);
 
         removeModel(model.getId());
 
@@ -217,7 +233,7 @@ public class UMXMLStore {
 
 
     public boolean removeModel(String id) {
-        UMUniversalModel model = findModel(id);
+        UniversalModel model = findModel(id);
 
         if (model == null) {
             return false;
@@ -237,7 +253,7 @@ public class UMXMLStore {
             return;
         }
 
-        for (UMUniversalModel model : store) {
+        for (UniversalModel model : store) {
 
             String t = model.getTargets();
             String[] targets = t.split(",");
@@ -256,12 +272,12 @@ public class UMXMLStore {
         }
     }//removeReferences
 
-    private void removeTree(UMUniversalModel source) {
+    private void removeTree(UniversalModel source) {
         String targets = source.getTargets();
         String[] alltargets = targets.split(",");
 
         for (String target : alltargets) {
-            UMUniversalModel model = findModel(target);
+            UniversalModel model = findModel(target);
             if (model != null) {
                 removeTree(model);
 
@@ -274,7 +290,7 @@ public class UMXMLStore {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    public UMUniversalModel findModel(String id) {
+    public UniversalModel findModel(String id) {
         if (id == null) {
             return null;
         }
@@ -282,9 +298,9 @@ public class UMXMLStore {
             return null;
         }
 
-        UMUniversalModel found = null;
+        UniversalModel found = null;
 
-        for (UMUniversalModel model : store) {
+        for (UniversalModel model : store) {
             String m_id = model.getId();
 
             if (m_id.equals(id)) {
@@ -299,7 +315,7 @@ public class UMXMLStore {
     }//findModel
 
 
-    public UMUniversalModel findSource(String target_id) {
+    public UniversalModel findSource(String target_id) {
 
         if (target_id == null) {
             return null;
@@ -308,9 +324,9 @@ public class UMXMLStore {
             return null;
         }
 
-        UMUniversalModel source = null;
+        UniversalModel source = null;
 
-        for (UMUniversalModel model : store) {
+        for (UniversalModel model : store) {
             String targets = model.getTargets();
 
             String[] alltargets = targets.split(",");
@@ -340,7 +356,7 @@ public class UMXMLStore {
     public boolean findContent(String content) {
         boolean found = false;
 
-        for (UMUniversalModel model : store) {
+        for (UniversalModel model : store) {
 
             if (content.equals(model.getSymbol())) {
 
@@ -357,7 +373,7 @@ public class UMXMLStore {
     /* --------------------------------windvolt-------------------------------- */
 
 
-    public void makeTarget(UMUniversalModel source, UMUniversalModel target) {
+    public void makeTarget(UniversalModel source, UniversalModel target) {
 
         if (source != null) {
             String targets = source.getTargets();
@@ -371,7 +387,7 @@ public class UMXMLStore {
     }//makeTarget
 
 
-    public int getTargetCount(UMUniversalModel source) {
+    public int getTargetCount(UniversalModel source) {
         String targets = source.getTargets();
         String[] alltargets = targets.split(",");
 
@@ -385,8 +401,8 @@ public class UMXMLStore {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    public UMUniversalModel createDefaultModel(String title, String subject) {
-        UMUniversalModel model = new UMDiagramModel();
+    public UniversalModel createDefaultModel(String title, String subject) {
+        UniversalModel model = new DiagramModel();
 
 
 
@@ -431,4 +447,5 @@ public class UMXMLStore {
             return id + "," + addendum;
         }
     }//appendId
+
 }

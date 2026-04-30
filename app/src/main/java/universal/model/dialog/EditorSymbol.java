@@ -18,16 +18,16 @@ import androidx.gridlayout.widget.GridLayout;
 
 import universal.database.R;
 import universal.model.UMDiagramUtil;
-import universal.model.meta.UMDiagram;
+import universal.model.meta.Diagram;
 
-public class UMEditorSymbol extends DialogFragment {
+public class EditorSymbol extends DialogFragment {
 
     final static int ISIZE = 104;
 
     String selected_symbol = "1";
 
 
-    UMDiagram diagram;
+    Diagram diagram;
     TextView symbol_text;
 
     ImageView image;
@@ -36,7 +36,7 @@ public class UMEditorSymbol extends DialogFragment {
     GridLayout symbols;
 
 
-    public UMEditorSymbol(UMDiagram set_diagram, TextView set_symboltext, ImageView set_image) {
+    public EditorSymbol(Diagram set_diagram, TextView set_symboltext, ImageView set_image) {
         diagram = set_diagram;
         symbol_text = set_symboltext;
         image = set_image;

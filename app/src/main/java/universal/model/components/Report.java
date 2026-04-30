@@ -21,13 +21,13 @@ import androidx.core.view.MenuCompat;
 import androidx.preference.PreferenceManager;
 
 import universal.database.R;
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMStore;
-import universal.model.meta.UMUniversalModel;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
-public class UMReport extends AppCompatActivity {
+public class Report extends AppCompatActivity {
 
 
     String namespace;
@@ -35,8 +35,8 @@ public class UMReport extends AppCompatActivity {
 
     String title;
 
-    UMDiagram expo;
-    public UMDiagram expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
     WebView web;
 
     boolean directPrint = false;
@@ -52,10 +52,10 @@ public class UMReport extends AppCompatActivity {
         folder = getIntent().getStringExtra("folder");
         title = getIntent().getStringExtra("title");
 
-        expo = new UMDiagramExpose(getApplicationContext(), null, null);
+        expo = new DiagramExpose(getApplicationContext(), null, null);
 
-        UMStore UMStore = new UMDiagramStore(expo, namespace);
-        expo.createStore(UMStore, namespace, folder);
+        Store Store = new DiagramStore(expo, namespace);
+        expo.createStore(Store, namespace, folder);
 
 
         ActionBar actionBar = getSupportActionBar();
@@ -140,7 +140,7 @@ public class UMReport extends AppCompatActivity {
 
     public String collectModels(String html) {
 
-        for (UMUniversalModel model : expo.getStore().getModels()) {
+        for (UniversalModel model : expo.getStore().getModels()) {
 
             boolean qualified = true;
 
@@ -168,7 +168,7 @@ public class UMReport extends AppCompatActivity {
         return html;
     }
 
-    public String ltrModel(UMUniversalModel model) {
+    public String ltrModel(UniversalModel model) {
         String html = "";
 
         {// outline table

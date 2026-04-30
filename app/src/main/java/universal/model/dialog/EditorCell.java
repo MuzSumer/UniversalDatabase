@@ -17,19 +17,19 @@ import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
 import universal.model.UMDiagramUtil;
-import universal.model.impl.UMDiagramModel;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UMUniversalModel;
+import universal.model.impl.DiagramModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
+import universal.model.meta.UniversalModel;
 
-public class UMEditorCell extends DialogFragment {
+public class EditorCell extends DialogFragment {
 
 
-    UMDiagram diagram;
-    UMResponsiveModel parent;
+    Diagram diagram;
+    ResponsiveModel parent;
 
-    UMUniversalModel model;
-    public UMEditorCell(UMDiagram set_diagram, UMResponsiveModel set_parent, UMUniversalModel set_model) {
+    UniversalModel model;
+    public EditorCell(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;
@@ -65,7 +65,7 @@ public class UMEditorCell extends DialogFragment {
         boolean create = model == null;
 
         if (create) {
-            model = new UMDiagramModel();
+            model = new DiagramModel();
             model.setId(diagram.getStore().getNewId());
             model.setSymbol("1");
         }
@@ -80,7 +80,7 @@ public class UMEditorCell extends DialogFragment {
             @Override
             public void onClick(View v) {
 
-                UMEditorSymbol d = new UMEditorSymbol(diagram, symbol_id, symbol);
+                EditorSymbol d = new EditorSymbol(diagram, symbol_id, symbol);
                 d.show(getChildFragmentManager(), "");
             }
 

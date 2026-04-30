@@ -34,24 +34,24 @@ import java.io.File;
 
 import universal.database.R;
 import universal.model.UMDiagramUtil;
-import universal.model.impl.UMDiagramModel;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UMUniversalModel;
+import universal.model.impl.DiagramModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
+import universal.model.meta.UniversalModel;
 
 
-public class UMEditorFolder extends DialogFragment {
+public class EditorFolder extends DialogFragment {
 
-    UMDiagram diagram;
+    Diagram diagram;
 
-    UMResponsiveModel parent;
-
-
-    UMUniversalModel model;
+    ResponsiveModel parent;
 
 
+    UniversalModel model;
 
-    public UMEditorFolder(UMDiagram set_diagram, UMResponsiveModel set_parent, UMUniversalModel set_model) {
+
+
+    public EditorFolder(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;
@@ -119,7 +119,7 @@ public class UMEditorFolder extends DialogFragment {
                 @Override
                 public void onClick(View v) {
 
-                    UMEditorSymbol d = new UMEditorSymbol(diagram, edit_symbol, image);
+                    EditorSymbol d = new EditorSymbol(diagram, edit_symbol, image);
                     d.show(getChildFragmentManager(), "");
                 }
 
@@ -215,7 +215,7 @@ public class UMEditorFolder extends DialogFragment {
                 dir.mkdirs();
 
 
-                model = new UMDiagramModel();
+                model = new DiagramModel();
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
 
@@ -223,7 +223,7 @@ public class UMEditorFolder extends DialogFragment {
                 //diagram.getStore().addModel(model);
 
 
-                UMUniversalModel source = diagram.getSelectedModel();
+                UniversalModel source = diagram.getSelectedModel();
                 if (source != null) {
                     //diagram.getStore().makeTarget(source, model);
                 }

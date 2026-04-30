@@ -16,28 +16,28 @@ import android.widget.TextView;
 import androidx.appcompat.content.res.AppCompatResources;
 
 import universal.database.R;
-import universal.model.meta.UMCell;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMUniversalModel;
+import universal.model.meta.Cell;
+import universal.model.meta.Diagram;
+import universal.model.meta.UniversalModel;
 
 
-public class UMAbstractCell extends LinearLayout implements UMCell {
+public class AbstractCell extends LinearLayout implements Cell {
 
-    UMDiagram diagram;
-    public UMDiagram getDiagram() { return diagram; }
+    Diagram diagram;
+    public Diagram getDiagram() { return diagram; }
 
-    UMUniversalModel model;
+    UniversalModel model;
     @Override
-    public UMUniversalModel getModel() {
+    public UniversalModel getModel() {
         return model;
     }
 
 
-    public UMAbstractCell(Context context) {
+    public AbstractCell(Context context) {
         super(context);
     }
 
-    public UMAbstractCell(UMDiagram set_diagram, UMUniversalModel set_model, int set_iw, int set_ih) {
+    public AbstractCell(Diagram set_diagram, UniversalModel set_model, int set_iw, int set_ih) {
         super(set_diagram.getContext());
 
         diagram = set_diagram;

@@ -9,9 +9,11 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.widget.AppCompatImageButton;
+
 import universal.database.R;
 
-public class UMSoftwareController {
+public class SoftwareController {
 
     Context context;
 
@@ -40,7 +42,7 @@ public class UMSoftwareController {
 
 
 
-    public UMSoftwareController(Context set_context) {
+    public SoftwareController(Context set_context) {
         context = set_context;
     }
 
@@ -142,7 +144,7 @@ public class UMSoftwareController {
 
 
 
-    class StyleButton extends ImageButton {
+    class StyleButton extends AppCompatImageButton {
 
         public StyleButton(Context context) {
             super(context);

@@ -11,20 +11,20 @@ import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMUniversalModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.UniversalModel;
 
 
-public class UMCellNetwork extends UMAbstractCell {
+public class CellNetwork extends AbstractCell {
 
 
     TextView marker;
 
-    public UMCellNetwork(Context context) {
+    public CellNetwork(Context context) {
         super(context);
     }
 
-    public UMCellNetwork(UMDiagram diagram, UMUniversalModel model, int iw, int ih) {
+    public CellNetwork(Diagram diagram, UniversalModel model, int iw, int ih) {
         super(diagram, model, iw, ih);
 
 

@@ -13,11 +13,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMUniversalModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.UniversalModel;
 
 
-public class UMCellNavigator extends UMAbstractCell {
+public class CellNavigator extends AbstractCell {
 
 
     final static int size = 100;
@@ -26,11 +26,11 @@ public class UMCellNavigator extends UMAbstractCell {
 
     public ImageView getNavigator() { return navigator; }
 
-    public UMCellNavigator(Context context) {
+    public CellNavigator(Context context) {
         super(context);
     }
 
-    public UMCellNavigator(UMDiagram diagram, UMUniversalModel model, int iw, int ih) {
+    public CellNavigator(Diagram diagram, UniversalModel model, int iw, int ih) {
         super(diagram, model, iw, ih);
 
         setOrientation(LinearLayout.HORIZONTAL);

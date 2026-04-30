@@ -19,22 +19,22 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import universal.model.components.UMSoftwareDiagram;
-import universal.model.dialog.UMEditorProperties;
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UMStore;
-import universal.model.meta.UMUniversalModel;
+import universal.model.components.SoftwareDiagram;
+import universal.model.dialog.EditorProperties;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 
-public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
+public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     final static String namespace = "guide.xml";
 
-    UMDiagram expo;
-    public UMDiagram expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     @RequiresApi(api = Build.VERSION_CODES.Q)
@@ -58,7 +58,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
 
         //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
-        UMSoftwareDiagram sd = new UMSoftwareDiagram(getApplicationContext());
+        SoftwareDiagram sd = new SoftwareDiagram(getApplicationContext());
         View view = sd.creteDiagram();
 
         setContentView(view);
@@ -95,17 +95,17 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
 
 
     private void addGuideTopic(String title, String subject, String content) {
-        UMUniversalModel model = expo().getStore().createDefaultModel(title, subject);
+        UniversalModel model = expo().getStore().createDefaultModel(title, subject);
         model.setSymbol("");
         model.setContent(content);
     }
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new UMDiagramExpose(getApplicationContext(), diagram, scroll);
+        expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
-        UMStore UMStore = new UMDiagramStore(expo(), namespace);
+        Store Store = new DiagramStore(expo(), namespace);
 
-        expo().createStore(UMStore, namespace, "");
+        expo().createStore(Store, namespace, "");
 
         expo().getStore().close();
 
@@ -136,7 +136,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
     }
 
 
-    private void registerActions(UMSoftwareDiagram sd) {
+    private void registerActions(SoftwareDiagram sd) {
 
 
         sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
@@ -159,16 +159,16 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
 
 
     @Override
-    public void submitModel(UMUniversalModel model) {
+    public void submitModel(UniversalModel model) {
 
     }
 
     @Override
-    public void submitNewModel(UMUniversalModel model) {
+    public void submitNewModel(UniversalModel model) {
 
     }
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -181,7 +181,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
          */
 
-        UMDiagramExpose.UMUniversalModelViewHolder mv = (UMDiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
 
 
 
@@ -217,7 +217,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
             boolean focused = id.equals(expo().getSelected());
             expo().setFocus(id, false);
@@ -233,12 +233,12 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
 
 
 
-            UMUniversalModel focused = expo().getSelectedModel();
+            UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
@@ -266,7 +266,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-            UMEditorProperties editor = new UMEditorProperties(expo(), AppGuide.this, model,
+            EditorProperties editor = new EditorProperties(expo(), AppGuide.this, model,
                     types, states);
             editor.show(getSupportFragmentManager(), "");
         }
@@ -276,7 +276,7 @@ public class AppGuide extends AppCompatActivity implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
             boolean isFocus = id.equals(expo().getSelected());
 

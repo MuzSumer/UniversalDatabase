@@ -29,31 +29,31 @@ import java.util.Arrays;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.model.UMDiagramUtil;
-import universal.model.components.UMReport;
-import universal.model.components.UMSoftwareDiagram;
-import universal.model.dialog.UMEditorProperties;
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramModel;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UMStore;
-import universal.model.meta.UMUniversalModel;
+import universal.model.components.Report;
+import universal.model.components.SoftwareDiagram;
+import universal.model.dialog.EditorProperties;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramModel;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 /**
  * NetworkNavigator shows e sectioned list of models
  */
-public class NavigatorFragment extends Fragment implements UMResponsiveModel {
+public class NavigatorFragment extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "navigator.xml";
 
-    UMDiagram expo;
-    public UMDiagram expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
-    UMDiagramExpose master;
-    public UMDiagramExpose master() { return master; }
+    DiagramExpose master;
+    public DiagramExpose master() { return master; }
 
 
 
@@ -84,25 +84,25 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new UMDiagramExpose(getContext(), diagram, scroll);
+        expo = new DiagramExpose(getContext(), diagram, scroll);
 
-        UMStore UMStore = new UMDiagramStore(expo(), namespace);
+        Store Store = new DiagramStore(expo(), namespace);
 
-        expo().createStore(UMStore, namespace, "");
+        expo().createStore(Store, namespace, "");
 
         expo().getStore().close();
 
 
 
-        master = new UMDiagramExpose(getContext(), null, null);
+        master = new DiagramExpose(getContext(), null, null);
 
-        UMStore = new UMDiagramStore(master(), "network.xml");
-        master().createStore(UMStore, "network.xml", "");
+        Store = new DiagramStore(master(), "network.xml");
+        master().createStore(Store, "network.xml", "");
 
-        UMUniversalModel master = master().getStore().findModel(expo().getStore().getRootId());
+        UniversalModel master = master().getStore().findModel(expo().getStore().getRootId());
 
         if (master != null) {
-            UMUniversalModel root = new UMDiagramModel();
+            UniversalModel root = new DiagramModel();
 
             expo().getStore().copyModel(master, root);
             root.setId(master.getId());
@@ -114,11 +114,11 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
     }
 
 
-    public void submitModel(UMUniversalModel model) {
+    public void submitModel(UniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
 
-        UMUniversalModel master = master().getStore().findModel(model.getId());
+        UniversalModel master = master().getStore().findModel(model.getId());
 
         if (master != null) {
             expo().getStore().copyModel(model, master);
@@ -126,15 +126,15 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         }
     }
 
-    public void submitNewModel(UMUniversalModel model) {
+    public void submitNewModel(UniversalModel model) {
 
-        UMUniversalModel home = null;
+        UniversalModel home = null;
 
         model.setId(master().getStore().getNewId());
         expo().getStore().addModel(model);
 
 
-        UMUniversalModel source = expo().getSelectedModel();
+        UniversalModel source = expo().getSelectedModel();
         if (source != null) {
 
             // the source diagram parent
@@ -148,7 +148,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         }
 
         // create a new model for the source diagram
-        UMUniversalModel master = new UMDiagramModel();
+        UniversalModel master = new DiagramModel();
         master.setId(model.getId());
 
         // copy the new model
@@ -180,7 +180,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
         String body = "<username>\n\n";
 
-        for (UMUniversalModel model : expo().getStore().getModels()) {
+        for (UniversalModel model : expo().getStore().getModels()) {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -196,7 +196,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         switch (action) {
 
             case "add":
-                UMUniversalModel model = new UMDiagramModel();
+                UniversalModel model = new DiagramModel();
 
                 model.setTitle("title");
                 model.setSubject("subject");
@@ -226,7 +226,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
                     dialog.dismiss();
 
-                    UMUniversalModel selected = expo().getSelectedModel();
+                    UniversalModel selected = expo().getSelectedModel();
                     if (selected == null) return;
 
                     expo().removeTree(selected);
@@ -273,7 +273,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
                 Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                 Welcome.say(getString(R.string.action_data_warning));
 
-                Intent share = new Intent(getContext(), UMReport.class);
+                Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("namespace", namespace);
                 share.putExtra("folder", "");
                 share.putExtra("title", "Netzerk");
@@ -320,7 +320,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
                 v -> { performAction("search");}
         );
     }
-    private void registerActions(UMSoftwareDiagram sd) {
+    private void registerActions(SoftwareDiagram sd) {
 
 
         sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
@@ -345,9 +345,9 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
     int more = android.R.drawable.ic_media_play;
     int less = android.R.drawable.arrow_down_float;
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        UMDiagramExpose.UMUniversalModelViewHolder mv = (UMDiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -426,7 +426,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
-        UMUniversalModel source = expo.getStore().findModel(expo.getSelected());
+        UniversalModel source = expo.getStore().findModel(expo.getSelected());
         if (source == null) {
             Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
@@ -441,7 +441,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UMUniversalModel older = expo.getStore().getModelAt(p1);
+            UniversalModel older = expo.getStore().getModelAt(p1);
             expo.getStore().swapModel(source, older);
             expo.setSelected(older.getId());
 
@@ -457,7 +457,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
             if (p1 > expo.getStore().size() - 1) { return false; }
 
 
-            UMUniversalModel younger = expo.getStore().getModelAt(p1);
+            UniversalModel younger = expo.getStore().getModelAt(p1);
             expo.getStore().swapModel(source, younger);
             expo.setSelected(younger.getId());
 
@@ -474,7 +474,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         int found = -1;
 
         int p = 0;
-        for (UMUniversalModel model : expo.getStore().getModels()) {
+        for (UniversalModel model : expo.getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first
@@ -491,13 +491,13 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
 
 
-    private void showTargets(UMUniversalModel model) {
+    private void showTargets(UniversalModel model) {
 
         int position = 0;
 
         // find position
         int i = 0;
-        for (UMUniversalModel im : expo().getStore().getModels()) {
+        for (UniversalModel im : expo().getStore().getModels()) {
             if (im.getId().equals(model.getId())) position = i+1;
             i++;
         }
@@ -509,10 +509,10 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UMUniversalModel master = master().getStore().findModel(target_id);
+                UniversalModel master = master().getStore().findModel(target_id);
 
                 if (master != null) {
-                    UMUniversalModel newmodel = new UMDiagramModel();
+                    UniversalModel newmodel = new DiagramModel();
 
                     expo().getStore().copyModel(master, newmodel);
                     newmodel.setId(target_id);
@@ -525,7 +525,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
     }
 
-    private void hideTargets(UMUniversalModel model) {
+    private void hideTargets(UniversalModel model) {
         String targets = model.getTargets();
 
         String[] list = targets.split(",");
@@ -534,7 +534,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
             if (!target_id.isEmpty()) {
 
 
-                UMUniversalModel target = expo().getStore().findModel(target_id);
+                UniversalModel target = expo().getStore().findModel(target_id);
                 if (target != null) {
                     hideTargets(target);
 
@@ -552,7 +552,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
 
 
-    private boolean isExpanded(UMUniversalModel model) {
+    private boolean isExpanded(UniversalModel model) {
 
         String targets = model.getTargets();
 
@@ -563,7 +563,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
 
         for (String target_id : list) {
             if (!target_id.isEmpty()) {
-                UMUniversalModel target = expo().getStore().findModel(target_id);
+                UniversalModel target = expo().getStore().findModel(target_id);
 
                 if (target == null) expanded = false;
             }//empty
@@ -572,10 +572,10 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         return expanded;
     }
 
-    private int modelLevel(UMUniversalModel model) {
+    private int modelLevel(UniversalModel model) {
         int level = 0;
 
-        UMUniversalModel source = expo().getStore().findSource(model.getId());
+        UniversalModel source = expo().getStore().findSource(model.getId());
 
         while (source != null) {
             level++;
@@ -594,9 +594,9 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
-            UMUniversalModel focused = expo().getSelectedModel();
+            UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
@@ -628,7 +628,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
 
             boolean focused = id.equals(expo().getSelected());
@@ -647,11 +647,11 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
 
 
-            UMUniversalModel focused = expo().getSelectedModel();
+            UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().setFocus(model.getId(), false);
@@ -680,7 +680,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
             String[] array_state = res.getStringArray(R.array.state);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            UMEditorProperties editor = new UMEditorProperties(expo(), NavigatorFragment.this, model,
+            EditorProperties editor = new EditorProperties(expo(), NavigatorFragment.this, model,
                     types, states);
             editor.show(getChildFragmentManager(), "");
         }
@@ -690,7 +690,7 @@ public class NavigatorFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
             if (!expo().getSelected().equals(id)) {
 

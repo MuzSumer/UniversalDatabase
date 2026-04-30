@@ -21,17 +21,17 @@
         <activity android:name=".AppGuide" />
         <activity android:name=".AppGuideWithVideo" />
 
-        <activity android:name="universal.model.components.UMReport" />
+        <activity android:name="universal.model.components.Report" />
         <activity android:name=".diagram.NetworkReport" />
 
-        <activity android:name="universal.model.components.UMArchiveActivity" />
+        <activity android:name="universal.model.components.ArchiveActivity" />
 
-        <activity android:name="universal.model.components.UMArchiveditActivity" />
-        <activity android:name="universal.model.components.UMNavigatorActivity" />
-        <activity android:name="universal.model.components.UMActivityViewModel" />
+        <activity android:name="universal.model.components.ArchiveditActivity" />
+        <activity android:name="universal.model.components.NavigatorActivity" />
+        <activity android:name="universal.model.components.ActivityViewModel" />
 
 
-        <activity android:name="universal.model.components.UMActivityBrowser" />
+        <activity android:name="universal.model.components.ActivityBrowser" />
 
 
         <activity

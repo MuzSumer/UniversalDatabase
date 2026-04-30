@@ -21,13 +21,13 @@ import java.text.DecimalFormat;
 import java.util.Random;
 
 import universal.database.R;
-import universal.model.components.UMActivityBrowser;
-import universal.model.components.UMActivityViewModel;
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMStore;
-import universal.model.meta.UMUniversalModel;
+import universal.model.components.ActivityBrowser;
+import universal.model.components.ActivityViewModel;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 public final class UMDiagramUtil {
 
@@ -289,12 +289,12 @@ public final class UMDiagramUtil {
 
     public static void openCell(Activity activity, String namespace, String folder, String id) {
 
-        UMDiagram diagram = new UMDiagramExpose(activity, null, null);
-        UMStore UMStore = new UMDiagramStore(diagram, namespace);
+        Diagram diagram = new DiagramExpose(activity, null, null);
+        Store Store = new DiagramStore(diagram, namespace);
 
-        diagram.createStore(UMStore, namespace, folder);
+        diagram.createStore(Store, namespace, folder);
 
-        UMUniversalModel model = diagram.getStore().findModel(id);
+        UniversalModel model = diagram.getStore().findModel(id);
         if (model == null) return;
 
 
@@ -303,7 +303,7 @@ public final class UMDiagramUtil {
 
 
         if (content.isEmpty()) {
-            Intent intent = new Intent(activity, UMActivityViewModel.class);
+            Intent intent = new Intent(activity, ActivityViewModel.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("namespace", namespace);
             intent.putExtra("folder", folder);
@@ -318,7 +318,7 @@ public final class UMDiagramUtil {
         if (UMDiagramUtil.isRemote(content)) {
             Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(activity, UMActivityBrowser.class);
+            Intent intent = new Intent(activity, ActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", content);
 
@@ -332,7 +332,7 @@ public final class UMDiagramUtil {
 
             Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(activity, UMActivityBrowser.class);
+            Intent intent = new Intent(activity, ActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
 

@@ -22,28 +22,28 @@ import androidx.recyclerview.widget.RecyclerView;
 import universal.database.R;
 import universal.database.Welcome;
 import universal.model.UMDiagramUtil;
-import universal.model.components.UMArchiveActivity;
-import universal.model.components.UMReport;
-import universal.model.components.UMSoftwareDiagram;
-import universal.model.dialog.UMEditorFolder;
-import universal.model.dialog.UMRemoveFolder;
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UMStore;
-import universal.model.meta.UMUniversalModel;
+import universal.model.components.ArchiveActivity;
+import universal.model.components.Report;
+import universal.model.components.SoftwareDiagram;
+import universal.model.dialog.EditorFolder;
+import universal.model.dialog.RemoveFolder;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
+import universal.model.meta.Store;
+import universal.model.meta.UniversalModel;
 
 /**
  * ArchiveFragment manages expose stored in folders
  */
-public class ArchiveFragment extends Fragment implements UMResponsiveModel {
+public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
 
     final static String namespace = "archive.xml";
 
-    UMDiagram expo;
-    public UMDiagram expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
 
@@ -78,20 +78,20 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
 
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new UMDiagramExpose(getContext(), diagram, scroll);
+        expo = new DiagramExpose(getContext(), diagram, scroll);
 
-        UMStore UMStore = new UMDiagramStore(expo(), namespace);
+        Store Store = new DiagramStore(expo(), namespace);
 
-        expo().createStore(UMStore, namespace, "");
+        expo().createStore(Store, namespace, "");
     }
 
 
-    public void submitModel(UMUniversalModel model) {
+    public void submitModel(UniversalModel model) {
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
     }
 
-    public void submitNewModel(UMUniversalModel model) {
+    public void submitNewModel(UniversalModel model) {
         expo().getStore().addModel(model);
         expo().getStore().saveLocalModel(expo(), expo().getFolder());
         expo().redraw(true);
@@ -102,7 +102,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
 
         String body = "<username>\n\n";
 
-        for (UMUniversalModel model : expo().getStore().getModels()) {
+        for (UniversalModel model : expo().getStore().getModels()) {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -119,17 +119,17 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         switch (action) {
 
             case "add":
-                UMUniversalModel model = null;
+                UniversalModel model = null;
 
 
-                UMEditorFolder add = new UMEditorFolder(expo(), ArchiveFragment.this, model);
+                EditorFolder add = new EditorFolder(expo(), ArchiveFragment.this, model);
                 add.show(getChildFragmentManager(), "");
 
                 break;
 
             case "remove":
 
-                UMRemoveFolder remove = new UMRemoveFolder(expo());
+                RemoveFolder remove = new RemoveFolder(expo());
                 remove.show(getChildFragmentManager(), "remove");
 
                 break;
@@ -143,7 +143,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
                 Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
                 Welcome.say(getString(R.string.action_data_warning));
 
-                Intent share = new Intent(getContext(), UMReport.class);
+                Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("namespace", namespace);
                 share.putExtra("folder", "");
                 share.putExtra("title", "Archive");
@@ -190,7 +190,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         );
     }
 
-    private void registerActions(UMSoftwareDiagram sd) {
+    private void registerActions(SoftwareDiagram sd) {
 
 
         sd.addL("share", android.R.drawable.ic_menu_sort_by_size);
@@ -219,9 +219,9 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
 
 
 
-    public void customizeModelView(RecyclerView.ViewHolder set_mv, UMUniversalModel model) {
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        UMDiagramExpose.UMUniversalModelViewHolder mv = (UMDiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -255,7 +255,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
         UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
-        UMUniversalModel focused = expo().getSelectedModel();
+        UniversalModel focused = expo().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
         if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
@@ -298,7 +298,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
             boolean focused = id.equals(expo().getSelected());
 
@@ -313,13 +313,13 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
             Welcome.speak(model.getSubject());
 
 
 
-            UMUniversalModel focused = expo().getSelectedModel();
+            UniversalModel focused = expo().getSelectedModel();
 
             if (focused == null) {
                 expo().selectAndFocusModel(model);
@@ -337,7 +337,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
             }
 
 
-            UMEditorFolder editor = new UMEditorFolder(expo(), ArchiveFragment.this, model);
+            EditorFolder editor = new EditorFolder(expo(), ArchiveFragment.this, model);
             editor.show(getChildFragmentManager(), "");
         }
     }
@@ -346,7 +346,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UMUniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = expo().getStore().findModel(id);
 
             boolean isFocused = id.equals(expo().getSelected());
 
@@ -358,7 +358,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
             }
 
 
-            Intent open = new Intent(getActivity(), UMArchiveActivity.class);
+            Intent open = new Intent(getActivity(), ArchiveActivity.class);
             open.putExtra("namespace", "model.xml");
             open.putExtra("folder", model.getContent());
             open.putExtra("title", model.getSubject());
@@ -467,7 +467,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
-        UMUniversalModel source = expo().getStore().findModel(expo().getSelected());
+        UniversalModel source = expo().getStore().findModel(expo().getSelected());
         if (source == null) {
             Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
@@ -482,7 +482,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UMUniversalModel older = expo().getStore().getModelAt(p1);
+            UniversalModel older = expo().getStore().getModelAt(p1);
             expo().getStore().swapModel(source, older);
             expo().setSelected(older.getId());
 
@@ -498,7 +498,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
             if (p1 > expo().getStore().size() - 1) { return false; }
 
 
-            UMUniversalModel younger = expo().getStore().getModelAt(p1);
+            UniversalModel younger = expo().getStore().getModelAt(p1);
             expo().getStore().swapModel(source, younger);
             expo().setSelected(younger.getId());
 
@@ -515,7 +515,7 @@ public class ArchiveFragment extends Fragment implements UMResponsiveModel {
         int found = -1;
 
         int p = 0;
-        for (UMUniversalModel model : expo().getStore().getModels()) {
+        for (UniversalModel model : expo().getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first

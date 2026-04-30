@@ -7,17 +7,17 @@ import android.widget.TextView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-import universal.model.impl.UMDiagramExpose;
-import universal.model.impl.UMDiagramStore;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMStore;
+import universal.model.impl.DiagramExpose;
+import universal.model.impl.DiagramStore;
+import universal.model.meta.Diagram;
+import universal.model.meta.Store;
 
 public class AppBackup extends AppCompatActivity {
 
     String namespace = "pool.xml";
 
-    UMDiagram expo;
-    public UMDiagram expo() { return expo; }
+    Diagram expo;
+    public Diagram expo() { return expo; }
 
 
     @Override
@@ -61,9 +61,9 @@ public class AppBackup extends AppCompatActivity {
 
 
     private void createStore() {
-        expo = new UMDiagramExpose(getApplicationContext(), null, null);
+        expo = new DiagramExpose(getApplicationContext(), null, null);
 
-        UMStore store = new UMDiagramStore(expo(), namespace);
+        Store store = new DiagramStore(expo(), namespace);
         expo().createStore(store, namespace, "");
     }
 

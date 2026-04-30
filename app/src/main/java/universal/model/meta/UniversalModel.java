@@ -1,6 +1,6 @@
 package universal.model.meta;
 
-public interface UMUniversalModel {
+public interface UniversalModel {
 
     final String N_ID = "id";
     final String N_TYPE = "type";

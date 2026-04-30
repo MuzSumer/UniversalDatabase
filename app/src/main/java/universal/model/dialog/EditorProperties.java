@@ -38,23 +38,23 @@ import java.util.ArrayList;
 
 import universal.database.R;
 import universal.model.UMDiagramUtil;
-import universal.model.impl.UMDiagramModel;
-import universal.model.meta.UMDiagram;
-import universal.model.meta.UMResponsiveModel;
-import universal.model.meta.UMUniversalModel;
+import universal.model.impl.DiagramModel;
+import universal.model.meta.Diagram;
+import universal.model.meta.ResponsiveModel;
+import universal.model.meta.UniversalModel;
 
 
-public class UMEditorProperties extends DialogFragment {
+public class EditorProperties extends DialogFragment {
 
-    UMDiagram diagram;
+    Diagram diagram;
 
-    UMResponsiveModel parent;
+    ResponsiveModel parent;
 
-    UMUniversalModel model;
+    UniversalModel model;
 
 
-    public UMEditorProperties(UMDiagram set_diagram, UMResponsiveModel set_parent, UMUniversalModel set_model,
-                              ArrayList<String> set_types, ArrayList<String> set_states) {
+    public EditorProperties(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model,
+                            ArrayList<String> set_types, ArrayList<String> set_states) {
         diagram = set_diagram;
         parent = set_parent;
         types = set_types;
@@ -184,7 +184,7 @@ public class UMEditorProperties extends DialogFragment {
 
             image.setOnClickListener(v -> {
 
-                UMEditorSymbol d = new UMEditorSymbol(diagram, edit_symbol, image);
+                EditorSymbol d = new EditorSymbol(diagram, edit_symbol, image);
                 d.show(getChildFragmentManager(), "");
             });
 
@@ -288,14 +288,14 @@ public class UMEditorProperties extends DialogFragment {
         builder.setPositiveButton(okay, (dialog, id) -> {
 
             if (create) {
-                model = new UMDiagramModel();
+                model = new DiagramModel();
                 model.setId(new_id);
                 model.setDate(diagram.getStore().today());
 
                 //diagram.getStore().addModel(model);
                 parent.submitNewModel(model);
 
-                UMUniversalModel source = diagram.getSelectedModel();
+                UniversalModel source = diagram.getSelectedModel();
                 if (source != null) {
                     //diagram.getStore().makeTarget(source, model);
                 }

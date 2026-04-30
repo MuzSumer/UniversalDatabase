@@ -14,13 +14,13 @@ import android.widget.TextView;
 /**
  * grafical representaion of a model
  */
-public interface UMCell {
+public interface Cell {
 
     /**
      * cell model
      * @return @NonNull model
      */
-    UMUniversalModel getModel();
+    UniversalModel getModel();
 
     ImageView getNavigator();
     void setSpace(int value);
