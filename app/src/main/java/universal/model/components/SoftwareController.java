@@ -149,7 +149,7 @@ public class SoftwareController {
         public StyleButton(Context context) {
             super(context);
             //super(context, null, android.R.style.Theme_Material);
-            //1super(context, null, android.R.style.Widget_Material_Button_Borderless_Colored);
+            //super(context, null, android.R.style.Widget_Material_Button_Borderless_Colored);
             //super(new ContextThemeWrapper(context, android.R.style.Theme_Material_NoActionBar));
 
         }
