@@ -16,19 +16,19 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.UniversalModel;
 
 
 public class RemoveMany extends DialogFragment {
 
-    Diagram diagram;
+    UniversalDiagram diagram;
 
 
     LinearLayout selection;
     boolean mode;
 
-    public RemoveMany(Diagram set_diagram) {
+    public RemoveMany(UniversalDiagram set_diagram) {
         diagram = set_diagram;
     }
 
@@ -103,7 +103,7 @@ public class RemoveMany extends DialogFragment {
                 p++;
             }
 
-            diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+            diagram.getStore().saveModel(diagram);
 
             diagram.setFocus("", false);
             diagram.redraw(true);
@@ -129,7 +129,7 @@ public class RemoveMany extends DialogFragment {
     }
 
 
-    private void refreshSelection(Diagram diagram, boolean mode) {
+    private void refreshSelection(UniversalDiagram diagram, boolean mode) {
 
         for (int p=0; p<selection.getChildCount(); p++) {
             CheckBox checkbox = (CheckBox) selection.getChildAt(p);

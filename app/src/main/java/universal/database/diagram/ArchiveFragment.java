@@ -21,17 +21,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
 import universal.model.components.ArchiveActivity;
 import universal.model.components.Report;
 import universal.model.components.SoftwareDiagram;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.dialog.EditorFolder;
 import universal.model.dialog.RemoveFolder;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -42,8 +43,8 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
     final static String namespace = "archive.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
 
@@ -80,20 +81,20 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
         expo = new DiagramExpose(getContext(), diagram, scroll);
 
-        Store Store = new DiagramStore(expo(), namespace);
+        UniversalStore store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
 
-        expo().createStore(Store, namespace, "");
+        expo().createStore(store, namespace, "");
     }
 
 
     public void submitModel(UniversalModel model) {
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
     }
 
     public void submitNewModel(UniversalModel model) {
         expo().getStore().addModel(model);
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
         expo().scrollToEnd();
     }
@@ -221,7 +222,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
 
         /*
         mv.getTitle().setOnClickListener(selectCell());
@@ -253,7 +254,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
 
         // model editor
         mv.getImage().setOnClickListener(editCell());
-        UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
+        UniversalDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
         UniversalModel focused = expo().getSelectedModel();
 
@@ -486,7 +487,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
             expo().getStore().swapModel(source, older);
             expo().setSelected(older.getId());
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
 
             expo().redraw(true);
             expo().setFocus(expo().getSelected(), false);
@@ -502,7 +503,7 @@ public class ArchiveFragment extends Fragment implements ResponsiveModel {
             expo().getStore().swapModel(source, younger);
             expo().setSelected(younger.getId());
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
 
             expo().redraw(true);
             expo().setFocus(expo().getSelected(), false);

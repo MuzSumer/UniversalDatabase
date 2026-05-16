@@ -33,16 +33,16 @@ import androidx.fragment.app.DialogFragment;
 import java.io.File;
 
 import universal.database.R;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
 import universal.model.impl.DiagramModel;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 
 public class EditorFolder extends DialogFragment {
 
-    Diagram diagram;
+    UniversalDiagram diagram;
 
     ResponsiveModel parent;
 
@@ -51,7 +51,7 @@ public class EditorFolder extends DialogFragment {
 
 
 
-    public EditorFolder(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
+    public EditorFolder(UniversalDiagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;
@@ -107,7 +107,7 @@ public class EditorFolder extends DialogFragment {
             if (!create) selected_symbol = model.getSymbol();
             if (selected_symbol == "") selected_symbol = "1";
 
-            UMDiagramUtil.loadSymbol(getContext(), image, selected_symbol);
+            UniversalDiagramUtil.loadSymbol(getContext(), image, selected_symbol);
 
 
             TextView set_id = view.findViewById(R.id.set_id);
@@ -130,12 +130,12 @@ public class EditorFolder extends DialogFragment {
                 @Override
                 public void onClick(View v) {
 
-                    String name = UMDiagramUtil.randomSymbol();
+                    String name = UniversalDiagramUtil.randomSymbol();
 
                     //set_symbol.setText(ns);
                     edit_symbol.setText(name);
 
-                    UMDiagramUtil.loadSymbol(getContext(), image, name);
+                    UniversalDiagramUtil.loadSymbol(getContext(), image, name);
                 }
             });
 
@@ -232,9 +232,9 @@ public class EditorFolder extends DialogFragment {
 
 
             model.setSymbol(edit_symbol.getText().toString());
-            model.setTitle(UMDiagramUtil.trim(edit_title));
-            model.setSubject(UMDiagramUtil.trim(edit_subject));
-            model.setContent(UMDiagramUtil.trim(edit_content));
+            model.setTitle(UniversalDiagramUtil.trim(edit_title));
+            model.setSubject(UniversalDiagramUtil.trim(edit_subject));
+            model.setContent(UniversalDiagramUtil.trim(edit_content));
 
 
 

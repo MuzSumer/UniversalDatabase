@@ -7,17 +7,18 @@ import android.widget.TextView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import universal.model.data.AndroidXMLConnector;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalDiagram;
+import universal.model.meta.UniversalStore;
 
 public class AppBackup extends AppCompatActivity {
 
     String namespace = "pool.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
     @Override
@@ -49,10 +50,10 @@ public class AppBackup extends AppCompatActivity {
         load.setOnClickListener(v -> {
 
 
-            expo().getStore().loadRemoteModel(expo(), url);
+            expo().getStore().loadModel(expo());
 
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
 
         });
 
@@ -63,7 +64,7 @@ public class AppBackup extends AppCompatActivity {
     private void createStore() {
         expo = new DiagramExpose(getApplicationContext(), null, null);
 
-        Store store = new DiagramStore(expo(), namespace);
+        UniversalStore store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
         expo().createStore(store, namespace, "");
     }
 

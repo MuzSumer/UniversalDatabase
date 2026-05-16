@@ -31,14 +31,15 @@ import java.util.Comparator;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -51,8 +52,8 @@ import universal.model.meta.UniversalModel;
  */
 public class ArchiveActivity extends AppCompatActivity implements ResponsiveModel {
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
     String namespace;
     String folder;
@@ -122,27 +123,27 @@ public class ArchiveActivity extends AppCompatActivity implements ResponsiveMode
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
         expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
-        Store Store = new DiagramStore(expo(), namespace);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
 
         expo().createStore(Store, namespace, folder);
 
         if (expo().getStore().size() < 0) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             model.setSymbol("1");
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
         }
     }
 
 
 
     public void submitModel(UniversalModel model) {
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
     }
 
     public void submitNewModel(UniversalModel model) {
         expo().getStore().addModel(model);
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
         expo().scrollToEnd();
     }
@@ -321,14 +322,14 @@ public class ArchiveActivity extends AppCompatActivity implements ResponsiveMode
             model.setId(Integer.toString(i++));
         }
 
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().setFocus(null, false);
     }
 
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -450,7 +451,7 @@ public class ArchiveActivity extends AppCompatActivity implements ResponsiveMode
             }
 
 
-            UMDiagramUtil.openCell(ArchiveActivity.this, namespace, folder, id);
+            UniversalDiagramUtil.openCell(ArchiveActivity.this, namespace, folder, id);
         }
     }
 
@@ -517,7 +518,7 @@ public class ArchiveActivity extends AppCompatActivity implements ResponsiveMode
             expo().getStore().swapModel(source, older);
             expo().setSelected(older.getId());
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
 
             expo().redraw(true);
             expo().setFocus(expo().getSelected(), false);
@@ -533,7 +534,7 @@ public class ArchiveActivity extends AppCompatActivity implements ResponsiveMode
             expo().getStore().swapModel(source, younger);
             expo().setSelected(younger.getId());
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
 
             expo().redraw(true);
             expo().setFocus(expo().getSelected(), false);

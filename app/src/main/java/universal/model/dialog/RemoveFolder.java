@@ -20,15 +20,15 @@ import java.io.File;
 import java.util.ArrayList;
 
 import universal.database.R;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.UniversalModel;
 
 
 public class RemoveFolder extends DialogFragment {
 
-    Diagram diagram;
+    UniversalDiagram diagram;
 
-    public RemoveFolder(Diagram activity) {
+    public RemoveFolder(UniversalDiagram activity) {
         diagram = activity;
     }
 
@@ -92,7 +92,7 @@ public class RemoveFolder extends DialogFragment {
                 removeFiles(dir);
             }
 
-            diagram.getStore().saveLocalModel(diagram, ""); // main
+            diagram.getStore().saveModel(diagram); // main
 
 
             diagram.setFocus(null, false);

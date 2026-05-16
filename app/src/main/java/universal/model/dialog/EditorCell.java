@@ -16,20 +16,20 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import universal.database.R;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
 import universal.model.impl.DiagramModel;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 public class EditorCell extends DialogFragment {
 
 
-    Diagram diagram;
+    UniversalDiagram diagram;
     ResponsiveModel parent;
 
     UniversalModel model;
-    public EditorCell(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
+    public EditorCell(UniversalDiagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model) {
         diagram = set_diagram;
         parent = set_parent;
         model = set_model;
@@ -94,11 +94,11 @@ public class EditorCell extends DialogFragment {
             public void onClick(View v) {
 
 
-                String name = UMDiagramUtil.randomSymbol();
+                String name = UniversalDiagramUtil.randomSymbol();
 
                 symbol_id.setText(name);
 
-                UMDiagramUtil.loadScaledSymbol(getContext(), symbol, name, 80, 80);
+                UniversalDiagramUtil.loadScaledSymbol(getContext(), symbol, name, 80, 80);
             }
         });
 

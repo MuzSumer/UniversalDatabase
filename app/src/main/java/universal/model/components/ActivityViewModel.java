@@ -11,10 +11,11 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import universal.database.R;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalDiagram;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -23,8 +24,8 @@ import universal.model.meta.UniversalModel;
 public class ActivityViewModel extends AppCompatActivity {
 
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
     String title;
@@ -63,7 +64,7 @@ public class ActivityViewModel extends AppCompatActivity {
     private void createStore() {
         expo = new DiagramExpose(getApplicationContext(), null, null);
 
-        Store Store = new DiagramStore(expo(), namespace);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
         expo().createStore(Store, namespace, folder);
     }
 

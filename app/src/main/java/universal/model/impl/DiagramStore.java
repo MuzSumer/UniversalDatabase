@@ -5,18 +5,53 @@
 */
 package universal.model.impl;
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
+import android.media.ThumbnailUtils;
+import android.os.AsyncTask;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.widget.ImageView;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 
-import universal.model.meta.Diagram;
-import universal.model.meta.Store;
+import javax.net.ssl.HttpsURLConnection;
+
+import universal.model.UniversalDiagramUtil;
+import universal.model.data.UniversalConnector;
+import universal.model.meta.UniversalDiagram;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 
-public class DiagramStore extends XMLStore implements Store {
+public class DiagramStore implements UniversalStore {
 
-    public DiagramStore(Diagram diagram, String set_namespace) {
+    UniversalConnector connector = null;
+
+    private String namespace;
+
+
+    public String getNamespace() {
+        return namespace;
+    }
+    public void setNamespace(String value) {
+        if (value.isEmpty()) {
+            value = "temp.mxl";
+        }
+        namespace = value;
+    }
+
+
+    public DiagramStore(UniversalConnector set_connector, UniversalDiagram diagram, String set_namespace) {
+        connector = set_connector;
+
         setNamespace(set_namespace);
 
         close();
@@ -27,6 +62,18 @@ public class DiagramStore extends XMLStore implements Store {
 
     private final ArrayList<UniversalModel> store = new ArrayList<>();
     public ArrayList<UniversalModel> getModels() { return store; }
+
+
+
+    @Override
+    public boolean loadModel(UniversalDiagram diagram) {
+        return connector.loadModel(diagram);
+    }
+
+    @Override
+    public boolean saveModel(UniversalDiagram diagram) {
+        return connector.saveModel(diagram);
+    }
 
 
     final int rootId = 100;
@@ -204,6 +251,9 @@ public class DiagramStore extends XMLStore implements Store {
         t.setCoordinates(coordinates);
         t.setLocation(location);
     }
+
+
+
 
     public void addModel(UniversalModel model) {
         store.add(model);
@@ -447,5 +497,224 @@ public class DiagramStore extends XMLStore implements Store {
             return id + "," + addendum;
         }
     }//appendId
+
+
+
+    /* --------------------------------windvolt-------------------------------- */
+
+
+    public void loadLocalImage(Context context, ImageView image, String name) {
+
+        if (name.isEmpty()) {
+            image.setImageResource(android.R.drawable.ic_menu_myplaces);
+            return;
+        }
+
+        UniversalDiagramUtil.loadSymbol(context, image, name);
+    }
+
+    public void loadScaledImage(Context context, ImageView image, String name, int w, int h) {
+
+        if (name.isEmpty()) {
+            image.setImageResource(android.R.drawable.ic_menu_myplaces);
+            return;
+        }
+
+        UniversalDiagramUtil.loadScaledSymbol(context, image, name, 80, 80);
+    }
+
+
+
+    public void loadViewImage(ImageView view, String url) {
+        loadViewImage(view, url, -1, -1);
+    }
+
+
+    public void loadViewImage(ImageView view, String url, int w, int h) {
+
+        new ImageLoader(view, w, h).execute(url);
+    }
+
+
+
+
+
+
+    private static class ImageLoader extends AsyncTask<String, Void, Bitmap> {
+        String url;
+        HttpsURLConnection connection = null;
+        InputStream content = null;
+        private final ImageView view;
+        int w, h;
+
+        public ImageLoader(ImageView set_view, int set_w, int set_h) {
+            view = set_view;
+            w = set_w;
+            h = set_h;
+        }
+
+        private boolean isToolImage(String exp) {
+
+            //if (exp == null) return false;
+            //if (exp.isEmpty()) return false;
+
+            // exp.matches("[-+]?\\d*\\.?\\d+")
+
+            try {
+                int i = Integer.parseInt(exp);
+
+                if (i < 1) return false;
+                if (i > 1000) return false;
+
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+        private String concat0(String full) {
+            return "0" + full;
+        }
+        protected Bitmap doInBackground(String... values) {
+            url = values[0];
+
+
+            if (url.isEmpty()) { return null; }
+
+
+
+            // numeric
+            if (isToolImage(url)) {
+
+                String numeric = url;
+                while (numeric.length() < 4) {
+                    numeric = concat0(numeric);
+                }
+
+                url = "https://windvolt.de/image/vector/i" + numeric + ".png";
+            }
+
+
+
+            Bitmap bitmap = null;
+
+            try {
+
+                String local = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).toString();
+
+                int l = url.length();
+                String ext = url.substring(l-4, l);
+
+                if (url.startsWith(local)) { // load local
+
+                    switch (ext) {
+
+                        // video
+                        case ".3gp":
+                        case ".mp4":
+                            Bitmap thumb = ThumbnailUtils.createVideoThumbnail(url, MediaStore.Images.Thumbnails.MINI_KIND);
+                            bitmap = new BitmapDrawable(thumb).getBitmap();
+                            break;
+
+                        // image
+                        case ".gif":
+                        case ".jpg":
+                            bitmap = BitmapFactory.decodeFile(url);
+                            break;
+
+                        default:
+                            bitmap = BitmapFactory.decodeFile(url);
+                            break;
+                    }
+                }
+
+                else { // load remote
+
+                    URL uri = new URL(url);
+                    connection = (HttpsURLConnection) uri.openConnection();
+
+                    connection.setRequestMethod("GET");
+                    connection.setDoInput(true);
+
+
+                    connection.connect();
+
+
+                    if (connection.getResponseCode() == HttpsURLConnection.HTTP_OK) {
+
+                        content = connection.getInputStream();
+
+
+                        switch (ext) {
+
+                            // video
+                            case ".3gp":
+                            case ".mp4":
+                                Bitmap thumb = ThumbnailUtils.createVideoThumbnail(url, MediaStore.Images.Thumbnails.MINI_KIND);
+                                bitmap = new BitmapDrawable(thumb).getBitmap();
+                                break;
+
+                            // image
+                            case ".gif":
+                            case ".jpg":
+                                bitmap = BitmapFactory.decodeStream(content);
+                                break;
+
+                            default:
+                                bitmap = BitmapFactory.decodeStream(content);
+                                break;
+                        }
+
+
+                    }
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            return bitmap;
+        }
+
+
+        protected void onPostExecute(Bitmap result) {
+            {//*cleanup
+                if (content != null) {
+                    try {
+                        content.close();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+                if (connection != null) {
+                    connection.disconnect();
+                }
+            }//cleanup
+
+
+
+            if (result == null) {
+
+
+                view.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
+
+
+
+            } else {
+
+
+                if (w < 0) {
+                    w = result.getWidth();
+                }
+                if (h < 0) {
+                    h = result.getHeight();
+                }
+
+                Bitmap scaled = Bitmap.createScaledBitmap(result, w, h, false);
+                view.setImageBitmap(scaled);
+            }
+        }
+
+
+    }//ImageLoader
 
 }

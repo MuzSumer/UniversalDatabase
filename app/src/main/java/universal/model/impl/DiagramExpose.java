@@ -26,17 +26,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 
 import universal.database.R;
-import universal.model.UMDiagramUtil;
-import universal.model.meta.Cell;
-import universal.model.meta.Diagram;
+import universal.model.UniversalDiagramUtil;
+import universal.model.meta.UniversalCell;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
  * DiagramExpose encapsules model management and the model-view-controller
  */
-public class DiagramExpose implements Diagram {
+public class DiagramExpose implements UniversalDiagram {
 
     Context context;
     RecyclerView diagram;
@@ -45,7 +45,7 @@ public class DiagramExpose implements Diagram {
     String folder = "";
     String namespace = "";
 
-    Store store = null;
+    UniversalStore store = null;
 
     /**
      * DiagramExpose handles the model collection and the os view controller
@@ -81,19 +81,19 @@ public class DiagramExpose implements Diagram {
 
     public String getNamespace() { return namespace; }
 
-    public Store getStore() { return store; }
+    public UniversalStore getStore() { return store; }
 
 
     /**
      * register the store and load the model
      */
-    public boolean createStore(Store set_store, String set_namespace, String set_folder) {
+    public boolean createStore(UniversalStore set_store, String set_namespace, String set_folder) {
 
         store = set_store;
         namespace = set_namespace;
         setFolder(set_folder);
 
-        store.loadLocalModel(this, getFolder());
+        store.loadModel(this);
 
         return true;
     }
@@ -173,7 +173,7 @@ public class DiagramExpose implements Diagram {
         if (source != null) {
             String targets = source.getTargets();
 
-            targets = UMDiagramUtil.removeReference(targets, model.getId());
+            targets = UniversalDiagramUtil.removeReference(targets, model.getId());
 
             source.setTargets(targets);
         }
@@ -209,8 +209,8 @@ public class DiagramExpose implements Diagram {
 
 
 
-    public Cell findCell(UniversalModel model) { return null; }
-    public Cell addCell(UniversalModel model) {
+    public UniversalCell findCell(UniversalModel model) { return null; }
+    public UniversalCell addCell(UniversalModel model) {
         return null;
     }
     public void removeCell(UniversalModel model) {
@@ -246,7 +246,7 @@ public class DiagramExpose implements Diagram {
 
 
     public void writeModelToView(RecyclerView.ViewHolder set_mv, UniversalModel model, int position) {
-        UMUniversalModelViewHolder mv = (UMUniversalModelViewHolder) set_mv;
+        UniversalModelViewHolder mv = (UniversalModelViewHolder) set_mv;
 
         mv.itemView.setContentDescription(model.getId());
 
@@ -315,18 +315,18 @@ public class DiagramExpose implements Diagram {
                     // select
                     Drawable green = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_green);
                     int t = 23;
-                    UMDiagramUtil.setDBounds(green, 16, l, t);
+                    UniversalDiagramUtil.setDBounds(green, 16, l, t);
 
                     // edit
                     Drawable blue = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_blue);
                     t = 77;
                     //int il = mv.getImage().getRight() + 16;
-                    UMDiagramUtil.setDBounds(blue, 16, l, t);
+                    UniversalDiagramUtil.setDBounds(blue, 16, l, t);
 
                     // location
                     Drawable red = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_red);
                     t = layout.getMeasuredHeight() - 23;
-                    UMDiagramUtil.setDBounds(red, 16, l, t);
+                    UniversalDiagramUtil.setDBounds(red, 16, l, t);
 
 
                     // image
@@ -349,7 +349,7 @@ public class DiagramExpose implements Diagram {
 
                     Drawable yellow = AppCompatResources.getDrawable(getContext(), R.drawable.um_dot_yellow);
                     int t = 23;
-                    UMDiagramUtil.setDBounds(yellow, 16, t, l);
+                    UniversalDiagramUtil.setDBounds(yellow, 16, t, l);
 
 
                     layout.getOverlay().clear();
@@ -422,22 +422,22 @@ public class DiagramExpose implements Diagram {
 
 
     public RecyclerView.Adapter createModelAdapter(ResponsiveModel parent, int layout) {
-        return new UMUniversalModelAdapter(parent, layout);
+        return new UniversalModelAdapter(parent, layout);
     }
     public RecyclerView.ViewHolder createModelView(View itemView) {
-        return new UMUniversalModelViewHolder(itemView);
+        return new UniversalModelViewHolder(itemView);
     }
 
 
 
 
 
-    public class UMUniversalModelAdapter extends RecyclerView.Adapter {
+    public class UniversalModelAdapter extends RecyclerView.Adapter {
 
         ResponsiveModel parent;
         int layout;
 
-        public UMUniversalModelAdapter(ResponsiveModel set_parent, int set_layout) {
+        public UniversalModelAdapter(ResponsiveModel set_parent, int set_layout) {
             parent = set_parent;
             layout = set_layout;
         }
@@ -466,7 +466,7 @@ public class DiagramExpose implements Diagram {
     }
 
 
-    public static class UMUniversalModelViewHolder extends RecyclerView.ViewHolder {
+    public static class UniversalModelViewHolder extends RecyclerView.ViewHolder {
 
         ConstraintLayout layout;
         public ConstraintLayout getLayout() { return layout; }
@@ -506,7 +506,7 @@ public class DiagramExpose implements Diagram {
         TextView spacer;
         public TextView getSpacer() { return spacer; }
 
-        public UMUniversalModelViewHolder(@NonNull View itemView) {
+        public UniversalModelViewHolder(@NonNull View itemView) {
             super(itemView);
 
             layout = itemView.findViewById(R.id.layout);

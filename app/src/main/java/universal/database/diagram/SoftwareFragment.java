@@ -25,16 +25,17 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
 import universal.model.components.Report;
 import universal.model.components.SoftwareDiagram;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.dialog.EditorProperties;
 import universal.model.dialog.RemoveMany;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -47,20 +48,20 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
     final static String folder = "";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
 
 
     public void submitModel(UniversalModel model) {
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
     }
 
     public void submitNewModel(UniversalModel model) {
         expo().getStore().addModel(model);
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
         expo().selectAndFocusModel(model);
     }
@@ -107,7 +108,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
         expo = new DiagramExpose(getContext(), diagram, scroll);
 
-        Store Store = new DiagramStore(expo(), namespace);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
         expo().createStore(Store, namespace, folder);
 
 
@@ -116,7 +117,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
                 String ps = Integer.toString(p+1);
 
                 UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
-                model.setSymbol(UMDiagramUtil.randomSymbol());
+                model.setSymbol(UniversalDiagramUtil.randomSymbol());
             }
         }
     }
@@ -236,7 +237,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -280,7 +281,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         // model editor
         mv.getImage().setOnClickListener(editCell());
 
-        UMDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
+        UniversalDiagramUtil.loadSymbol(getContext(), mv.getImage(), model.getSymbol());
 
 
         UniversalModel focused = expo().getSelectedModel();
@@ -389,7 +390,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
 
 
-            UMDiagramUtil.openCell(getActivity(), namespace, "", id);
+            UniversalDiagramUtil.openCell(getActivity(), namespace, "", id);
         }
     }
 
@@ -440,7 +441,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
             expo().getStore().swapModel(source, older);
             expo().setSelected(older.getId());
 
-            expo().getStore().saveLocalModel(expo, expo.getFolder());
+            expo().getStore().saveModel(expo());
 
             expo().redraw(true);
             expo().setFocus(expo().getSelected(), false);
@@ -456,7 +457,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
             expo().getStore().swapModel(source, younger);
             expo().setSelected(younger.getId());
 
-            expo().getStore().saveLocalModel(expo, expo.getFolder());
+            expo().getStore().saveModel(expo());
 
             expo().redraw(true);
             expo().setFocus(expo.getSelected(), false);

@@ -20,12 +20,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import universal.model.components.SoftwareDiagram;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 
@@ -33,8 +34,8 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     final static String namespace = "guide.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
     @RequiresApi(api = Build.VERSION_CODES.Q)
@@ -103,7 +104,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
         expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
-        Store Store = new DiagramStore(expo(), namespace);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
 
         expo().createStore(Store, namespace, "");
 
@@ -181,7 +182,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         mv.getImage().setOnClickListener(editCell());
          */
 
-        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
 
 
 

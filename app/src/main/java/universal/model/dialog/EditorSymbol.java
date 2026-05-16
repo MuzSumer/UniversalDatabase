@@ -17,8 +17,8 @@ import androidx.fragment.app.DialogFragment;
 import androidx.gridlayout.widget.GridLayout;
 
 import universal.database.R;
-import universal.model.UMDiagramUtil;
-import universal.model.meta.Diagram;
+import universal.model.UniversalDiagramUtil;
+import universal.model.meta.UniversalDiagram;
 
 public class EditorSymbol extends DialogFragment {
 
@@ -27,7 +27,7 @@ public class EditorSymbol extends DialogFragment {
     String selected_symbol = "1";
 
 
-    Diagram diagram;
+    UniversalDiagram diagram;
     TextView symbol_text;
 
     ImageView image;
@@ -36,7 +36,7 @@ public class EditorSymbol extends DialogFragment {
     GridLayout symbols;
 
 
-    public EditorSymbol(Diagram set_diagram, TextView set_symboltext, ImageView set_image) {
+    public EditorSymbol(UniversalDiagram set_diagram, TextView set_symboltext, ImageView set_image) {
         diagram = set_diagram;
         symbol_text = set_symboltext;
         image = set_image;
@@ -116,7 +116,7 @@ public class EditorSymbol extends DialogFragment {
         view.setMaxWidth(ISIZE);
         view.setMaxHeight(ISIZE);
 
-        UMDiagramUtil.loadSymbol(getContext(), view, selected_symbol);
+        UniversalDiagramUtil.loadSymbol(getContext(), view, selected_symbol);
 
 
         choices.addView(view);
@@ -125,7 +125,7 @@ public class EditorSymbol extends DialogFragment {
     }
 
     private void populateSymbols() {
-        for (int i = 1; i< UMDiagramUtil.getSymbolsMaxSize()-1; i++) {
+        for (int i = 1; i< UniversalDiagramUtil.getSymbolsMaxSize()-1; i++) {
             String ii = Integer.toString(i);
 
             ImageView iv = createImage(ii, ISIZE, ISIZE);
@@ -141,9 +141,9 @@ public class EditorSymbol extends DialogFragment {
         }//next
 
 
-        ImageView view = createImage(Integer.toString(UMDiagramUtil.getSymbolsMaxSize()), ISIZE, ISIZE);
+        ImageView view = createImage(Integer.toString(UniversalDiagramUtil.getSymbolsMaxSize()), ISIZE, ISIZE);
 
-        UMDiagramUtil.loadSymbol(getContext(), view, Integer.toString(UMDiagramUtil.getSymbolsMaxSize()));
+        UniversalDiagramUtil.loadSymbol(getContext(), view, Integer.toString(UniversalDiagramUtil.getSymbolsMaxSize()));
 
 
         symbols.addView(view);

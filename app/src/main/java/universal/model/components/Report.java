@@ -21,10 +21,11 @@ import androidx.core.view.MenuCompat;
 import androidx.preference.PreferenceManager;
 
 import universal.database.R;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalDiagram;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 public class Report extends AppCompatActivity {
@@ -35,8 +36,8 @@ public class Report extends AppCompatActivity {
 
     String title;
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
     WebView web;
 
     boolean directPrint = false;
@@ -54,7 +55,7 @@ public class Report extends AppCompatActivity {
 
         expo = new DiagramExpose(getApplicationContext(), null, null);
 
-        Store Store = new DiagramStore(expo, namespace);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector(), expo, namespace);
         expo.createStore(Store, namespace, folder);
 
 

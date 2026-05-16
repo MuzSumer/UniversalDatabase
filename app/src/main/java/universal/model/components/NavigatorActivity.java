@@ -27,14 +27,15 @@ import java.util.Arrays;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
+import universal.model.data.AndroidXMLConnector;
 import universal.model.dialog.EditorProperties;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramModel;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -42,12 +43,12 @@ import universal.model.meta.UniversalModel;
  */
 public class NavigatorActivity extends AppCompatActivity implements ResponsiveModel {
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
-    Diagram master;
-    public Diagram master() { return master; }
+    UniversalDiagram master;
+    public UniversalDiagram master() { return master; }
 
 
     String namespace;
@@ -58,14 +59,14 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
 
 
     public void submitModel(UniversalModel model) {
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
 
         UniversalModel master = master().getStore().findModel(model.getId());
 
         if (master != null) {
             expo().getStore().copyModel(model, master);
-            master().getStore().saveLocalModel(master(), master().getFolder());
+            master().getStore().saveModel(master());
         }
     }
 
@@ -107,8 +108,8 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
         }
 
         // save changes
-        master().getStore().saveLocalModel(master(), master().getFolder());
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        master().getStore().saveModel(master());
+        expo().getStore().saveModel(expo());
 
         if (source != null) {
             hideTargets(source);
@@ -177,14 +178,14 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
         expo = new DiagramExpose(getApplicationContext(), diagram, scroll);
 
         String ns = "navigator.xml";
-        Store Store = new DiagramStore(expo(), ns);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector(), expo(), ns);
 
         expo().createStore(Store, ns, "");
 
         if (expo().getStore().size() < 0) {
             UniversalModel model = expo().getStore().createDefaultModel("title", "subject");
             model.setSymbol("1");
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
         }
 
         expo().getStore().close();
@@ -192,7 +193,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
 
 
         master = new DiagramExpose(getApplicationContext(), null, null);
-        Store = new DiagramStore(master(), namespace);
+        Store = new DiagramStore(new AndroidXMLConnector(), master(), namespace);
         master().createStore(Store, namespace, folder);
 
         UniversalModel model = master().getRootModel();
@@ -204,7 +205,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
         m.setLocation("");
         if (!m.getTargets().isEmpty()) m.setLocation("+");
 
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
     }
 
 
@@ -220,7 +221,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
 
 
 
-                model.setSymbol(UMDiagramUtil.randomSymbol());
+                model.setSymbol(UniversalDiagramUtil.randomSymbol());
 
                 submitNewModel(model);
 
@@ -252,8 +253,8 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
                     if (selected != null) master().removeTree(selected);
 
 
-                    expo().getStore().saveLocalModel(expo(), expo().getFolder());
-                    master().getStore().saveLocalModel(master(), master().getFolder());
+                    expo().getStore().saveModel(expo());
+                    master().getStore().saveModel(master());
 
                     expo().redraw(true);
                 });
@@ -432,7 +433,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
             }//empty
         }//list
 
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         expo().redraw(true);
     }
 
@@ -482,7 +483,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
 
-        DiagramExpose.UMUniversalModelViewHolder mv = (DiagramExpose.UMUniversalModelViewHolder) set_mv;
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
         /*
         mv.getTitle().setOnClickListener(selectCell());
         mv.getSubject().setOnClickListener(selectCell());
@@ -581,7 +582,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
             if (isExpanded(model)) hideTargets(model);
             else showTargets(model);
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
             expo().redraw(true);
         }
     }
@@ -658,7 +659,7 @@ public class NavigatorActivity extends AppCompatActivity implements ResponsiveMo
 
 
 
-            UMDiagramUtil.openCell(NavigatorActivity.this, namespace, folder, id);
+            UniversalDiagramUtil.openCell(NavigatorActivity.this, namespace, folder, id);
 
         }
     }

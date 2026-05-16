@@ -37,23 +37,23 @@ import java.io.File;
 import java.util.ArrayList;
 
 import universal.database.R;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
 import universal.model.impl.DiagramModel;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
 import universal.model.meta.UniversalModel;
 
 
 public class EditorProperties extends DialogFragment {
 
-    Diagram diagram;
+    UniversalDiagram diagram;
 
     ResponsiveModel parent;
 
     UniversalModel model;
 
 
-    public EditorProperties(Diagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model,
+    public EditorProperties(UniversalDiagram set_diagram, ResponsiveModel set_parent, UniversalModel set_model,
                             ArrayList<String> set_types, ArrayList<String> set_states) {
         diagram = set_diagram;
         parent = set_parent;
@@ -167,7 +167,7 @@ public class EditorProperties extends DialogFragment {
                             edit_symbol.setText(selected_symbol);
 
                             model.setSymbol(selected_symbol);
-                            diagram.getStore().saveLocalModel(diagram, diagram.getFolder());
+                            diagram.getStore().saveModel(diagram);
 
                             diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
                         });
@@ -191,10 +191,10 @@ public class EditorProperties extends DialogFragment {
             Button button = view.findViewById(R.id.button);
             button.setOnClickListener(v -> {
 
-                String name = UMDiagramUtil.randomSymbol();
+                String name = UniversalDiagramUtil.randomSymbol();
                 edit_symbol.setText(name);
 
-                UMDiagramUtil.loadSymbol(getContext(), image, name);
+                UniversalDiagramUtil.loadSymbol(getContext(), image, name);
             });
 
         }// fields
@@ -306,13 +306,13 @@ public class EditorProperties extends DialogFragment {
             model.setId(edit_id.getText().toString());
 
             model.setSymbol(edit_symbol.getText().toString());
-            model.setTitle(UMDiagramUtil.trim(edit_title));
-            model.setSubject(UMDiagramUtil.trim(edit_subject));
-            model.setContent(UMDiagramUtil.trim(edit_content));
-            model.setTargets(UMDiagramUtil.trim(edit_targets));
-            model.setTags(UMDiagramUtil.trim(edit_tags));
+            model.setTitle(UniversalDiagramUtil.trim(edit_title));
+            model.setSubject(UniversalDiagramUtil.trim(edit_subject));
+            model.setContent(UniversalDiagramUtil.trim(edit_content));
+            model.setTargets(UniversalDiagramUtil.trim(edit_targets));
+            model.setTags(UniversalDiagramUtil.trim(edit_tags));
 
-            model.setSpecs(UMDiagramUtil.trim(edit_specs));
+            model.setSpecs(UniversalDiagramUtil.trim(edit_specs));
 
 
             //model.setDate(diagram.getStore().today());

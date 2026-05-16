@@ -21,19 +21,20 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import universal.database.R;
 import universal.database.Welcome;
-import universal.model.UMDiagramUtil;
+import universal.model.UniversalDiagramUtil;
 import universal.model.components.NavigatorActivity;
 import universal.model.components.NetworkLayout;
 import universal.model.components.SoftwareDiagram;
-import universal.model.components.cell.AbstractCell;
-import universal.model.components.cell.CellNetwork;
+import universal.model.data.AndroidXMLConnector;
+import universal.model.view.AbstractCell;
+import universal.model.view.CellNetwork;
 import universal.model.dialog.EditorCell;
 import universal.model.impl.DiagramExpose;
 import universal.model.impl.DiagramStore;
-import universal.model.meta.Cell;
-import universal.model.meta.Diagram;
+import universal.model.meta.UniversalCell;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.ResponsiveModel;
-import universal.model.meta.Store;
+import universal.model.meta.UniversalStore;
 import universal.model.meta.UniversalModel;
 
 /**
@@ -45,8 +46,8 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
     final static String namespace = "network.xml";
 
-    Diagram expo;
-    public Diagram expo() { return expo; }
+    UniversalDiagram expo;
+    public UniversalDiagram expo() { return expo; }
 
 
     NetworkLayout network;
@@ -93,16 +94,16 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
         expo = new DiagramExpose(getContext(), diagram, scroll);
 
-        Store Store = new DiagramStore(expo(), namespace);
+        UniversalStore store = new DiagramStore(new AndroidXMLConnector(), expo(), namespace);
 
-        expo().createStore(Store, namespace, "");
+        expo().createStore(store, namespace, "");
 
         // repair navigation
         if (expo().getStore().size() < 1) {
             UniversalModel root = expo().getStore().createDefaultModel("root", "Root");
-            root.setSymbol(UMDiagramUtil.randomSymbol());
+            root.setSymbol(UniversalDiagramUtil.randomSymbol());
 
-            expo().getStore().saveLocalModel(expo(), expo().getFolder());
+            expo().getStore().saveModel(expo());
         }
 
     }
@@ -117,7 +118,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
                 UniversalModel model = expo().getStore().createDefaultModel("node", "Node");
 
-                model.setSymbol(UMDiagramUtil.randomSymbol());
+                model.setSymbol(UniversalDiagramUtil.randomSymbol());
 
 
                 String targets = selected.getTargets();
@@ -126,7 +127,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
                 selected.setTargets(targets);
 
-                expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                expo().getStore().saveModel(expo());
 
                 setFocus(selected.getId(), true);
 
@@ -140,14 +141,14 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
                 UniversalModel remove = expo().getSelectedModel();
                 if (remove == null) return;
 
-                Cell cell = findCell(remove);
+                UniversalCell cell = findCell(remove);
 
                 collapseTargets(remove, null);
                 expo().removeTree(remove);
 
                 if (cell != null) network.removeView(cell.getView());
 
-                expo().getStore().saveLocalModel(expo(), expo().getFolder());
+                expo().getStore().saveModel(expo());
                 expo().setFocus(null, false);
 
                 break;
@@ -241,7 +242,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
             UniversalModel root = expo().getStore().findModel(root_id);
             if (root != null) {
 
-                Cell root_cell = findCell(root);
+                UniversalCell root_cell = findCell(root);
                 if (root_cell == null) {
                     addCell(root);
                 }
@@ -257,7 +258,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
         UniversalModel model = expo().getStore().findModel(id);
         if (model == null) return;
 
-        Cell cell = findCell(model);
+        UniversalCell cell = findCell(model);
         if (cell == null) {
             cell = addCell(model);
         }
@@ -279,7 +280,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
         // refresh cells
         for (int p = 0; p< network.getChildCount(); p++) {
-            Cell cell = (CellNetwork) network.getChildAt(p);
+            UniversalCell cell = (CellNetwork) network.getChildAt(p);
             cell.redraw();
 
             UniversalModel model = cell.getModel();
@@ -315,7 +316,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
         }//next
     }
     public void submitModel(UniversalModel model) {
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         //expo().redraw(true);
 
         redrawCells();
@@ -323,7 +324,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
     public void submitNewModel(UniversalModel model) {
         expo().getStore().addModel(model);
-        expo().getStore().saveLocalModel(expo(), expo().getFolder());
+        expo().getStore().saveModel(expo());
         //expo().redraw(true);
 
         redrawCells();
@@ -337,7 +338,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
     /* --------------------------------windvolt-------------------------------- */
 
 
-    private void showTargets(Cell source) {
+    private void showTargets(UniversalCell source) {
 
         switch (source.getTargetState()) {
 
@@ -369,7 +370,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
                 UniversalModel target = expo().getStore().findModel(target_id);
 
                 if (target != null) {
-                    Cell tcell = findCell(target);
+                    UniversalCell tcell = findCell(target);
                     if (tcell == null) {
                         addCell(target);
                     }
@@ -445,7 +446,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
                 if (target != null) {
 
                     if (!target_id.equals(exception)) {
-                        Cell tcell = findCell(target);
+                        UniversalCell tcell = findCell(target);
                         if (tcell != null) {
 
                             collapseTargets(target, exception);
@@ -463,8 +464,8 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    public Cell addCell(UniversalModel model) {
-        Cell cell = new CellNetwork(expo(), model, 64, 64);
+    public UniversalCell addCell(UniversalModel model) {
+        UniversalCell cell = new CellNetwork(expo(), model, 64, 64);
         network.addView(cell.getView());
 
         cell.getTitle().setContentDescription(model.getId());
@@ -480,13 +481,13 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
         return cell;
     }
 
-    public Cell findCell(UniversalModel model) {
-        Cell found = null;
+    public UniversalCell findCell(UniversalModel model) {
+        UniversalCell found = null;
 
         String id = model.getId();
 
         for (int p = 0; p< network.getChildCount(); p++) {
-            Cell cell = (AbstractCell) network.getChildAt(p);
+            UniversalCell cell = (AbstractCell) network.getChildAt(p);
 
             if (id.equals(cell.getModel().getId())) {
 
@@ -506,7 +507,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
     }
 
     public void removeCell(UniversalModel model) {
-        Cell cell = findCell(model);
+        UniversalCell cell = findCell(model);
 
         if (cell != null) {
             network.removeView(cell.getView());
@@ -558,7 +559,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
                 return;
             }
 
-            Cell cell = findCell(model);
+            UniversalCell cell = findCell(model);
 
             if (cell.getTargetState() == 0) { // hidden
                 expandTargets(model);

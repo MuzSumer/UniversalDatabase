@@ -8,9 +8,9 @@ import android.graphics.Paint;
 import android.graphics.Point;
 import android.widget.AbsoluteLayout;
 
-import universal.model.components.cell.AbstractCell;
-import universal.model.meta.Cell;
-import universal.model.meta.Diagram;
+import universal.model.view.AbstractCell;
+import universal.model.meta.UniversalCell;
+import universal.model.meta.UniversalDiagram;
 import universal.model.meta.UniversalModel;
 
 public class NetworkLayout extends AbsoluteLayout {
@@ -23,8 +23,8 @@ public class NetworkLayout extends AbsoluteLayout {
         super(context);
     }
 
-    Diagram diagram;
-    public void setDiagram(Diagram set_diagram, int width, int height) {
+    UniversalDiagram diagram;
+    public void setDiagram(UniversalDiagram set_diagram, int width, int height) {
         diagram = set_diagram;
 
         mid_x = width/2;
@@ -40,7 +40,7 @@ public class NetworkLayout extends AbsoluteLayout {
 
         UniversalModel model = diagram.getRootModel();
         if (model != null) {
-            Cell root = findCell(model);
+            UniversalCell root = findCell(model);
             if (root != null) {
                 pinCell(root, 0, 0);
 
@@ -58,11 +58,11 @@ public class NetworkLayout extends AbsoluteLayout {
      * @param model
      * @return
      */
-    private Cell findCell(UniversalModel model) {
-        Cell found = null;
+    private UniversalCell findCell(UniversalModel model) {
+        UniversalCell found = null;
 
         for (int i=0; i<getChildCount(); i++) {
-            Cell cell = (AbstractCell) getChildAt(i);
+            UniversalCell cell = (AbstractCell) getChildAt(i);
 
             if (cell.getModel().getId().equals(model.getId())) {
                 if (found == null) { found = cell; }
@@ -73,7 +73,7 @@ public class NetworkLayout extends AbsoluteLayout {
     }
 
 
-    private void dispatchTargets(Canvas canvas, Cell source) {
+    private void dispatchTargets(Canvas canvas, UniversalCell source) {
 
         int angle = 0;
         int stepangle = 48;
@@ -86,7 +86,7 @@ public class NetworkLayout extends AbsoluteLayout {
             if (!target_id.isEmpty()) {
                 UniversalModel model = diagram.getStore().findModel(target_id);
 
-                Cell target = findCell(model);
+                UniversalCell target = findCell(model);
                 if (target != null) {
 
                     if (first) {
@@ -106,11 +106,11 @@ public class NetworkLayout extends AbsoluteLayout {
         }
 
     }//dispatchTargets
-    private void dispatchSources(Canvas canvas, Cell target) {
+    private void dispatchSources(Canvas canvas, UniversalCell target) {
         UniversalModel source = diagram.getStore().findSource(target.getModel().getId());
         if (source == null) return;
 
-        Cell cell = diagram.findCell(source);
+        UniversalCell cell = diagram.findCell(source);
         if (cell == null) return;
 
         relateCellByAngle(target, cell, -REL_DISTANCE, 0);
@@ -120,7 +120,7 @@ public class NetworkLayout extends AbsoluteLayout {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    private void pinCell(Cell cell, int x, int y) {
+    private void pinCell(UniversalCell cell, int x, int y) {
         cell.set_xy(x, y);
         cell.setAngle(0);
 
@@ -139,7 +139,7 @@ public class NetworkLayout extends AbsoluteLayout {
         cell.setLayoutParams(params);
     }
 
-    private void relateCellByAngle(Cell source, Cell target, int distance, int angle) {
+    private void relateCellByAngle(UniversalCell source, UniversalCell target, int distance, int angle) {
         int x0 = source.x();
         int y0 = source.y();
 
@@ -152,7 +152,7 @@ public class NetworkLayout extends AbsoluteLayout {
 
     /* --------------------------------windvolt-------------------------------- */
 
-    private void connectCell(Cell source, Cell target, Canvas canvas) {
+    private void connectCell(UniversalCell source, UniversalCell target, Canvas canvas) {
         int x0 = mid_x() + source.x();
         int y0 = mid_y() + source.y();
 

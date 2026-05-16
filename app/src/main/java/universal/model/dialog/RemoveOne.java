@@ -21,14 +21,14 @@ import java.io.File;
 import java.util.ArrayList;
 
 import universal.database.R;
-import universal.model.meta.Command;
+import universal.model.meta.UniversalCommand;
 import universal.model.meta.UniversalModel;
 
 
 public class RemoveOne extends DialogFragment {
 
-    Command diagram;
-    public RemoveOne(Command set_diagram) {
+    UniversalCommand diagram;
+    public RemoveOne(UniversalCommand set_diagram) {
         diagram = set_diagram;
     }
 
@@ -88,7 +88,7 @@ public class RemoveOne extends DialogFragment {
             UniversalModel model = diagram.expo().getStore().getModelAt(index);
 
             diagram.expo().getStore().removeModelPosition(index);
-            diagram.expo().getStore().saveLocalModel(diagram.expo(), diagram.expo().getFolder());
+            diagram.expo().getStore().saveModel(diagram.expo());
 
 
             File home = getContext().getFilesDir();
