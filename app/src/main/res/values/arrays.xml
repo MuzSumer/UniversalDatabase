@@ -1,10 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    // number of words to recognize
+    <string-array name="words">
+        <item>1 word</item>
+        <item>2 words</item>
+        <item>3 words</item>
+        <item>4 words</item>
+        <item>5 words</item>
+    </string-array>
 
-    <string-array name="state">
-        <item>active</item>
-        <item>inactive</item>
+    // recognition speed
+    <string-array name="speed">
+        <item>5 s</item>
+        <item>3 s</item>
+        <item>1.5 s</item>
+        <item>0.5 s</item>
+        <item>0.05 s</item>
+    </string-array>
+
+
+    // sources/custom source
+    <string-array name="sources">
+        <item>duckduckgo</item>
+        <item>google</item>
+        <item>Amazon</item>
+        <item>Aldi</item>
+        <item>Netto</item>
+        <item>REWE</item>
+        <item>Lidl</item>
+        <item>edeka</item>
+        <item>kaufland</item>
+
+        <item>custom</item>
+    </string-array>
+
+
+    // unused
+    <string-array name="tasks">
+        <item>*</item>
+        <item>Price</item>
+        <item>Ingredients</item>
+        <item>Rating</item>
+        <item>Availability</item>
+    </string-array>
+
+
+
+    // object editor
+    <string-array name="rating">
+        <item>unrated</item>
+        <item>recommended</item>
+        <item>highly recommended</item>
+    </string-array>
+
+
+    <string-array name="store">
+        <item>Aldi</item>
+        <item>Amazon</item>
+        <item>REWE</item>
     </string-array>
 
 

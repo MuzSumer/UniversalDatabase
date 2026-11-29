@@ -185,7 +185,7 @@
                 app:srcCompat="@android:drawable/ic_menu_myplaces" />
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/create_sample"
                 android:layout_width="32dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp" />
@@ -202,7 +202,7 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:id="@+id/content"
+            android:id="@+id/dialog_planning_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -311,7 +311,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:ems="10"
-                android:entries="@array/type"
+                android:entries="@array/sources"
                 android:inputType="text"
                 android:spinnerMode="dialog"
                 android:textSize="14sp" />
@@ -340,7 +340,7 @@
                 android:layout_marginTop="8dp"
                 android:ems="10"
 
-                android:entries="@array/state"
+                android:entries="@array/tasks"
                 android:spinnerMode="dialog"
                 android:textSize="14sp" />
 

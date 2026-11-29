@@ -8,32 +8,32 @@
     <!--
     <fragment
         android:id="@+id/nav_tab0"
-        android:name="universal.database.diagram.SoftwareFragment"
-        android:name="universal.database.diagram.PoolFragment"
+        android:name="org.universal.database.diagram.database.SoftwareFragment"
+        android:name="org.universal.database.diagram.database.PoolFragment"
         android:label="@string/title_tab0"
         tools:layout="@layout/um_diagram" />
     -->
     <fragment
         android:id="@+id/nav_tab0"
-        android:name="universal.database.diagram.PoolFragment"
+        android:name="org.database.diagram.PoolFragment"
         android:label="@string/title_tab0"
         tools:layout="@layout/um_diagram" />
 
     <fragment
         android:id="@+id/nav_tab1"
-        android:name="universal.database.diagram.ArchiveFragment"
+        android:name="org.database.diagram.ArchiveFragment"
         android:label="@string/title_tab1"
         tools:layout="@layout/um_diagram" />
 
     <fragment
         android:id="@+id/nav_tab2"
-        android:name="universal.database.diagram.NetworkFragment"
+        android:name="org.database.diagram.NetworkFragment"
         android:label="@string/title_tab2"
         tools:layout="@layout/um_diagram" />
 
     <fragment
         android:id="@+id/nav_tab3"
-        android:name="universal.database.diagram.NavigatorFragment"
+        android:name="org.database.diagram.NavigatorFragment"
         android:label="@string/title_tab3"
         tools:layout="@layout/um_diagram" />
 </navigation>

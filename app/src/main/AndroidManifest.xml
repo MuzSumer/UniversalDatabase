@@ -16,27 +16,27 @@
         android:theme="@style/Theme.UniversalDatabase"
         tools:targetApi="31">
 
-        <activity android:name=".AppSettings" />
-        <activity android:name=".AppBackup" />
-        <activity android:name=".AppAbout" />
-        <activity android:name=".AppGuide" />
-        <activity android:name=".AppGuideWithVideo" />
+        <activity android:name="org.database.AppSettings" />
+        <activity android:name="org.database.AppBackup" />
+        <activity android:name="org.database.AppAbout" />
+        <activity android:name="org.database.AppGuide" />
+        <activity android:name="org.database.AppGuideWithVideo" />
 
-        <activity android:name="universal.model.components.Report" />
-        <activity android:name=".diagram.NetworkReport" />
+        <activity android:name="org.universal.model.components.Report" />
+        <activity android:name="org.database.diagram.NetworkReport" />
 
-        <activity android:name="universal.model.components.ArchiveActivity" />
+        <activity android:name="org.universal.model.components.ArchiveActivity" />
 
-        <activity android:name="universal.model.components.ArchiveditActivity" />
-        <activity android:name="universal.model.components.NavigatorActivity" />
-        <activity android:name="universal.model.components.ActivityViewModel" />
+        <activity android:name="org.universal.model.components.ArchiveditActivity" />
+        <activity android:name="org.universal.model.components.NavigatorActivity" />
+        <activity android:name="org.universal.model.components.ActivityViewModel" />
 
 
-        <activity android:name="universal.model.components.ActivityBrowser" />
+        <activity android:name="org.universal.model.components.ActivityBrowser" />
 
 
         <activity
-            android:name=".Welcome"
+            android:name="org.database.Welcome"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -25,7 +25,7 @@
         android:scrollbars="vertical">
 
         <LinearLayout
-            android:id="@+id/content"
+            android:id="@+id/dialog_planning_content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical">

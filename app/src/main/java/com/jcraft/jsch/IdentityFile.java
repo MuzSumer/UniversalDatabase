@@ -80,10 +80,7 @@ class IdentityFile implements Identity{
     return kpair.getSignature(data);
   }
 
-  /**
-   * @deprecated This method should not be invoked.
-   * @see #setPassphrase(byte[] passphrase)
-   */
+
   public boolean decrypt(){
     throw new RuntimeException("not implemented");
   }
