@@ -4,16 +4,16 @@ plugins {
 }
 
 android {
-    namespace = "universal.database"
+    namespace = "org.universal.database"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "universal.database"
+        applicationId = "org.universal.database"
         minSdk = 26
 
         targetSdk = 36
-        versionCode = 126
-        versionName = "1.26"
+        versionCode = 127
+        versionName = "1.27"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -52,7 +52,7 @@ dependencies {
 
 
     //implementation(files("libs/universal_model.aar"))
-
+    implementation("com.caverock:androidsvg:1.4") // SVG
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
