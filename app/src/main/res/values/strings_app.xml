@@ -10,6 +10,8 @@
     <string name="app_guide">Guide</string>
     <string name="app_backup">Backup</string>
 
+    <string name="voice_loud">Voice ready</string>
+    <string name="voice_quiet">quiet</string>
 
     <string name="action_report">Report</string>
     <string name="action_analyse">Analyse</string>
