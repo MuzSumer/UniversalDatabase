@@ -71,7 +71,25 @@ model.setContent("content");
   </tr>
 </table>
 
+---
+## Hierarchical Diagram
+---
 
+<table>
+  <tr>
+    <td width="30%">
+
+<img src="app/src/main/assets/screenshots/diagram_hierarchy.png" alt="Diagram" width="300" />
+
+</td>
+
+<td width="30%">
+
+<img src="app/src/main/assets/screenshots/diagram_sections.png" alt="Diagram" width="300" />
+
+</td>
+</tr>
+</table>
 
 
 
