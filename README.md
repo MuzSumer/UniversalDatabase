@@ -49,7 +49,8 @@ model.setContent("content");
     <td width="300">
       <img src="app/src/main/assets/screenshots/diagram_mini.png" alt="Diagram" width="300" />
     </td>
-    <td> width="300"
+    <td width="300">
+
       UniversalDiagram diagram;
 
       final static String folder = "TEMP";
