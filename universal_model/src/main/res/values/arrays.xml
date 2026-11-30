@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+
+
+    // object editor
+    <string-array name="rating">
+        <item>unrated</item>
+        <item>recommended</item>
+        <item>highly recommended</item>
+    </string-array>
+
+
+    <string-array name="store">
+        <item>Aldi</item>
+        <item>Amazon</item>
+        <item>REWE</item>
+    </string-array>
+
+
+    <string-array name="sources">
+        <item>Default</item>
+    </string-array>
+
+
+    <string-array name="tasks">
+        <item>Default</item>
+    </string-array>
+
+
+    <string-array name="type">
+        <item>Default</item>
+    </string-array>
+
+
+    <string-array name="type_speak">
+        <item>Default</item>
+    </string-array>
+
+
+</resources>

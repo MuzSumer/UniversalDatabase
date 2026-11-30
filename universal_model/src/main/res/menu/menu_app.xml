@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <!-- action symbols
+    <group android:id="@+id/navigation" >
+        <item
+            android:id="@+id/navigate_top"
+            android:title="°"
+            app:showAsAction="always|withText" />
+
+    </group>
+    -->
+
+
+    <item
+        android:id="@+id/action_switch"
+        android:icon="@android:drawable/ic_lock_silent_mode"
+        android:title="@string/app_notifications"
+        app:showAsAction="ifRoom" />
+
+    <group android:id="@+id/system">
+        <item
+            android:id="@+id/action_settings"
+            android:title="@string/app_preferences" />
+        <item
+            android:id="@+id/action_backup"
+            android:title="@string/app_backup" />
+        <item
+            android:id="@+id/action_test"
+            android:title="Test" />
+    </group>
+
+    <group android:id="@+id/app" >
+        <item
+            android:id="@+id/action_guide"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="@string/app_guide" />
+        <item
+            android:id="@+id/action_about"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="@string/app_about" />
+    </group>
+
+</menu>

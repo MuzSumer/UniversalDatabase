@@ -38,6 +38,8 @@ android {
 
 dependencies {
 
+    implementation(project(":universal_model"))
+
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.constraintlayout)
@@ -52,9 +54,6 @@ dependencies {
 
 
     //implementation(files("libs/universal_model.aar"))
-    implementation("com.caverock:androidsvg:1.4") // SVG
+    implementation(libs.androidsvg) // SVG
 
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
 }

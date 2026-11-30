@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Universal Database"
 include(":app")
+include(":universal_model")

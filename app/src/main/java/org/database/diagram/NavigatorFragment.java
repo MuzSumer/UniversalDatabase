@@ -14,7 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.universal.model.components.model.FragmentSuperClass;
+import org.universal.model.components.model.DiagramFragmentBase;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 import org.universal.model.data.AndroidXMLConnector;
@@ -31,7 +31,7 @@ import java.util.Arrays;
 /**
  * NetworkNavigator shows e sectioned list of models
  */
-public class NavigatorFragment extends FragmentSuperClass {
+public class NavigatorFragment extends DiagramFragmentBase {
 
 
     final static String folder = "";

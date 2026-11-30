@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.universal.model.components.model.FragmentSuperClass;
+import org.universal.model.components.model.DiagramFragmentBase;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 
@@ -22,7 +22,7 @@ import org.universal.model.meta.UniversalModel;
 /**
  * ArchiveFragment manages expose stored in folders
  */
-public class ArchiveFragment extends FragmentSuperClass {
+public class ArchiveFragment extends DiagramFragmentBase {
 
 
     final static String namespace = "archive.xml";

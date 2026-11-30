@@ -1,5 +1,6 @@
 package org.database.diagram;
 
+import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -13,7 +14,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 
-import org.universal.model.components.model.FragmentSuperClass;
+import org.database.guide.TestDiagramActivity;
+import org.universal.model.components.model.DiagramFragmentBase;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 
@@ -25,7 +27,7 @@ import org.universal.model.meta.UniversalModel;
 /**
  * PoolFragment shows the model pool diagram
  */
-public class PoolFragment extends FragmentSuperClass {
+public class PoolFragment extends DiagramFragmentBase {
 
 
     final static String namespace = "pool.xml";
@@ -98,21 +100,27 @@ public class PoolFragment extends FragmentSuperClass {
 
         switch (action) {
             case "add":
-                UniversalModel model = null;
-
-                Resources res = getContext().getResources();
-
-                String[] array_type = res.getStringArray(R.array.type);
-                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-                String[] array_state = res.getStringArray(R.array.rating);
-                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+                if (true) {
+                    UniversalModel model = null;
+
+                    Resources res = getContext().getResources();
+
+                    String[] array_type = res.getStringArray(R.array.type);
+                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-                EditorProperties properties = new EditorProperties(diagram(), PoolFragment.this, model,
-                        types, states);
-                properties.show(getChildFragmentManager(), "");
+                    String[] array_state = res.getStringArray(R.array.rating);
+                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+
+                    EditorProperties properties = new EditorProperties(diagram(), PoolFragment.this, model,
+                            types, states);
+                    properties.show(getChildFragmentManager(), "");
+                }
+
 
                 break;
 

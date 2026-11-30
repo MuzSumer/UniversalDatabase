@@ -14,6 +14,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import org.database.guide.TestDiagramActivity;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 import org.universal.model.dialog.Voice;
@@ -99,6 +100,15 @@ public class Welcome extends AppCompatActivity {
         if (id == R.id.action_guide) {
 
             startActivity(new Intent(this, AppGuide.class));
+            return true;
+        }
+
+        // test
+        if (id == R.id.action_test) {
+
+            Intent intent = new Intent(Welcome.this, TestDiagramActivity.class);
+            startActivity(intent);
+
             return true;
         }
 
