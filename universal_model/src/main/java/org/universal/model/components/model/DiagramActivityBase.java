@@ -30,6 +30,7 @@ import org.universal.model.meta.UniversalStore;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class DiagramActivityBase extends AppCompatActivity implements ResponsiveModel {
 
@@ -122,15 +123,10 @@ public class DiagramActivityBase extends AppCompatActivity implements Responsive
     }
 
 
-    public void editModelDialog(UniversalModel model, int type_array, int state_array) {
-        Resources res = getResources();
+    public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
 
-        String[] array_type = res.getStringArray(type_array);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-        String[] array_state = res.getStringArray(state_array);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_states));
 
         EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
                 types, states);
@@ -138,7 +134,18 @@ public class DiagramActivityBase extends AppCompatActivity implements Responsive
     }
     public void editModelDialog(UniversalModel model) {
 
-        editModelDialog(model, R.array.types, R.array.states);
+        Resources res = getResources();
+
+        String[] array_type = res.getStringArray(R.array.types);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+        String[] array_state = res.getStringArray(R.array.states);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+        EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
+                types, states);
+        editor.show(getSupportFragmentManager(), "");
 
     }
 

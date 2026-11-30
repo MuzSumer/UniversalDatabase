@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
+    id("maven-publish")
 }
+
 
 android {
     namespace = "org.universal.model"
@@ -13,6 +15,26 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+publishing {
+    publications {
+        register<MavenPublication>("release") {
+            groupId = "com.github.MuzSumer"
+            artifactId = "universal_model"
+            version = "1.1.1" // Change this version or tie it to Git tags
+            afterEvaluate {
+                from(components["release"])
+            }
+        }
     }
 }
 

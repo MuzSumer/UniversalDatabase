@@ -213,15 +213,10 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
     }
 
 
-    public void editModelDialog(UniversalModel model, int type_array, int state_array) {
-        Resources res = getResources();
+    public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
 
-        String[] array_type = res.getStringArray(type_array);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-        String[] array_state = res.getStringArray(state_array);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_states));
 
         EditorProperties editor = new EditorProperties(diagram(), DiagramFragmentBase.this, model,
                 types, states);
@@ -229,7 +224,18 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
     }
     public void editModelDialog(UniversalModel model) {
 
-        editModelDialog(model, R.array.types, R.array.states);
+        Resources res = getResources();
+
+        String[] array_type = res.getStringArray(org.universal.model.R.array.types);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+        String[] array_state = res.getStringArray(org.universal.model.R.array.states);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+        EditorProperties editor = new EditorProperties(diagram(), DiagramFragmentBase.this, model,
+                types, states);
+        editor.show(getChildFragmentManager(), "");
 
     }
 

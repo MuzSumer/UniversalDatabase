@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+    <string-array name="first">
+        <item>Default</item>
+        <item>First</item>
+    </string-array>
+
+    <string-array name="second">
+        <item>Default</item>
+        <item>Second</item>
+    </string-array>
+
+
+
+
+
+    <string-array name="type_speak">
+        <item>Default</item>
+    </string-array>
+
+
+</resources>

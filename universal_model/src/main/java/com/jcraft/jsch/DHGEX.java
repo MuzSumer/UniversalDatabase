@@ -83,7 +83,7 @@ public class DHGEX extends KeyExchange{
       // Since JDK8, SunJCE has lifted the keysize restrictions
       // from 1024 to 2048 for DH.
       preferred = max = check2048(c, max); 
-      dh=(com.jcraft.jsch.DH)(c.newInstance());
+      dh=(DH)(c.newInstance());
       dh.init();
     }
     catch(Exception e){
@@ -227,7 +227,7 @@ public class DHGEX extends KeyExchange{
   public int getState(){return state; }
 
   protected int check2048(Class c, int _max) throws Exception {
-    DH dh=(com.jcraft.jsch.DH)(c.newInstance());
+    DH dh=(DH)(c.newInstance());
     dh.init();
     byte[] foo = new byte[257];
     foo[1]=(byte)0xdd;

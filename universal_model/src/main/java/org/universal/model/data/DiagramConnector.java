@@ -4,6 +4,12 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.util.Base64;
 
+import com.jcraft.jsch.Channel;
+import com.jcraft.jsch.ChannelSftp;
+import com.jcraft.jsch.JSch;
+import com.jcraft.jsch.Session;
+import com.jcraft.jsch.SftpATTRS;
+
 import org.universal.model.impl.DiagramModel;
 import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
@@ -23,6 +29,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Properties;
 
 import javax.net.ssl.HttpsURLConnection;
 import javax.xml.parsers.DocumentBuilder;
@@ -33,14 +40,11 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 
-//import com.jcraft.jsch.Channel;
-//import com.jcraft.jsch.ChannelSftp;
-//import com.jcraft.jsch.JSch;
-//import com.jcraft.jsch.Session;
-//import com.jcraft.jsch.SftpATTRS;
+
 
 public class DiagramConnector implements UniversalConnector {
 
+    final static String TAG = "UniversalModel DiagramConnector";
     static String diagram_version = "*";
 
     @Override
@@ -196,10 +200,10 @@ public class DiagramConnector implements UniversalConnector {
 
 
     public boolean pushSFTP(File file,
-                            String hostname, int port, String username, String password,
+                            String hostname, int port,
+                            String username, String password,
                             String folder, String filename) {
 
-        /*
         try {
             if (port == 0) port = 22;
 
@@ -252,13 +256,10 @@ public class DiagramConnector implements UniversalConnector {
                 cooldown();
 
             }//not connected
-} catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
-            return true;
-         */
-        return false;
-
+        return true;
     }
 
 

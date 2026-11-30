@@ -14,14 +14,9 @@ import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 import org.universal.model.components.ArchiveActivity;
 import org.universal.model.components.model.DiagramFragmentBase;
-import org.universal.model.dialog.EditorFolder;
-import org.universal.model.dialog.EditorProperties;
 import org.universal.model.dialog.RemoveFolder;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.meta.UniversalModel;
-
-import java.util.ArrayList;
-import java.util.Arrays;
 
 public class TestDiagramFragment extends DiagramFragmentBase {
 
@@ -56,9 +51,12 @@ public class TestDiagramFragment extends DiagramFragmentBase {
     }
 
     public void editModel(UniversalModel model) {
-        super.editModel(model);
-        EditorFolder editor = new EditorFolder(diagram(), TestDiagramFragment.this, model);
-        editor.show(getChildFragmentManager(), "");
+        Resources res = getResources();
+        String[] array_types = res.getStringArray(R.array.first);
+        String[] array_states = res.getStringArray(R.array.second);
+
+        editModelDialog(model, array_types, array_states);
+        //editFolderDialog(model);
     }
 
 
@@ -80,27 +78,13 @@ public class TestDiagramFragment extends DiagramFragmentBase {
             case "add":
                 UniversalModel model = null;
 
+                Resources res = getResources();
+                String[] array_types = res.getStringArray(R.array.first);
+                String[] array_states = res.getStringArray(R.array.second);
 
-                if (true) {  // edit folder
+                editModelDialog(model, array_types, array_states);
+                //editFolderDialog(model);
 
-                    EditorFolder add = new EditorFolder(diagram(), TestDiagramFragment.this, model);
-                    add.show(getChildFragmentManager(), "");
-
-                } else { // edit model
-
-                    Resources res = getResources();
-
-                    String[] array_type = res.getStringArray(R.array.type_speak);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.states);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-                    EditorProperties editor = new EditorProperties(diagram(), TestDiagramFragment.this, model,
-                            types, states);
-                    editor.show(getChildFragmentManager(), "");
-                }
                 break;
 
             case "remove":

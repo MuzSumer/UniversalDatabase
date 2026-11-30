@@ -15,17 +15,11 @@ import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 import org.universal.model.components.model.DiagramActivityBase;
 import org.universal.model.components.ArchiveActivity;
-import org.universal.model.dialog.EditorFolder;
-import org.universal.model.dialog.EditorProperties;
-import org.universal.model.dialog.RemoveFolder;
 import org.universal.model.dialog.RemoveMany;
 import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
-
-import java.util.ArrayList;
-import java.util.Arrays;
 
 public class TestDiagramActivity extends DiagramActivityBase {
 
@@ -86,8 +80,15 @@ public class TestDiagramActivity extends DiagramActivityBase {
 
 
 
+    public void editModel(UniversalModel model) {
 
+        Resources res = getResources();
+        String[] array_types = res.getStringArray(R.array.first);
+        String[] array_states = res.getStringArray(R.array.second);
 
+        editModelDialog(model, array_types, array_states);
+
+    }
 
 
     public void performAction(String action) {
@@ -96,7 +97,12 @@ public class TestDiagramActivity extends DiagramActivityBase {
             case "add":
                 UniversalModel model = diagram().getSelectedModel();
 
-                editModel(model);
+
+                Resources res = getResources();
+                String[] array_types = res.getStringArray(R.array.first);
+                String[] array_states = res.getStringArray(R.array.second);
+
+                editModelDialog(model, array_types, array_states);
                 //editFolderDialog(model);
 
                 break;
