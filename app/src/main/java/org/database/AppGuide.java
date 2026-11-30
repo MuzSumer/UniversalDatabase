@@ -288,10 +288,10 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
 
 
-            String[] array_type = getResources().getStringArray(R.array.type_speak);
+            String[] array_type = getResources().getStringArray(R.array.types);
             ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
-            String[] array_state = getResources().getStringArray(R.array.rating);
+            String[] array_state = getResources().getStringArray(R.array.states);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 

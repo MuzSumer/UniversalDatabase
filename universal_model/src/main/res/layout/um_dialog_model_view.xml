@@ -311,7 +311,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:ems="10"
-                android:entries="@array/sources"
+                android:entries="@array/types"
                 android:inputType="text"
                 android:spinnerMode="dialog"
                 android:textSize="14sp" />
@@ -340,7 +340,7 @@
                 android:layout_marginTop="8dp"
                 android:ems="10"
 
-                android:entries="@array/tasks"
+                android:entries="@array/states"
                 android:spinnerMode="dialog"
                 android:textSize="14sp" />
 

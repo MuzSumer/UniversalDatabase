@@ -152,11 +152,11 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
                 Resources res = getContext().getResources();
 
-                String[] array_type = res.getStringArray(R.array.type);
+                String[] array_type = res.getStringArray(R.array.types);
                 ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-                String[] array_state = res.getStringArray(R.array.rating);
+                String[] array_state = res.getStringArray(R.array.states);
                 ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
@@ -379,11 +379,11 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
             Resources res = getResources();
 
-            String[] array_type = res.getStringArray(R.array.type_speak);
+            String[] array_type = res.getStringArray(R.array.types);
             ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-            String[] array_state = res.getStringArray(R.array.rating);
+            String[] array_state = res.getStringArray(R.array.states);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
             EditorProperties editor = new EditorProperties(expo(), SoftwareFragment.this, model,
