@@ -40,6 +40,8 @@ dependencies {
 
     implementation(project(":universal_model"))
 
+    // implementation("com.github.MuzSumer:UniversalDatabase:1.1.1")
+
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.constraintlayout)
