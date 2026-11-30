@@ -50,6 +50,8 @@ public final class Voice {
             sound = new MediaActionSound();
             sound.load(MediaActionSound.SHUTTER_CLICK);
         }
+
+        //say(context.getString(R.string.voice_loud));
     }
 
 

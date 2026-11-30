@@ -63,8 +63,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         //createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
         SoftwareDiagram sd = new SoftwareDiagram(this);
-        View view = null;
-        view = sd.creteDiagram();
+        View view = sd.creteDiagram();
 
         setContentView(view);
 
@@ -223,7 +222,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     @Override
     public Activity getActivity() {
-        return null;
+        return this;
     }
 
     @Override

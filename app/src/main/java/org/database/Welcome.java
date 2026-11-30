@@ -25,6 +25,8 @@ public class Welcome extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+
+        // voice
         Voice.setup(getApplicationContext());
 
 
@@ -33,6 +35,9 @@ public class Welcome extends AppCompatActivity {
 
         // lotus icons
         //UniversalDiagramUtil.installSymbolSet(155, "lotus", "actn", ".gif", 3);
+
+
+
 
         setContentView(R.layout.welcome_drawer);
 

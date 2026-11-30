@@ -67,7 +67,7 @@ model.setContent("content");
       UniversalModel model = diagram.appendModel("title", "subject");
       model.setContent("content");
 
-    </td>
+</td>
   </tr>
 </table>
 
