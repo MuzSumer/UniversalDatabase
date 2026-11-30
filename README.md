@@ -61,7 +61,8 @@ model.setContent("content");
       super.onCreate(savedInstanceState);
 
       View view = LayoutInflater.inflate(R.layout.um_diagram);
-      diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content);
+      diagram = createDiagram(view, folder, namespace, version,
+      R.layout.um_view_with_content);
 
       UniversalModel model = diagram.appendModel("title", "subject");
       model.setContent("content");
