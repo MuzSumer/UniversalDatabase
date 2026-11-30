@@ -4,5 +4,6 @@
 /build/
 /release/
 universal_model/build
+universal_model/build/
 !app/src/main/assets/
 !app/src/main/assets/*
