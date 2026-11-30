@@ -49,7 +49,7 @@ model.setContent("content");
     <td width="300">
       <img src="app/src/main/assets/screenshots/diagram_mini.png" alt="Diagram" width="300" />
     </td>
-    <td>
+    <td> width="300"
       UniversalDiagram diagram;
 
       final static String folder = "TEMP";
@@ -59,7 +59,7 @@ model.setContent("content");
       protected void onCreate(Bundle savedInstanceState)...
       super.onCreate(savedInstanceState);
 
-      View view = LayoutInflater.inlate(R.layout.um_diagram);
+      View view = LayoutInflater.inflate(R.layout.um_diagram);
       diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content);
 
       UniversalModel model = diagram.appendModel("title", "subject");
