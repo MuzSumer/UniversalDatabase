@@ -53,9 +53,9 @@ public class ArchiveActivity extends DiagramActivityBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
-        namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
+        namespace = getIntent().getStringExtra("namespace");
+        version = getIntent().getStringExtra("version");
         title = getIntent().getStringExtra("title");
         symbol = getIntent().getStringExtra("symbol");
         id = getIntent().getStringExtra("id");

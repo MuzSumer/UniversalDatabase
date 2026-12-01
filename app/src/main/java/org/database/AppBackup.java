@@ -1,26 +1,26 @@
 package org.database;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
-import org.universal.model.data.AndroidXMLConnector;
-import org.universal.model.impl.DiagramExpose;
-import org.universal.model.impl.DiagramStore;
-import org.universal.model.meta.UniversalDiagram;
-import org.universal.model.meta.UniversalStore;
+import org.universal.model.data.DataExchange;
+import org.universal.model.meta.ResponsiveModel;
+import org.universal.model.meta.UniversalModel;
 
 import org.universal.database.R;
 
-public class AppBackup extends AppCompatActivity {
+public class AppBackup extends AppCompatActivity implements ResponsiveModel {
 
-    String namespace = "pool.xml";
-
-    UniversalDiagram expo;
-    public UniversalDiagram expo() { return expo; }
+    DataExchange dataExchange;
 
 
     @Override
@@ -28,6 +28,7 @@ public class AppBackup extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.system_backup);
 
+        dataExchange = new DataExchange(this);
 
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
@@ -40,34 +41,89 @@ public class AppBackup extends AppCompatActivity {
 
 
 
-        TextView edit_url = findViewById(R.id.edit_url);
-        String url = edit_url.getText().toString();
-
-        TextView edit_pool = findViewById(R.id.edit_pool);
-        namespace = edit_pool.getText().toString();
-
-        createStore();
+        Button save = findViewById(R.id.action_save);
+        save.setOnClickListener(view -> {
+            dataExchange.compressFolder("");
+        });
 
         Button load = findViewById(R.id.action_load);
         load.setOnClickListener(v -> {
 
-
-            expo().getStore().loadModel(expo());
-
-
-            expo().getStore().saveModel(expo());
+            openZipLauncher.launch(new String[]{"application/zip"});
 
         });
 
 
     }
 
+    private final ActivityResultLauncher<String[]> openZipLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.OpenDocument(),
+                    uri -> {
+                        if (uri != null) {
+                            // Unpack into the local "cart" folder
+                            boolean success = dataExchange.unpackZip(uri, getFilesDir().getAbsolutePath());
+                            if (success) {
+                                Toast.makeText(getApplicationContext(), "Successfully imported data!", Toast.LENGTH_SHORT).show();
 
-    private void createStore() {
-        expo = new DiagramExpose(getApplicationContext(), "*", null, null);
 
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector("*"), expo(), namespace);
-        expo().createStore(store, namespace, "");
+                            } else {
+                                Toast.makeText(getApplicationContext(), "Import failed.", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
+
+
+
+
+    @Override
+    public void load(String folder) {
+        openZipLauncher.launch(new String[]{"application/zip"});
     }
+
+    @Override
+    public void save(Intent intent) {
+        startActivity(Intent.createChooser(intent, "Share Data Package"));
+    }
+
+
+
+
+
+
+
+
+
+
+    @Override
+    public void submitModel(UniversalModel model) {
+
+    }
+
+    @Override
+    public void submitNewModel(UniversalModel model) {
+
+    }
+
+    @Override
+    public void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model) {
+
+    }
+
+    @Override
+    public void restoreLastState() {
+
+    }
+
+    @Override
+    public Activity getActivity() {
+        return this;
+    }
+
+    @Override
+    public void manage() {
+
+    }
+
 
 }

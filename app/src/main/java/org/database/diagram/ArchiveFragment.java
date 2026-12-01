@@ -46,8 +46,9 @@ public class ArchiveFragment extends DiagramFragmentBase {
         super.openModel(model);
 
         Intent open = new Intent(getActivity(), ArchiveActivity.class);
-        open.putExtra("namespace", "model.xml");
         open.putExtra("folder", model.getContent());
+        open.putExtra("namespace", "model.xml");
+        open.putExtra("version", diagram().getVersion());
         open.putExtra("title", model.getSubject());
         open.putExtra("symbol", model.getSymbol());
         //intent.putExtra("id", id);

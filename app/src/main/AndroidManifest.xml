@@ -22,7 +22,7 @@
         <activity android:name="org.database.AppBackup" />
         <activity android:name="org.database.AppAbout" />
         <activity android:name="org.database.AppGuide" />
-        <activity android:name="org.database.AppGuideWithVideo" />
+        <activity android:name="org.database.RawVideoPlayer" />
 
         <activity android:name="org.universal.model.components.Report" />
         <activity android:name="org.database.diagram.NetworkReport" />
@@ -46,6 +46,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
     </application>
 
 </manifest>

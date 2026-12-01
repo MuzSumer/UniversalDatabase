@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 
@@ -37,8 +38,8 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     final static String namespace = "guide.xml";
 
-    UniversalDiagram expo;
-    public UniversalDiagram expo() { return expo; }
+    UniversalDiagram diagram;
+    public UniversalDiagram diagram() { return diagram; }
 
 
     @SuppressLint("NewApi")
@@ -88,30 +89,40 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getApplication());
-        expo().getDiagram().setLayoutManager(manager);
+        diagram().getDiagram().setLayoutManager(manager);
 
 
-        expo().getDiagram().setAdapter(
-                expo().createModelAdapter(AppGuide.this, R.layout.um_view_with_content)
+        diagram().getDiagram().setAdapter(
+                diagram().createModelAdapter(AppGuide.this, R.layout.um_view_with_content)
         );
     }
 
 
+    private void openVideo(UniversalModel model) {
+
+
+        String youtubeUrl = model.getContent();
+        youtubeUrl = "https://youtube.com/shorts/EByfJ36UZtc?is=uHFJu_B5fKge302_";
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(youtubeUrl));
+        startActivity(intent);
+
+    }
 
     private void addGuideTopic(String title, String subject, String content) {
-        UniversalModel model = expo().getStore().createDefaultModel(title, subject);
+        UniversalModel model = diagram().getStore().createDefaultModel(title, subject);
         model.setSymbol("");
         model.setContent(content);
     }
 
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getApplicationContext(), "*", diagram, scroll);
+        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram, scroll);
 
-        UniversalStore Store = new DiagramStore(new AndroidXMLConnector("*"), expo(), namespace);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
 
-        expo().createStore(Store, namespace, "");
+        diagram().createStore(Store, namespace, "");
 
-        expo().getStore().close();
+        diagram().getStore().close();
 
 
 
@@ -246,13 +257,13 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = diagram().getStore().findModel(id);
 
-            boolean focused = id.equals(expo().getSelected());
-            expo().setFocus(id, false);
+            boolean focused = id.equals(diagram().getSelected());
+            diagram().setFocus(id, false);
 
             if (!focused) {
-                expo.selectAndFocusModel(model);
+                diagram.selectAndFocusModel(model);
                 Voice.speak(model.getSubject());
             }
         }
@@ -262,16 +273,16 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = diagram().getStore().findModel(id);
 
 
 
 
-            UniversalModel focused = expo().getSelectedModel();
+            UniversalModel focused = diagram().getSelectedModel();
 
             if (focused == null) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(false);
+                diagram().setFocus(model.getId(), false);
+                diagram().redraw(false);
                 Voice.speak(model.getSubject());
                 return;
             }
@@ -280,8 +291,8 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
 
             if (!isFocused) {
-                expo().setFocus(model.getId(), false);
-                expo().redraw(true);
+                diagram().setFocus(model.getId(), false);
+                diagram().redraw(true);
                 Voice.speak(model.getSubject());
                 return;
             }
@@ -295,7 +306,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-            EditorProperties editor = new EditorProperties(expo(), AppGuide.this, model,
+            EditorProperties editor = new EditorProperties(diagram(), AppGuide.this, model,
                     types, states);
             editor.show(getSupportFragmentManager(), "");
         }
@@ -305,22 +316,21 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = diagram().getStore().findModel(id);
 
-            boolean isFocus = id.equals(expo().getSelected());
+            boolean isFocus = id.equals(diagram().getSelected());
 
             if (!isFocus) {
 
-                expo().setFocus(id, false);
+                diagram().setFocus(id, false);
 
                 Voice.speak(model.getSubject());
                 return;
             }
 
-            // TODO video selection
-            Intent intent = new Intent(AppGuide.this, AppGuideWithVideo.class);
-            intent.putExtra("topic", "guide");
-            startActivity(intent);
+            // open video
+
+            openVideo(model);
 
             //expo().openCell(AppGuide.this, id);
         }

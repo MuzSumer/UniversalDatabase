@@ -2,6 +2,11 @@
 
 **UniversalDatabase** is a feature-rich Android application designed for diagram management, architectural modeling, database/storage organization, and remote network/SSH operations. Built with modern Android UI components and robust data persistence utilities, UniversalDatabase empowers users to manage complex schemas, networks, software models, and archives directly from their Android device.
 
+## History
+ - Developed 2009 in an eclipse project for exposé creation.
+ - Adopted to Android 2014.
+ + Scenarios: Image Descriptions, Locations/Tracks, Workflow Design, KI recognition and more.
+
 ---
 <!-- [View on GitHub](https://github.com/MuzSumer/UniversalDatabase) -->
 [![GitHub Repository](https://img.shields.io/badge/GitHub-UniversalDatabase-blue?logo=github)](https://github.com/MuzSumer/UniversalDatabase)
@@ -62,7 +67,7 @@ model.setContent("content");
 
       View view = LayoutInflater.inflate(R.layout.um_diagram);
       diagram = createDiagram(view, folder, namespace, version,
-      R.layout.um_view_with_content);
+      R.layout.um_view_with_date);
 
       UniversalModel model = diagram.appendModel("title", "subject");
       model.setContent("content");

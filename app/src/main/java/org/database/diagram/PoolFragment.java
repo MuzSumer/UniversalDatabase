@@ -74,6 +74,7 @@ public class PoolFragment extends DiagramFragmentBase {
                 break;
 
             case "remove":
+
                 RemoveMany remove = new RemoveMany(diagram(), "");
                 remove.show(getChildFragmentManager(), "remove");
 

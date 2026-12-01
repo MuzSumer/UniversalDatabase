@@ -10,9 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import org.universal.database.R;
 
-
-public class AppGuideVideo extends AppCompatActivity {
-
+public class RawVideoPlayer extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,17 +25,17 @@ public class AppGuideVideo extends AppCompatActivity {
             actionBar.setTitle(getString(R.string.app_guide));
         }
 
+
+        VideoView videoView = findViewById(R.id.video);
+        videoView.setMediaController(new MediaController(getApplicationContext()));
+
         String topic = getIntent().getStringExtra("topic");
         if (topic == null) topic = "";
 
-        int topic_madia = R.raw.guide;
+        // load from res/raw
+        int topic_madia = 0; //R.raw.guide;
 
-        VideoView vv = findViewById(R.id.video);
-
-        vv.setMediaController(new MediaController(AppGuideVideo.this));
-        vv.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + topic_madia));
-
-        vv.start();
+        videoView.setVideoURI(Uri.parse("android.resource://" + getPackageName() + "/" + topic_madia));
+        videoView.start();
     }
-
 }
