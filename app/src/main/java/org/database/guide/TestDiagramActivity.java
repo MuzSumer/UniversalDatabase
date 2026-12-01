@@ -35,18 +35,28 @@ public class TestDiagramActivity extends DiagramActivityBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        Voice.setup(getApplicationContext());
+
         Voice.shake(getApplicationContext());
 
-        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
-        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        View view = getLayoutInflater().inflate(R.layout.um_diagram_drawer, null);
+        // um_diagram, um_diagram_light, um_diagram_drawer um_diagram_with_actions
+
+
+        if (false) { // not for drawer
+            ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
 
         setContentView(view);
 
         diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content_and_date);
+        // um_view_simple, um_view_with_date, um_view_with_content
+        // um_view_with_content_and_date, um_view_with_section
 
 
         ActionBar actionBar = getSupportActionBar();
@@ -58,10 +68,12 @@ public class TestDiagramActivity extends DiagramActivityBase {
 
         UniversalModel model = diagram().getStore().createDefaultModel("title", "subject");
         model.setSymbol("3");
-        model.setContent("every time you open this activity, a new model is created");
+        model.setContent("every time you test, a new model is created");
 
         diagram().getStore().saveModel(diagram);
         diagram().redraw(false);
+
+        Voice.shutterClick();
     }
 
 
@@ -78,8 +90,6 @@ public class TestDiagramActivity extends DiagramActivityBase {
         startActivity(open);
     }
 
-
-
     public void editModel(UniversalModel model) {
 
         Resources res = getResources();
@@ -87,11 +97,14 @@ public class TestDiagramActivity extends DiagramActivityBase {
         String[] array_states = res.getStringArray(R.array.second);
 
         editModelDialog(model, array_types, array_states);
-
     }
 
 
+
+
     public void performAction(String action) {
+        super.performAction(action); // sharing
+
         switch (action) {
 
             case "add":
@@ -116,7 +129,6 @@ public class TestDiagramActivity extends DiagramActivityBase {
 
         }
     }
-
 
 
 

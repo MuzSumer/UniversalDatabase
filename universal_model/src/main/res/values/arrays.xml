@@ -5,18 +5,71 @@
 
 
 
-    // object editor
-    <string-array name="states">
-        <item>default</item>
-        <item>state1</item>
-        <item>state2</item>
-    </string-array>
 
+    /**
+    arrays for the internal object editor
+    users should always provide their own arrays
 
-    <string-array name="types">
+        Resources res = getResources();
+
+        String[] my_types = res.getStringArray(R.array.my_types);
+        String[] my_states = res.getStringArray(R.array.my_states);
+
+        editModelDialog(model, array_types, array_states);
+    */
+
+    <string-array name="types"> // provide plenty to preserve user selection
         <item>default</item>
         <item>type1</item>
         <item>type2</item>
+        <item>type3</item>
+        <item>type4</item>
+        <item>type5</item>
+        <item>type6</item>
+        <item>type7</item>
+        <item>type8</item>
+        <item>type9</item>
+        <item>type10</item>
+        <item>type11</item>
+        <item>type12</item>
+        <item>type13</item>
+        <item>type14</item>
+        <item>type15</item>
+        <item>type16</item>
+        <item>type17</item>
+        <item>type18</item>
+        <item>type19</item>
+        <item>type20</item>
+        <item>type21</item>
+        <item>type22</item>
+        <item>type23</item>
+    </string-array>
+
+    <string-array name="states"> // provide plenty to preserve user selection
+        <item>default</item>
+        <item>state1</item>
+        <item>state2</item>
+        <item>state3</item>
+        <item>state4</item>
+        <item>state5</item>
+        <item>state6</item>
+        <item>state7</item>
+        <item>state8</item>
+        <item>state9</item>
+        <item>state10</item>
+        <item>state11</item>
+        <item>state12</item>
+        <item>state13</item>
+        <item>state14</item>
+        <item>state15</item>
+        <item>state16</item>
+        <item>state17</item>
+        <item>state18</item>
+        <item>state19</item>
+        <item>state20</item>
+        <item>state21</item>
+        <item>state22</item>
+        <item>state23</item>
     </string-array>
 
 

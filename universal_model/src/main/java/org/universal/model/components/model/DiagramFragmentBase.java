@@ -40,6 +40,32 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
     public UniversalDiagram diagram() { return diagram; }
     TextView info;
     public void setInfo(String value) { info.setText(value); }
+
+
+    /**
+     * Creates and initializes a UniversalDiagram instance.
+     *
+     * <p><b>Example usage:</b></p>
+     * <pre>
+     * UniversalDiagram diagram;
+     * public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+     *  Voice.setup(getContext());
+     *
+     *  DIAGRAM: um_diagram, um_diagram_light, um_diagram_drawer, um_diagram_with_actions
+     *  STYLE:   um_view_simple, um_view_with_date, um_view_with_content, um_view_with_content_and_date
+
+     *  View view = getLayoutInflater().inflate( DIAGRAM , null);
+     *  createDiagram(view, folder, namespace, version, STYLE );
+     * }
+     * </pre>
+     *
+     * @param view content view
+     * @param set_folder folder or empty
+     * @param set_namespace "temp.xml"
+     * @param version "*"
+     * @param viewModel layout resource id, e.g., R.layout.um_view_simple
+     * @return initialized UniversalDiagram
+     */
     protected UniversalDiagram createDiagram(View view,
         String set_folder, String set_namespace, String version,
         int viewModel) {
@@ -152,7 +178,7 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
     public void openModel(UniversalModel model) {}
 
     public void editModel(UniversalModel model) {
-
+        editModelInternalDialog(model);
     }
 
     public void performAction(String action) {
@@ -212,7 +238,20 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
         );
     }
 
-
+    /**
+     * opens a dialog with your types and states
+     * <pre>
+     *     Resources res = getResources();
+     *     String[] my_types = res.getStringArray(R.array.my_types);
+     *     String[] my_states = res.getStringArray(R.array.my_states);
+     *
+     *     editModelDialog(model, array_types, array_states);
+     * </pre>
+     *
+     * @param model
+     * @param array_types
+     * @param array_states
+     */
     public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
 
         ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
@@ -222,7 +261,13 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
                 types, states);
         editor.show(getChildFragmentManager(), "");
     }
-    public void editModelDialog(UniversalModel model) {
+
+    /**
+     * opens the implemented Model Editor
+     * you should always override editModel(UniversalModel model)
+     * @param model
+     */
+    public void editModelInternalDialog(UniversalModel model) {
 
         Resources res = getResources();
 
@@ -239,7 +284,10 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
 
     }
 
-    public void editFolderDialog(UniversalModel model) {
+    /**
+     * An Editor for the Archive Folder
+     * @param model
+     */public void editFolderDialog(UniversalModel model) {
         EditorFolder add = new EditorFolder(diagram(), DiagramFragmentBase.this, model);
         add.show(getChildFragmentManager(), "");
     }
