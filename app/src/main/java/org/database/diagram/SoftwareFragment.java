@@ -47,23 +47,13 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
     final static String folder = "";
 
-    UniversalDiagram expo;
-    public UniversalDiagram expo() { return expo; }
+    final static String version = "*";
+
+    UniversalDiagram diagram;
+    public UniversalDiagram diagram() { return diagram; }
 
 
 
-
-    public void submitModel(UniversalModel model) {
-        expo().getStore().saveModel(expo());
-        expo().redraw(true);
-    }
-
-    public void submitNewModel(UniversalModel model) {
-        expo().getStore().addModel(model);
-        expo().getStore().saveModel(expo());
-        expo().redraw(true);
-        expo().selectAndFocusModel(model);
-    }
 
 
 
@@ -71,10 +61,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         SoftwareDiagram sd = new SoftwareDiagram(this);
-        View view = null;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            view = sd.creteDiagram();
-        }
+        View view = sd.creteDiagram();
         //setContentView(view);
 
         RecyclerView rv = new RecyclerView(getContext());
@@ -96,28 +83,43 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
 
         LinearLayoutManager manager = new LinearLayoutManager(getActivity());
-        expo().getDiagram().setLayoutManager(manager);
+        diagram().getDiagram().setLayoutManager(manager);
 
-        expo().getDiagram().setAdapter(
-                expo().createModelAdapter(SoftwareFragment.this, R.layout.um_view_with_date)
+        diagram().getDiagram().setAdapter(
+                diagram().createModelAdapter(SoftwareFragment.this, R.layout.um_view_with_date)
         );
 
         return view;
     }
 
 
+
+    public void submitModel(UniversalModel model) {
+        diagram().getStore().saveModel(diagram());
+        diagram().redraw(true);
+    }
+
+    public void submitNewModel(UniversalModel model) {
+        diagram().getStore().addModel(model);
+        diagram().getStore().saveModel(diagram());
+        diagram().redraw(true);
+        diagram().selectAndFocusModel(model);
+    }
+
+
+
     private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        expo = new DiagramExpose(getContext(), "*", diagram, scroll);
+        this.diagram = new DiagramExpose(getContext(), "*", diagram, scroll);
 
-        UniversalStore Store = new DiagramStore(new AndroidXMLConnector("*"), expo(), namespace);
-        expo().createStore(Store, namespace, folder);
+        UniversalStore Store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
+        diagram().createStore(Store, namespace, folder);
 
 
-        if (expo().getStore().size() < 1) {
+        if (diagram().getStore().size() < 1) {
             for (int p=0; p<4; p++) {
                 String ps = Integer.toString(p+1);
 
-                UniversalModel model = expo().getStore().createDefaultModel(ps, "Subject " + ps);
+                UniversalModel model = diagram().getStore().createDefaultModel(ps, "Subject " + ps);
                 model.setSymbol(UniversalDiagramUtil.randomSymbol());
             }
         }
@@ -131,7 +133,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
         String body = "<username>\n\n";
 
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UniversalModel model : diagram().getStore().getModels()) {
 
             //long restdays = ReportsUtil.restdays(model, expo.getStore().today());
 
@@ -160,14 +162,14 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
                 ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
-                EditorProperties properties = new EditorProperties(expo(), SoftwareFragment.this, model,
+                EditorProperties properties = new EditorProperties(diagram(), SoftwareFragment.this, model,
                         types, states);
                 properties.show(getChildFragmentManager(), "");
 
                 break;
 
                 case "remove":
-                    RemoveMany remove = new RemoveMany(expo(), "");
+                    RemoveMany remove = new RemoveMany(diagram(), "");
                     remove.show(getChildFragmentManager(), "remove");
 
                     break;
@@ -285,7 +287,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         UniversalDiagramUtil.loadSymbolAsset(getContext(), mv.getImage(), model.getSymbol());
 
 
-        UniversalModel focused = expo().getSelectedModel();
+        UniversalModel focused = diagram().getSelectedModel();
 
         unregisterForContextMenu(mv.getImage());
         if (focused != null) if (model.getId().equals(focused.getId())) registerForContextMenu(mv.getImage());
@@ -294,7 +296,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         mv.getDate().setOnClickListener(v -> {
 
             if (focused == null) {
-                expo().selectAndFocusModel(model);
+                diagram().selectAndFocusModel(model);
 
                 return;
             }
@@ -302,13 +304,13 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
             boolean isFocused = model.getId().equals(focused.getId());
 
             if (!isFocused) {
-                expo().selectAndFocusModel(model);
+                diagram().selectAndFocusModel(model);
 
                 return;
             }
 
 
-            expo().selectAndFocusModel(model);
+            diagram().selectAndFocusModel(model);
             registerForContextMenu(mv.getImage());
 
         });
@@ -342,12 +344,12 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = diagram().getStore().findModel(id);
 
-            boolean focused = id.equals(expo().getSelected());
+            boolean focused = id.equals(diagram().getSelected());
 
             if (!focused) {
-                expo.selectAndFocusModel(model);
+                diagram.selectAndFocusModel(model);
             }
         }
     }
@@ -356,13 +358,13 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = diagram().getStore().findModel(id);
 
 
-            UniversalModel focused = expo().getSelectedModel();
+            UniversalModel focused = diagram().getSelectedModel();
 
             if (focused == null) {
-                expo().selectAndFocusModel(model);
+                diagram().selectAndFocusModel(model);
 
                 return;
             }
@@ -371,7 +373,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
 
 
             if (!isFocused) {
-                expo().selectAndFocusModel(model);
+                diagram().selectAndFocusModel(model);
 
                 return;
             }
@@ -386,7 +388,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
             String[] array_state = res.getStringArray(R.array.states);
             ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-            EditorProperties editor = new EditorProperties(expo(), SoftwareFragment.this, model,
+            EditorProperties editor = new EditorProperties(diagram(), SoftwareFragment.this, model,
                     types, states);
             editor.show(getChildFragmentManager(), "");
         }
@@ -396,11 +398,11 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         @Override
         public void onClick(View v) {
             String id = v.getContentDescription().toString();
-            UniversalModel model = expo().getStore().findModel(id);
+            UniversalModel model = diagram().getStore().findModel(id);
 
-            if (!expo().getSelected().equals(id)) {
+            if (!diagram().getSelected().equals(id)) {
 
-                expo().selectAndFocusModel(model);
+                diagram().selectAndFocusModel(model);
 
                 return;
             }
@@ -439,14 +441,14 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
-        UniversalModel source = expo().getStore().findModel(expo().getSelected());
+        UniversalModel source = diagram().getStore().findModel(diagram().getSelected());
         if (source == null) {
             Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
             return false;
         }
 
 
-        int p0 = findPosition(expo().getSelected());
+        int p0 = findPosition(diagram().getSelected());
 
 
         if (item.getTitle() == getString(R.string.dialog_selected_up)) {
@@ -454,30 +456,30 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
-            UniversalModel older = expo().getStore().getModelAt(p1);
-            expo().getStore().swapModel(source, older);
-            expo().setSelected(older.getId());
+            UniversalModel older = diagram().getStore().getModelAt(p1);
+            diagram().getStore().swapModel(source, older);
+            diagram().setSelected(older.getId());
 
-            expo().getStore().saveModel(expo());
+            diagram().getStore().saveModel(diagram());
 
-            expo().redraw(true);
-            expo().setFocus(expo().getSelected(), false);
+            diagram().redraw(true);
+            diagram().setFocus(diagram().getSelected(), false);
         }
 
         if (item.getTitle() == getString(R.string.dialog_selected_down)) {
 
             int p1 = p0 + 1;
-            if (p1 > expo().getStore().size() - 1) { return false; }
+            if (p1 > diagram().getStore().size() - 1) { return false; }
 
 
-            UniversalModel younger = expo().getStore().getModelAt(p1);
-            expo().getStore().swapModel(source, younger);
-            expo().setSelected(younger.getId());
+            UniversalModel younger = diagram().getStore().getModelAt(p1);
+            diagram().getStore().swapModel(source, younger);
+            diagram().setSelected(younger.getId());
 
-            expo().getStore().saveModel(expo());
+            diagram().getStore().saveModel(diagram());
 
-            expo().redraw(true);
-            expo().setFocus(expo.getSelected(), false);
+            diagram().redraw(true);
+            diagram().setFocus(diagram.getSelected(), false);
         }
 
         return true;
@@ -487,7 +489,7 @@ public class SoftwareFragment extends Fragment implements ResponsiveModel {
         int found = -1;
 
         int p = 0;
-        for (UniversalModel model : expo().getStore().getModels()) {
+        for (UniversalModel model : diagram().getStore().getModels()) {
             if (model.getId().equals(id)) {
 
                 if (found < 0) { // find first

@@ -10,7 +10,10 @@ import android.view.MenuItem;
 import android.view.View;
 
 import androidx.appcompat.app.ActionBar;
+import androidx.core.graphics.Insets;
 import androidx.core.view.MenuCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.model.R;
@@ -18,6 +21,7 @@ import org.universal.model.components.model.DiagramActivityBase;
 import org.universal.model.dialog.EditorProperties;
 import org.universal.model.dialog.RemoveMany;
 import org.universal.model.impl.DiagramExpose;
+import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
 
 import java.util.ArrayList;
@@ -66,9 +70,15 @@ public class ArchiveActivity extends DiagramActivityBase {
         }
 
         View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
+        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.container), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
         setContentView(view);
 
-        createDiagram(view, folder, namespace, version, R.layout.um_view_with_content);
+        UniversalDiagram diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content);
     }
 
 
@@ -76,6 +86,8 @@ public class ArchiveActivity extends DiagramActivityBase {
 
 
     public void performAction(String action) {
+        super.performAction(action);
+
         switch (action) {
 
             case "add":
@@ -84,16 +96,9 @@ public class ArchiveActivity extends DiagramActivityBase {
                 Resources res = getApplicationContext().getResources();
 
                 String[] array_type = res.getStringArray(R.array.states);
-                ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
                 String[] array_state = res.getStringArray(R.array.types);
-                ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-
-                EditorProperties editor = new EditorProperties(diagram(), ArchiveActivity.this, model,
-                        types, states);
-                editor.show(getSupportFragmentManager(), "");
+                editModelDialog(model, array_type, array_state);
 
                 break;
 

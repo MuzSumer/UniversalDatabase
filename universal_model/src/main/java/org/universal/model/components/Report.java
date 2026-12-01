@@ -1,11 +1,9 @@
 package org.universal.model.components;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
-import android.preference.PreferenceManager;
 import android.print.PageRange;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
@@ -26,6 +24,7 @@ import androidx.core.view.MenuCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import org.universal.UniversalDiagramUtil;
 import org.universal.model.R;
 import org.universal.model.data.AndroidXMLConnector;
 import org.universal.model.impl.DiagramExpose;
@@ -40,11 +39,11 @@ public class Report extends AppCompatActivity {
 
     String title;
 
-    static String folder;
+    String folder;
     String namespace;
 
     String version = "*";
-    static UniversalDiagram diagram;
+    UniversalDiagram diagram;
     public UniversalDiagram diagram() { return diagram; }
     WebView web;
 
@@ -86,15 +85,17 @@ public class Report extends AppCompatActivity {
 
             UniversalStore store = new DiagramStore(
                     new AndroidXMLConnector(version),
-                    diagram(), namespace);
-            diagram().createStore(store, namespace, folder);
+                    diagram, namespace);
+            diagram.createStore(store, namespace, folder);
+
+
+
+            if (directPrint) createPrintJob();
 
         } catch (Exception e) {
-            Log.i(TAG, "Report Error: parms: " + folder + "/" + namespace, e);
-
+            Log.i(TAG, "Report Error. parms: " + folder + "/" + namespace, e);
+            Toast.makeText(getApplicationContext(), "Report error. parms: " + folder + ", " + namespace, Toast.LENGTH_LONG).show();
         }
-
-        //Toast.makeText(getApplicationContext(), "parms: " + folder + ", " + namespace, Toast.LENGTH_LONG).show();
 
 
 
@@ -114,9 +115,10 @@ public class Report extends AppCompatActivity {
         web = findViewById(R.id.web_view);
         web.getSettings().setAllowFileAccess(true);
 
-
         // >>> expose model
         createBrowser();
+
+
     }
 
 
@@ -129,13 +131,14 @@ public class Report extends AppCompatActivity {
 
     public String createHeader(String title) {
 
+        /*
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
 
-
+        // medical records
         String firstname = preferences.getString("FirstName", "FirstName");
         String lastname = preferences.getString("LastName", "LastName");
         String birthdate = preferences.getString("BirthDate", "BirthDate");
-
+         */
 
 
         // >>> header
@@ -152,13 +155,12 @@ public class Report extends AppCompatActivity {
 
 
         // *** name, birth ***
-
-
+        /*
         html += "<tr>";
         html += "<th colspan='1' style='text-align:left;font-size:13'>" + firstname + " " + lastname + "</th>";
         //html += "<th colspan='2' style='text-align:right;font-size:13'>" + birthdate + "</th>";
         html += "</tr>";
-
+         */
 
         return html;
     }
@@ -184,7 +186,9 @@ public class Report extends AppCompatActivity {
 
     public String collectModels(String html) {
 
-        for (UniversalModel model : diagram.getStore().getModels()) {
+        int size = diagram().getStore().size();
+
+        for (UniversalModel model : diagram().getStore().getModels()) {
 
             boolean qualified = true;
 
@@ -235,9 +239,9 @@ public class Report extends AppCompatActivity {
                     html += "<img src='./" + folder + "/" + model.getId() + ".png'" + " width='" + isize + "'>";
 
                 } else {
-                    while (img.length() < 3) img = "0" + img;
+                    //while (img.length() < 3) img = "0" + img;
 
-                    html += "<img src='file:///android_asset/symbol_sets/food/food" + img + ".png' width='" + isize + "px'>";
+                    html += "<img src='" + UniversalDiagramUtil.getSymbolPath() + img + ".png' width='" + isize + "px'>";
                 }
 
                 html += "</th>";
@@ -352,7 +356,7 @@ public class Report extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_app, menu);
+        getMenuInflater().inflate(R.menu.um_menu_report, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
         /*

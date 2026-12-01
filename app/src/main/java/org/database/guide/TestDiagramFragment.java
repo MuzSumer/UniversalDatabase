@@ -26,6 +26,7 @@ public class TestDiagramFragment extends DiagramFragmentBase {
 
     final static String version = "*";
 
+
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
 

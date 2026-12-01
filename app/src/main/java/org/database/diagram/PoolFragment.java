@@ -9,17 +9,14 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-
 
 import org.universal.model.components.model.DiagramFragmentBase;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 
-import org.universal.model.dialog.EditorProperties;
 import org.universal.model.dialog.RemoveMany;
 import org.universal.model.impl.DiagramExpose;
+import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
 
 /**
@@ -27,32 +24,11 @@ import org.universal.model.meta.UniversalModel;
  */
 public class PoolFragment extends DiagramFragmentBase {
 
-
-    final static String namespace = "pool.xml";
-
-    final static String folder = "";
-
-    final static String version = "*";
-
-
-
-    public void submitModel(UniversalModel model) {
-        super.submitModel(model);
-    }
-
-    public void submitNewModel(UniversalModel model) {
-        super.submitNewModel(model);
-    }
-
-
-
-
-
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.um_diagram, container, false);
 
-        createDiagram(view, folder, namespace, version, R.layout.um_view_with_date);
+        UniversalDiagram diagram = createDiagram(view, "", "pool.xml", "*", R.layout.um_view_with_date);
 
         if (diagram().getStore().size() < 1) {
             for (int p=0; p<4; p++) {
@@ -63,17 +39,11 @@ public class PoolFragment extends DiagramFragmentBase {
             }
         }
 
-
-
         return view;
     }
 
 
 
-
-    public void openModel(UniversalModel model) {
-        super.openModel(model);
-    }
 
     public void editModel(UniversalModel model) {
         super.editModel(model);
@@ -81,44 +51,25 @@ public class PoolFragment extends DiagramFragmentBase {
         Resources res = getResources();
 
         String[] array_type = res.getStringArray(R.array.types);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
         String[] array_state = res.getStringArray(R.array.states);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
-        EditorProperties editor = new EditorProperties(diagram(), PoolFragment.this, model,
-                types, states);
-        editor.show(getChildFragmentManager(), "");
+        editModelDialog(model, array_type, array_state);
     }
 
     public void performAction(String action) {
         super.performAction(action);
 
-
         switch (action) {
             case "add":
 
+                UniversalModel model = null;
 
+                Resources res = getContext().getResources();
 
-                if (true) {
-                    UniversalModel model = null;
+                String[] array_type = res.getStringArray(R.array.types);
+                String[] array_state = res.getStringArray(R.array.states);
 
-                    Resources res = getContext().getResources();
-
-                    String[] array_type = res.getStringArray(R.array.types);
-                    ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-                    String[] array_state = res.getStringArray(R.array.states);
-                    ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-
-                    EditorProperties properties = new EditorProperties(diagram(), PoolFragment.this, model,
-                            types, states);
-                    properties.show(getChildFragmentManager(), "");
-                }
-
+                editModelDialog(model, array_type, array_state);
 
                 break;
 
@@ -171,10 +122,5 @@ public class PoolFragment extends DiagramFragmentBase {
 
 
     }//custom
-
-    @Override
-    public void restoreLastState() {
-        super.restoreLastState();
-    }
 
 }

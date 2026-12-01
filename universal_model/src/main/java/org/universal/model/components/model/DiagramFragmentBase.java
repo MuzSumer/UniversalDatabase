@@ -194,8 +194,8 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
 
                 Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("namespace", namespace);
-                share.putExtra("folder", "");
-                share.putExtra("title", "Bestand");
+                share.putExtra("folder", folder);
+                share.putExtra("title", "Report");
 
                 startActivity(share);
 

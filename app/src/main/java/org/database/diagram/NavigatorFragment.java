@@ -22,6 +22,7 @@ import org.universal.model.dialog.EditorProperties;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.impl.DiagramModel;
 import org.universal.model.impl.DiagramStore;
+import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
 import org.universal.model.meta.UniversalStore;
 
@@ -39,8 +40,7 @@ public class NavigatorFragment extends DiagramFragmentBase {
 
     final static String version = "*";
 
-
-
+    UniversalDiagram diagram;
 
     DiagramExpose master;
     public DiagramExpose master() { return master; }
@@ -53,7 +53,9 @@ public class NavigatorFragment extends DiagramFragmentBase {
 
         View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
 
-        createDiagram(view, folder, namespace, version, R.layout.um_view_with_section);
+        diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_section);
+
+
 
         master = new DiagramExpose(getContext(), "*", null, null);
 
@@ -130,9 +132,7 @@ public class NavigatorFragment extends DiagramFragmentBase {
         diagram().redraw(true);
     }
 
-    public String body() {
-        return super.body();
-    }
+
 
 
     public void performAction(String action) {

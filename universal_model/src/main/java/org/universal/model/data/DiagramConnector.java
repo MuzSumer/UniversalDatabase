@@ -47,6 +47,10 @@ public class DiagramConnector implements UniversalConnector {
     final static String TAG = "UniversalModel DiagramConnector";
     static String diagram_version = "*";
 
+    static String diagram_author = "";
+    static String diagram_time = "";
+
+
     @Override
     public String getDiagramVerion() { return diagram_version; }
 
@@ -55,8 +59,7 @@ public class DiagramConnector implements UniversalConnector {
             diagram_version = version;
         }
     }
-    static String diagram_author = "";
-    static String diagram_time = "";
+
 
 
 

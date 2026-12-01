@@ -235,8 +235,8 @@ public class DiagramActivityBase extends AppCompatActivity implements Responsive
 
                 Intent share = new Intent(getApplicationContext(), Report.class);
                 share.putExtra("namespace", namespace);
-                share.putExtra("folder", "");
-                share.putExtra("title", "Bestand");
+                share.putExtra("folder", folder);
+                share.putExtra("title", "Report");
 
                 startActivity(share);
 

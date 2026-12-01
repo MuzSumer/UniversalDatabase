@@ -213,6 +213,8 @@ public class NavigatorActivity extends DiagramActivityBase {
 
 
     public void performAction(String action) {
+        super.performAction(action);
+
         switch (action) {
 
             case "add":

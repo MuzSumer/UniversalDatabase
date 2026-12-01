@@ -7,6 +7,9 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.model.components.model.DiagramFragmentBase;
@@ -17,6 +20,7 @@ import org.universal.model.components.ArchiveActivity;
 import org.universal.model.dialog.EditorFolder;
 import org.universal.model.dialog.RemoveFolder;
 import org.universal.model.impl.DiagramExpose;
+import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
 
 /**
@@ -25,24 +29,13 @@ import org.universal.model.meta.UniversalModel;
 public class ArchiveFragment extends DiagramFragmentBase {
 
 
-    final static String namespace = "archive.xml";
-
-    final static String folder = "";
-
-    final static String version = "*";
-
-
-
-
-
-
-
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
 
         View view = inflater.inflate(R.layout.um_diagram, container, false);
-        createDiagram(view, folder, namespace, version, R.layout.um_view_with_date);
+
+        UniversalDiagram diagram = createDiagram(view, "", "archive.xml", "*", R.layout.um_view_with_date);
 
 
         return view;
@@ -63,25 +56,18 @@ public class ArchiveFragment extends DiagramFragmentBase {
     }
 
     public void editModel(UniversalModel model) {
-        super.editModel(model);
-        EditorFolder editor = new EditorFolder(diagram(), ArchiveFragment.this, model);
-        editor.show(getChildFragmentManager(), "");
+        super.editFolderDialog(model);
     }
 
 
 
-    public void submitModel(UniversalModel model) {
-        super.submitModel(model);
-    }
-
-    public void submitNewModel(UniversalModel model) {
-        super.submitNewModel(model);
-    }
 
 
 
 
     public void performAction(String action) {
+        super.performAction(action);
+
         switch (action) {
 
             case "add":
@@ -127,23 +113,10 @@ public class ArchiveFragment extends DiagramFragmentBase {
 
 
 
-
-
-
         // model editor
         mv.getImage().setOnClickListener(editCell());
         UniversalDiagramUtil.loadSymbolAsset(getContext(), mv.getImage(), model.getSymbol());
 
-
-        // date
-        mv.getDate().setOnClickListener(v -> {});
-
-
     }//custom
-
-    @Override
-    public void restoreLastState() {
-        super.restoreLastState();
-    }
 
 }

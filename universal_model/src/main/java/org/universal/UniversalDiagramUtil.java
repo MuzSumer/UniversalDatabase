@@ -53,6 +53,11 @@ public final class UniversalDiagramUtil {
 
     public static int getSymbolsMaxSize() { return size; }
 
+    public static String getSymbolPath() {
+        return "file:///android_asset/" + fastload;
+    }
+
+    private static String fastload;
 
     /**
      * Installs a symbol set
@@ -69,7 +74,12 @@ public final class UniversalDiagramUtil {
         format = set_format;
         length = set_length;
 
+        String fastloadBuilder = "symbol_sets/";
 
+        if (!setFolder.isEmpty()) fastloadBuilder += setFolder + "/";
+        if (!prefix.isEmpty()) fastloadBuilder += prefix;
+
+        fastload = fastloadBuilder;
     }
 
 
@@ -222,11 +232,7 @@ public final class UniversalDiagramUtil {
         if (iid < 1) id = "1";
         if (iid > getSymbolsMaxSize()) id = "1";
 
-        String fileName = "symbol_sets/"; // + setFolder + "/" + prefix + id + format;
-
-
-        if (!setFolder.isEmpty()) fileName += setFolder + "/";
-        if (!prefix.isEmpty()) fileName += prefix;
+        String fileName = fastload;
 
         if (length > 0) {
             while (id.length() < length) {
