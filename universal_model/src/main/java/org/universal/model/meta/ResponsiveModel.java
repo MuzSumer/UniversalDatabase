@@ -14,6 +14,18 @@ public interface ResponsiveModel {
 
     /**
      * customize text, image, color, visibility
+     * <pre>
+     * UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) holder;
+     *
+     * mv.getTitle().setOnClickListener(selectCell());
+     * mv.getSubject().setOnClickListener(selectCell());
+     * mv.getDate().setOnClickListener(editCell());
+     * mv.getType().setOnClickListener(editCell());
+     * mv.getState().setOnClickListener(editCell());
+     * mv.getOpenLocation().setOnClickListener(openMap());
+     * mv.getLocation().setOnClickListener(wrongLocation());
+     * mv.getImage().setOnClickListener(editCell());
+     * </pre>
      */
     void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model);
 

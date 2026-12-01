@@ -392,18 +392,17 @@ public class DiagramExpose implements UniversalDiagram {
                 mv.getType().setText(model.getType());
                 mv.getState().setText(model.getState());
             } catch (Exception e) {
-                //mv.getType().setText(model.getType());
-                //mv.getState().setText(model.getState());
+                // mv.getType().setText(model.getType());
+                // mv.getState().setText(model.getState());
             }
-
 
             mv.getType().setContentDescription(model.getId());
             mv.getState().setContentDescription(model.getId());
 
-            //mv.getType().setOnClickListener(editCell());
-            //mv.getState().setOnClickListener(editCell());
+            // mv.getType().setOnClickListener(editCell());
+            // mv.getState().setOnClickListener(editCell());
 
-        }// date, type, state
+        } // date, type, state
 
 
         {
