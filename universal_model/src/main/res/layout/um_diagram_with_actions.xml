@@ -69,7 +69,7 @@
             android:clickable="true"
             android:contentDescription="@string/app_name"
             android:focusable="true"
-            android:tooltipText="@string/action_report"
+            android:tooltipText="@string/report_action_launch"
             android:visibility="visible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"

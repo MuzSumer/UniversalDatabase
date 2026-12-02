@@ -1,4 +1,4 @@
-package org.database.diagram;
+package org.database.diagram.hierarchical;
 
 import android.os.Bundle;
 

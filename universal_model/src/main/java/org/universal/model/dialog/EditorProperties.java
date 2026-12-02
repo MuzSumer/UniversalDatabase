@@ -127,7 +127,7 @@ public class EditorProperties extends DialogFragment {
                     input.setInputType(InputType.TYPE_CLASS_TEXT);
                     id_dialog.setView(input);
 
-                    String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
+                    String okay = diagram.getContext().getString(R.string.dialog_action_add_confirm);
                     id_dialog.setPositiveButton(okay, (dialog, which) -> {
                         dialog.dismiss();
 
@@ -135,7 +135,7 @@ public class EditorProperties extends DialogFragment {
                         display_id.setText(input.getText().toString());
                     });
 
-                    String cancel = diagram.getContext().getString(R.string.dialog_cancel);
+                    String cancel = diagram.getContext().getString(R.string.dialog_action_cancel);
                     id_dialog.setNegativeButton(cancel, (dialog, which) -> dialog.cancel());
 
                     id_dialog.show();
@@ -284,7 +284,7 @@ public class EditorProperties extends DialogFragment {
 
 
 
-        builder.setPositiveButton(getString(R.string.dialog_add), (dialog, id) -> {
+        builder.setPositiveButton(getString(R.string.dialog_action_add), (dialog, id) -> {
 
             if (create) {
                 model = new DiagramModel();
@@ -338,7 +338,7 @@ public class EditorProperties extends DialogFragment {
 
 
 
-        builder.setNegativeButton(getString(R.string.dialog_cancel), (dialog, id) -> {
+        builder.setNegativeButton(getString(R.string.dialog_action_cancel), (dialog, id) -> {
             model = null;
             dialog.cancel();
         });

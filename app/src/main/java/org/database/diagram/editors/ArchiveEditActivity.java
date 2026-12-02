@@ -1,4 +1,4 @@
-package org.universal.model.components;
+package org.database.diagram.editors;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -28,10 +28,11 @@ import androidx.core.view.MenuCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.UniversalDiagramUtil;
-import org.universal.model.R;
-import org.universal.model.components.model.DiagramActivityBase;
+import org.universal.database.R;
+import org.universal.model.components.base.DiagramActivityBase;
 import org.universal.model.dialog.EditorProperties;
 import org.universal.model.dialog.RemoveMany;
+import org.universal.model.dialog.Voice;
 import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
 
@@ -40,27 +41,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 
-/**
- * UniversalDiagramActivity is launched by another activity or fragment
- * Intent intent = new Intent(this, UniversalDiagramActivity.class);
- * intent.setDataString("namespace", "namespace");
- * intent.setDataString("folder", "folder");
- * intent.setDataString("title", "title");
- * startActivity(intent);
- */
 public class ArchiveEditActivity extends DiagramActivityBase {
 
-
-    UniversalDiagram diagram;
-    String namespace;
     String folder;
-
-    String id;
-
+    String namespace;
+    String version;
     String title;
     String symbol;
+    String id;
 
-    String version = "*";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,11 +72,11 @@ public class ArchiveEditActivity extends DiagramActivityBase {
         }
 
 
-        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
+        View view = getLayoutInflater().inflate(org.universal.model.R.layout.um_diagram, null);
         setContentView(view);
 
 
-        diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content);
+        UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
     }
 
 
@@ -101,11 +90,11 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
                 Resources res = getApplicationContext().getResources();
 
-                String[] array_type = res.getStringArray(R.array.states);
+                String[] array_type = res.getStringArray(org.universal.model.R.array.states);
                 ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-                String[] array_state = res.getStringArray(R.array.types);
+                String[] array_state = res.getStringArray(org.universal.model.R.array.types);
                 ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
 
 
@@ -126,8 +115,17 @@ public class ArchiveEditActivity extends DiagramActivityBase {
     }
 
 
+    public void editModel(UniversalModel model) {
+        //super.editModel(model);
 
 
+        Resources res = getApplicationContext().getResources();
+
+        String[] array_type = res.getStringArray(R.array.app_types);
+        String[] array_state = res.getStringArray(R.array.app_states);
+
+        editModelDialog(model, array_type, array_state);
+    }
 
 
     private void sortSubject() {
@@ -247,7 +245,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
             UniversalModel model = diagram().getStore().getModelAt(position);
             String id = model.getId();
 
-            ModelViewHolder mv = (ModelViewHolder) holder;
+            ModelAdapter.ModelViewHolder mv = (ModelAdapter.ModelViewHolder) holder;
             View view = mv.itemView;
 
             view.setContentDescription(id);
@@ -293,9 +291,9 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
             {
                 if (id.equals(diagram().getSelected())) {
-                    view.setBackground(AppCompatResources.getDrawable(diagram().getContext(), R.drawable.um_rbox_selected));
+                    view.setBackground(AppCompatResources.getDrawable(diagram().getContext(), org.universal.model.R.drawable.um_rbox_selected));
                 } else {
-                    view.setBackground(AppCompatResources.getDrawable(diagram().getContext(), R.drawable.um_rbox_background));
+                    view.setBackground(AppCompatResources.getDrawable(diagram().getContext(), org.universal.model.R.drawable.um_rbox_background));
                 }
             }// selection
 
@@ -305,23 +303,23 @@ public class ArchiveEditActivity extends DiagramActivityBase {
                     layout.post(() -> {
                         int l = layout.getMeasuredWidth()*3/5;
                         // select
-                        Drawable d = diagram().getContext().getDrawable(R.drawable.um_dot_green);
+                        Drawable d = diagram().getContext().getDrawable(org.universal.model.R.drawable.um_dot_green);
                         int t = 23;
                         UniversalDiagramUtil.setDBounds(d, 16, l, t);
 
                         // edit
-                        Drawable e = diagram().getContext().getDrawable(R.drawable.um_dot_blue);
+                        Drawable e = diagram().getContext().getDrawable(org.universal.model.R.drawable.um_dot_blue);
                         t = 77;
                         UniversalDiagramUtil.setDBounds(e, 16, l, t);
 
                         // location
-                        Drawable f = diagram().getContext().getDrawable(R.drawable.um_dot_red);
+                        Drawable f = diagram().getContext().getDrawable(org.universal.model.R.drawable.um_dot_red);
                         t = layout.getMeasuredHeight() - 23;
                         UniversalDiagramUtil.setDBounds(f, 16, l, t);
 
 
                         // image
-                        Drawable g = diagram().getContext().getDrawable(R.drawable.um_dot_white);
+                        Drawable g = diagram().getContext().getDrawable(org.universal.model.R.drawable.um_dot_white);
                         l = mv.getImage().getMeasuredWidth()/2;
                         t = mv.itemView.getMeasuredHeight()/2;
                         UniversalDiagramUtil.setDBounds(g, 32, l, t);
@@ -338,7 +336,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
                     layout.post(() -> {
                         int l = layout.getMeasuredWidth()*3/5;
 
-                        Drawable d = diagram().getContext().getDrawable(R.drawable.um_dot_yellow);
+                        Drawable d = diagram().getContext().getDrawable(org.universal.model.R.drawable.um_dot_yellow);
                         int t = 23;
                         d.setBounds(l-16, t-16, l+16, t+16);
 
@@ -513,7 +511,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
-            return new ModelViewHolder(LayoutInflater.from(diagram().getContext()).inflate(R.layout.um_quick_redact, parent, false));
+            return new ModelAdapter.ModelViewHolder(LayoutInflater.from(diagram().getContext()).inflate(org.universal.model.R.layout.um_quick_redact, parent, false));
         }
 
 
@@ -554,25 +552,25 @@ public class ArchiveEditActivity extends DiagramActivityBase {
             public ModelViewHolder(@NonNull View itemView) {
                 super(itemView);
 
-                layout = itemView.findViewById(R.id.layout);
+                layout = itemView.findViewById(org.universal.model.R.id.layout);
                 //item = itemView.findViewById(R.id.item);
 
-                image = itemView.findViewById(R.id.item_image);
-                openLocation = itemView.findViewById(R.id.open_location);
+                image = itemView.findViewById(org.universal.model.R.id.item_image);
+                openLocation = itemView.findViewById(org.universal.model.R.id.open_location);
 
 
-                date = itemView.findViewById(R.id.item_date);
-                type = itemView.findViewById(R.id.item_type);
-                state = itemView.findViewById(R.id.item_state);
+                date = itemView.findViewById(org.universal.model.R.id.item_date);
+                type = itemView.findViewById(org.universal.model.R.id.item_type);
+                state = itemView.findViewById(org.universal.model.R.id.item_state);
 
-                title = itemView.findViewById(R.id.quickedit_title);
-                subject = itemView.findViewById(R.id.quickedit_subject);
+                title = itemView.findViewById(org.universal.model.R.id.quickedit_title);
+                subject = itemView.findViewById(org.universal.model.R.id.quickedit_subject);
 
-                content = itemView.findViewById(R.id.item_content);
-                specs = itemView.findViewById(R.id.item_specs);
-                tags = itemView.findViewById(R.id.item_tags);
+                content = itemView.findViewById(org.universal.model.R.id.item_content);
+                specs = itemView.findViewById(org.universal.model.R.id.item_specs);
+                tags = itemView.findViewById(org.universal.model.R.id.item_tags);
 
-                location = itemView.findViewById(R.id.item_location);
+                location = itemView.findViewById(org.universal.model.R.id.item_location);
             }
 
 
@@ -586,7 +584,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_app, menu);
+        getMenuInflater().inflate(org.universal.model.R.menu.um_menu_editormode_edit, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
 
@@ -600,7 +598,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
 
         // show settings
-        if (id == R.string.action_edit) {
+        if (id == org.universal.model.R.id.menu_action_view_switch) {
 
             Intent intent = new Intent(this, ArchiveActivity.class);
             intent.putExtra("namespace", namespace);
@@ -617,6 +615,10 @@ public class ArchiveEditActivity extends DiagramActivityBase {
         }
 
 
+        // voice on/off
+        if (id == R.id.menu_action_voice_switch) {
+            Voice.toggleAloud(getApplicationContext());
+        }
 
 
         return super.onOptionsItemSelected(item);

@@ -428,7 +428,7 @@ public final class UniversalDiagramUtil {
 
         // open url
         if (UniversalDiagramUtil.isRemote(content)) {
-            Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, R.string.action_remote_loading, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(activity, ActivityBrowser.class);
             intent.putExtra("title", model.getSubject());
@@ -442,7 +442,7 @@ public final class UniversalDiagramUtil {
         // search content
         {
 
-            Toast.makeText(activity, R.string.action_load, Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, R.string.action_remote_loading, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(activity, ActivityBrowser.class);
             intent.putExtra("title", model.getSubject());

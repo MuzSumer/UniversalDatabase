@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="dialog_add">Add</string>
-    <string name="dialog_add_confirm">Save</string>
-    <string name="dialog_edit">Edit</string>
-    <string name="dialog_delete">Remove</string>
-    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_action_add">Add</string>
+    <string name="dialog_action_add_confirm">Save</string>
+    <string name="dialog_action_edit">Edit</string>
+    <string name="dialog_action_delete">Remove</string>
+    <string name="dialog_action_cancel">Cancel</string>
 
     <string name="dialog_saved_confirmation">Saved</string>
-
-
 
 </resources>

@@ -14,7 +14,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.WebView;
-import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
@@ -27,6 +26,7 @@ import androidx.core.view.WindowInsetsCompat;
 import org.universal.UniversalDiagramUtil;
 import org.universal.model.R;
 import org.universal.model.data.AndroidXMLConnector;
+import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.impl.DiagramStore;
 import org.universal.model.meta.UniversalDiagram;
@@ -37,6 +37,7 @@ public class Report extends AppCompatActivity {
     private final String TAG ="Report";
 
 
+    String name;
     String title;
 
     String folder;
@@ -69,7 +70,7 @@ public class Report extends AppCompatActivity {
             actionBar.setDisplayHomeAsUpEnabled(false);
 
 
-            actionBar.setTitle(title != null && !title.isEmpty() ? title : getString(R.string.action_report));
+            actionBar.setTitle(title != null && !title.isEmpty() ? title : getString(R.string.report_action_launch));
 
             if (folder != null && !folder.isEmpty()) {
                 actionBar.setSubtitle("folder: " + folder);
@@ -77,8 +78,10 @@ public class Report extends AppCompatActivity {
         }
 
         try {
-            namespace = getIntent().getStringExtra("namespace");
             folder = getIntent().getStringExtra("folder");
+            namespace = getIntent().getStringExtra("namespace");
+            version = getIntent().getStringExtra("verison");
+            name = getIntent().getStringExtra("name");
             title = getIntent().getStringExtra("title");
 
             diagram = new DiagramExpose(getApplicationContext(), version, null, null);
@@ -99,19 +102,6 @@ public class Report extends AppCompatActivity {
 
 
 
-
-
-
-
-
-        Button print = findViewById(R.id.print);
-        print.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                createPrintJob();
-            }
-        });
-
         web = findViewById(R.id.web_view);
         web.getSettings().setAllowFileAccess(true);
 
@@ -124,12 +114,41 @@ public class Report extends AppCompatActivity {
 
 
 
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.um_menu_report, menu);
+
+        MenuCompat.setGroupDividerEnabled(menu, true);
+
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+
+        // show settings
+        if (id == R.id.menu_action_report_print) {
+
+            createPrintJob();
+
+            return true;
+        }
+
+
+        // voice on/off
+        if (id == R.id.menu_action_voice_switch) {
+            Voice.toggleAloud(getApplicationContext());
+        }
+
+        return super.onOptionsItemSelected(item);
+    }//menu
 
 
 
 
-
-    public String createHeader(String title) {
+    public String createHeader() {
 
         /*
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
@@ -142,7 +161,7 @@ public class Report extends AppCompatActivity {
 
 
         // >>> header
-        String html = "<head><center>" + getString(R.string.app_name) + "</center></head><body>";
+        String html = "<head><center>" + name + "</center></head><body>";
 
         // >>> subject
         html += "<br>";
@@ -203,7 +222,7 @@ public class Report extends AppCompatActivity {
     private String ltrPage() {
 
         // >>> header
-        String html = createHeader(title);
+        String html = createHeader();
 
 
         html = collectModels(html);
@@ -354,50 +373,9 @@ public class Report extends AppCompatActivity {
 
 
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.um_menu_report, menu);
-
-        MenuCompat.setGroupDividerEnabled(menu, true);
-        /*
-
-        MenuItem mode = menu.findItem(R.id.mode_switch);
-        if (mode != null) {
-
-            mode.setChecked(true);
-            if (mode.isChecked()) message("on");
-            else message("off");
-        }
-
-        mode.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(@NonNull MenuItem item) {
-                beep();
-                return false;
-            }
-        });
-         */
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-
-
-        // show settings
-        if (id == R.string.action_print) {
-
-            createPrintJob();
-
-            return true;
-        }
 
 
 
-
-        return super.onOptionsItemSelected(item);
-    }//menu
 
 
 

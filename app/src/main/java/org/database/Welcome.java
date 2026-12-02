@@ -88,7 +88,7 @@ public class Welcome extends AppCompatActivity {
         }
 
         // show backup
-        if (id == R.id.action_backup) {
+        if (id == R.id.menu_action_backup) {
 
             Intent intent = new Intent(this, AppBackup.class);
             startActivity(intent);
@@ -97,7 +97,7 @@ public class Welcome extends AppCompatActivity {
         }
 
         // show guide
-        if (id == R.id.action_guide) {
+        if (id == R.id.menu_action_view_switch) {
 
             startActivity(new Intent(this, AppGuide.class));
             return true;
@@ -121,7 +121,7 @@ public class Welcome extends AppCompatActivity {
 
 
         // voice on/off
-        if (id == R.id.action_switch) {
+        if (id == R.id.menu_action_voice_switch) {
             Voice.toggleAloud(getApplicationContext());
         }
 

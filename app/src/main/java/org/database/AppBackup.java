@@ -12,13 +12,13 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.universal.model.data.BackupModel;
 import org.universal.model.data.DataExchange;
-import org.universal.model.meta.ResponsiveModel;
 import org.universal.model.meta.UniversalModel;
 
 import org.universal.database.R;
 
-public class AppBackup extends AppCompatActivity implements ResponsiveModel {
+public class AppBackup extends AppCompatActivity implements BackupModel {
 
     DataExchange dataExchange;
 
@@ -74,56 +74,18 @@ public class AppBackup extends AppCompatActivity implements ResponsiveModel {
                     });
 
 
-
-
-    @Override
-    public void load(String folder) {
-        openZipLauncher.launch(new String[]{"application/zip"});
-    }
-
-    @Override
-    public void save(Intent intent) {
-        startActivity(Intent.createChooser(intent, "Share Data Package"));
-    }
-
-
-
-
-
-
-
-
-
-
-    @Override
-    public void submitModel(UniversalModel model) {
-
-    }
-
-    @Override
-    public void submitNewModel(UniversalModel model) {
-
-    }
-
-    @Override
-    public void customizeModelView(RecyclerView.ViewHolder mv, UniversalModel model) {
-
-    }
-
-    @Override
-    public void restoreLastState() {
-
-    }
-
     @Override
     public Activity getActivity() {
         return this;
     }
 
     @Override
-    public void manage() {
-
+    public void restore(String folder) {
+        openZipLauncher.launch(new String[]{"application/zip"});
     }
 
-
+    @Override
+    public void backup(Intent intent) {
+        startActivity(Intent.createChooser(intent, "Share Data Package"));
+    }
 }

@@ -1,4 +1,4 @@
-package org.universal.model.components;
+package org.database.diagram.editors;
 
 import android.content.DialogInterface;
 import android.content.res.Resources;
@@ -17,8 +17,8 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.UniversalDiagramUtil;
-import org.universal.model.R;
-import org.universal.model.components.model.DiagramActivityBase;
+import org.universal.database.R;
+import org.universal.model.components.base.DiagramActivityBase;
 import org.universal.model.data.AndroidXMLConnector;
 import org.universal.model.dialog.EditorProperties;
 import org.universal.model.impl.DiagramExpose;
@@ -31,22 +31,22 @@ import org.universal.model.meta.UniversalStore;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/**
- * NetworkNavigator shows e sectioned list of models
- */
 public class NavigatorActivity extends DiagramActivityBase {
 
-    UniversalDiagram diagram;
-    public UniversalDiagram diagram() { return diagram; }
+
+
+
+
 
 
     UniversalDiagram master;
     public UniversalDiagram master() { return master; }
 
 
-    String namespace;
     String folder;
+    String namespace;
 
+    String version = "*";
     String title;
 
 
@@ -237,13 +237,13 @@ public class NavigatorActivity extends DiagramActivityBase {
 
                 final TextView notice = new TextView(NavigatorActivity.this);
 
-                String warning = getString(R.string.record_delete_warning);
+                String warning = getString(R.string.folder_delete_warning);
                 notice.setText(warning);
                 notice.setPadding(24, 24, 24, 24);
 
                 builder.setView(notice);
 
-                String okay = getString(R.string.dialog_add_confirm);
+                String okay = getString(R.string.dialog_action_add_confirm);
                 builder.setPositiveButton(okay, (dialog, id) -> {
 
                     dialog.dismiss();
@@ -263,7 +263,7 @@ public class NavigatorActivity extends DiagramActivityBase {
                     diagram().redraw(true);
                 });
 
-                String cancel = getString(R.string.dialog_cancel);
+                String cancel = getString(R.string.dialog_action_cancel);
                 builder.setNegativeButton(cancel, (dialog, id) -> {
                     dialog.cancel();
                 });
@@ -541,8 +541,5 @@ public class NavigatorActivity extends DiagramActivityBase {
 
 
     public View.OnClickListener navigateCell() { return navigateCell; }
-
-
-
 
 }

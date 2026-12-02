@@ -27,13 +27,13 @@
 
     <fragment
         android:id="@+id/nav_tab2"
-        android:name="org.database.diagram.NetworkFragment"
+        android:name="org.database.diagram.hierarchical.NetworkFragment"
         android:label="@string/title_tab2"
         tools:layout="@layout/um_diagram" />
 
     <fragment
         android:id="@+id/nav_tab3"
-        android:name="org.database.diagram.NavigatorFragment"
+        android:name="org.database.diagram.hierarchical.NavigatorFragment"
         android:label="@string/title_tab3"
         tools:layout="@layout/um_diagram" />
 </navigation>

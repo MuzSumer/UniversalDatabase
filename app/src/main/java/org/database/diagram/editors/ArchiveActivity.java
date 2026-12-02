@@ -1,4 +1,4 @@
-package org.universal.model.components;
+package org.database.diagram.editors;
 
 import android.content.Intent;
 import android.content.res.Resources;
@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.core.graphics.Insets;
@@ -16,38 +17,26 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.universal.model.R;
-import org.universal.model.components.model.DiagramActivityBase;
-import org.universal.model.dialog.EditorProperties;
+import org.universal.database.R;
+import org.universal.model.components.Report;
+import org.universal.model.components.base.DiagramActivityBase;
+
 import org.universal.model.dialog.RemoveMany;
+import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 
-/**
- * UniversalDiagramActivity is launched by another activity or fragment
- * Intent intent = new Intent(this, UniversalDiagramActivity.class);
- * intent.setDataString("namespace", "namespace");
- * intent.setDataString("folder", "folder");
- * intent.setDataString("title", "title");
- * startActivity(intent);
- */
 public class ArchiveActivity extends DiagramActivityBase {
 
-    String namespace = "temp.xml";
-    String folder = "";
-
-    String version = "*";
-
-    String id;
-
+    String folder;
+    String namespace;
+    String version;
     String title;
     String symbol;
-
+    String id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,8 +58,8 @@ public class ArchiveActivity extends DiagramActivityBase {
             actionBar.setTitle(title);
         }
 
-        View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
-        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.container), (v, insets) -> {
+        View view = getLayoutInflater().inflate(org.universal.model.R.layout.um_diagram, null);
+        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(org.universal.model.R.id.container), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
@@ -78,12 +67,21 @@ public class ArchiveActivity extends DiagramActivityBase {
 
         setContentView(view);
 
-        UniversalDiagram diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content);
+        UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
     }
 
 
+    public void editModel(UniversalModel model) {
+        //super.editModel(model);
 
 
+        Resources res = getApplicationContext().getResources();
+
+        String[] array_type = res.getStringArray(R.array.app_types);
+        String[] array_state = res.getStringArray(R.array.app_states);
+
+        editModelDialog(model, array_type, array_state);
+    }
 
     public void performAction(String action) {
         super.performAction(action);
@@ -95,8 +93,8 @@ public class ArchiveActivity extends DiagramActivityBase {
 
                 Resources res = getApplicationContext().getResources();
 
-                String[] array_type = res.getStringArray(R.array.states);
-                String[] array_state = res.getStringArray(R.array.types);
+                String[] array_type = res.getStringArray(R.array.app_types);
+                String[] array_state = res.getStringArray(R.array.app_states);
 
                 editModelDialog(model, array_type, array_state);
 
@@ -109,6 +107,37 @@ public class ArchiveActivity extends DiagramActivityBase {
 
                 break;
 
+            case "share":
+                Toast.makeText(getApplicationContext(), getString(org.universal.model.R.string.report_generation), Toast.LENGTH_SHORT).show();
+                Voice.speak(getString(org.universal.model.R.string.report_generation));
+
+                Toast.makeText(getApplicationContext(), getString(org.universal.model.R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(org.universal.model.R.string.action_data_warning));
+
+                Intent share = new Intent(getApplicationContext(), Report.class);
+                share.putExtra("name", getString(R.string.app_name));
+                share.putExtra("folder", diagram().getFolder());
+                share.putExtra("namespace", diagram().getStore().getNamespace());
+                share.putExtra("version", diagram().getVersion());
+                share.putExtra("title", "Report");
+
+                startActivity(share);
+
+                break;
+
+            case "search":
+                Toast.makeText(getApplicationContext(), getString(org.universal.model.R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(org.universal.model.R.string.action_data_warning));
+
+                Intent search = new Intent(Intent.ACTION_SEND);
+                search.setType("text/html");
+                //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                search.putExtra(Intent.EXTRA_TEXT, body());
+
+                startActivity(Intent.createChooser(search, "Send Email"));
+
+                break;
         }
     }
 
@@ -220,7 +249,7 @@ public class ArchiveActivity extends DiagramActivityBase {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_app, menu);
+        getMenuInflater().inflate(org.universal.model.R.menu.um_menu_editormode_view, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
 
@@ -234,7 +263,7 @@ public class ArchiveActivity extends DiagramActivityBase {
 
 
         // show settings
-        if (id == R.string.action_edit) {
+        if (id == org.universal.model.R.id.menu_action_view_switch) {
 
             Intent intent = new Intent(this, ArchiveEditActivity.class);
             intent.putExtra("namespace", namespace);
@@ -250,7 +279,10 @@ public class ArchiveActivity extends DiagramActivityBase {
             return true;
         }
 
-
+        // voice on/off
+        if (id == R.id.menu_action_voice_switch) {
+            Voice.toggleAloud(getApplicationContext());
+        }
 
 
         return super.onOptionsItemSelected(item);

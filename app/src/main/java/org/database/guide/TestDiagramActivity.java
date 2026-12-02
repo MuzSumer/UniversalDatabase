@@ -13,8 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
-import org.universal.model.components.model.DiagramActivityBase;
-import org.universal.model.components.ArchiveActivity;
+import org.universal.model.components.base.DiagramActivityBase;
+
 import org.universal.model.dialog.RemoveMany;
 import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
@@ -80,7 +80,7 @@ public class TestDiagramActivity extends DiagramActivityBase {
     public void openModel(UniversalModel model) {
         super.openModel(model);
 
-        Intent open = new Intent(getActivity(), ArchiveActivity.class);
+        Intent open = new Intent(getActivity(), TestDiagramActivity.class);
         open.putExtra("namespace", "model.xml");
         open.putExtra("folder", model.getContent());
         open.putExtra("title", model.getSubject());
@@ -93,8 +93,8 @@ public class TestDiagramActivity extends DiagramActivityBase {
     public void editModel(UniversalModel model) {
 
         Resources res = getResources();
-        String[] array_types = res.getStringArray(R.array.first);
-        String[] array_states = res.getStringArray(R.array.second);
+        String[] array_types = res.getStringArray(R.array.app_types);
+        String[] array_states = res.getStringArray(R.array.app_states);
 
         editModelDialog(model, array_types, array_states);
     }
@@ -112,8 +112,8 @@ public class TestDiagramActivity extends DiagramActivityBase {
 
 
                 Resources res = getResources();
-                String[] array_types = res.getStringArray(R.array.first);
-                String[] array_states = res.getStringArray(R.array.second);
+                String[] array_types = res.getStringArray(R.array.app_types);
+                String[] array_states = res.getStringArray(R.array.app_states);
 
                 editModelDialog(model, array_types, array_states);
                 //editFolderDialog(model);

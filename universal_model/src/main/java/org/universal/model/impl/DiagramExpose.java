@@ -589,12 +589,12 @@ public class DiagramExpose implements UniversalDiagram {
 
 
     @SuppressLint("NotificationPermission")
-    public void displayBusy(boolean value) {
+    public void displayBusy(String applicationName, boolean value) {
         NotificationManager manager = (NotificationManager) getContext().getSystemService(NOTIFICATION_SERVICE);
 
         if (value) {
             Notification notify = new Notification.Builder(getContext())
-                    .setContentTitle(context.getString(R.string.app_name))
+                    .setContentTitle(applicationName)
                     .setContentText("busy")
                     .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .build();

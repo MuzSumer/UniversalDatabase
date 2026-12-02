@@ -13,7 +13,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.fragment.app.DialogFragment;
 
 import org.universal.model.R;
@@ -81,16 +80,16 @@ public class RemoveFolder extends DialogFragment {
 
 
 
-        String cancel = getString(R.string.dialog_cancel);
+        String cancel = getString(R.string.dialog_action_cancel);
         builder.setNegativeButton(cancel, (dialog, which) -> dialog.cancel());
 
-        String okay = getString(R.string.dialog_add_confirm);
+        String okay = getString(R.string.dialog_action_add_confirm);
         builder.setPositiveButton(okay, (dialog, which) -> {
 
             dialog.dismiss();
 
             if (!rb.isChecked()) {
-                Toast.makeText(getContext(), R.string.record_select, Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), R.string.diagram_select_one, Toast.LENGTH_LONG).show();
                 return;
             }
 

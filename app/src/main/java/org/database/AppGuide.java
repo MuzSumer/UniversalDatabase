@@ -241,15 +241,6 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
 
     }
 
-    @Override
-    public void load(String folder) {
-
-    }
-
-    @Override
-    public void save(Intent intent) {
-
-    }
 
 
     private class CellSelect implements View.OnClickListener {

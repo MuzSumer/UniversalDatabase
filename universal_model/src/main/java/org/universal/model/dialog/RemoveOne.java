@@ -50,7 +50,7 @@ public class RemoveOne extends DialogFragment {
 
 
         TextView notice = view.findViewById(R.id.dialog_notice);
-        notice.setText(getContext().getString(R.string.record_delete_warning));
+        notice.setText(getContext().getString(R.string.folder_delete_warning));
 
         Spinner spinner = view.findViewById(R.id.dialog_selection);
 
@@ -75,10 +75,10 @@ public class RemoveOne extends DialogFragment {
 
 
 
-        String cancel = getContext().getString(R.string.dialog_cancel);
+        String cancel = getContext().getString(R.string.dialog_action_cancel);
         builder.setNegativeButton(cancel, (dialog, which) -> dialog.cancel());
 
-        String okay = getContext().getString(R.string.dialog_add_confirm);
+        String okay = getContext().getString(R.string.dialog_action_add_confirm);
         builder.setPositiveButton(okay, (dialog, which) -> {
 
             dialog.dismiss();

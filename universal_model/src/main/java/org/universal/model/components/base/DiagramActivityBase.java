@@ -1,5 +1,6 @@
-package org.universal.model.components.model;
+package org.universal.model.components.base;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.view.ContextMenu;
@@ -9,16 +10,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.model.R;
-import org.universal.model.components.Report;
 import org.universal.model.data.AndroidXMLConnector;
 import org.universal.model.dialog.EditorFolder;
 import org.universal.model.dialog.EditorProperties;
-import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.impl.DiagramStore;
 import org.universal.model.meta.ResponsiveModel;
@@ -29,18 +28,18 @@ import org.universal.model.meta.UniversalStore;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
+public abstract class DiagramActivityBase extends AppCompatActivity implements ResponsiveModel {
 
     protected DiagramExpose diagram;
 
     private static String folder = "temp";
     private static String namespace = "temp.xml";
 
+    private static String version = "*";
 
     public UniversalDiagram diagram() { return diagram; }
     TextView info;
     public void setInfo(String value) { info.setText(value); }
-
 
     /**
      * Creates and initializes a UniversalDiagram instance.
@@ -48,33 +47,36 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
      * <p><b>Example usage:</b></p>
      * <pre>
      * UniversalDiagram diagram;
-     * public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-     *  Voice.setup(getContext());
+     * protected void onCreate(Bundle savedInstanceState) {
+     *     super.onCreate(savedInstanceState);
+     *     Voice.setup(getApplicationContext());
      *
-     *  DIAGRAM: um_diagram, um_diagram_light, um_diagram_drawer, um_diagram_with_actions
-     *  STYLE:   um_view_simple, um_view_with_date, um_view_with_content, um_view_with_content_and_date
-
-     *  View view = getLayoutInflater().inflate( DIAGRAM , null);
-     *  createDiagram(view, folder, namespace, version, STYLE );
+     *     DIAGRAM: um_diagram, um_diagram_light, um_diagram_drawer, um_diagram_with_actions
+     *     STYLE:   um_view_simple, um_view_with_date, um_view_with_content, um_view_with_content_and_date
+     *
+     *     View view = getLayoutInflater().inflate( DIAGRAM , null);
+     *     setContentView(view);
+     *
+     *     diagram = createDiagram(view, folder, namespace, version, STYLE );
      * }
      * </pre>
-     *
-     * @param view content view
+     * 
+     * @param view contentView
      * @param set_folder folder or empty
      * @param set_namespace "temp.xml"
-     * @param version "*"
+     * @param set_version "*"
      * @param viewModel layout resource id, e.g., R.layout.um_view_simple
      * @return initialized UniversalDiagram
      */
     protected UniversalDiagram createDiagram(View view,
-        String set_folder, String set_namespace, String version,
+        String set_folder, String set_namespace, String set_version,
         int viewModel) {
 
         folder = set_folder;
         namespace = set_namespace;
+        version = set_version;
 
-
-        diagram = new DiagramExpose(getContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
 
         UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
         diagram.createStore(store, namespace, folder);
@@ -86,11 +88,11 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
         setInfo(getString(R.string.diagram_notice1));
 
 
-        LinearLayoutManager manager = new LinearLayoutManager(getActivity());
+        LinearLayoutManager manager = new LinearLayoutManager(getApplicationContext());
         diagram.getDiagram().setLayoutManager(manager);
 
         diagram.getDiagram().setAdapter(
-                diagram.createModelAdapter(DiagramFragmentBase.this, viewModel)
+                diagram.createModelAdapter(DiagramActivityBase.this, viewModel)
         );
 
         return diagram();
@@ -127,11 +129,6 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
 
         //mv.itemView.setOnClickListener(openCell());
 
-        {
-            String subject = model.getSubject() + " " + model.getContent();
-            mv.getSubject().setText(subject);
-        }//subject
-
 
         // move model
         unregisterForContextMenu(mv.getImage());
@@ -150,72 +147,80 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
         return body;
     }
 
+
+    /**
+     * opens a dialog with your types and states
+     * <pre>
+     *     Resources res = getResources();
+     *     String[] my_types = res.getStringArray(R.array.my_types);
+     *     String[] my_states = res.getStringArray(R.array.my_states);
+     *
+     *     editModelDialog(model, array_types, array_states);
+     * </pre>
+     *
+     * @param model
+     * @param array_types
+     * @param array_states
+     */
+    public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
+
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_states));
+
+        EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
+                types, states);
+        editor.show(getSupportFragmentManager(), "");
+    }
+
+    /**
+     * opens the implemented Model Editor
+     * you should always override editModel(UniversalModel model)
+     * @param model
+     */
+    public void editModelInternalDialog(UniversalModel model) {
+
+        Resources res = getResources();
+
+        String[] array_type = res.getStringArray(R.array.types);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+        String[] array_state = res.getStringArray(R.array.states);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+        EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
+                types, states);
+        editor.show(getSupportFragmentManager(), "");
+
+    }
+
+
+
+    /**
+     * An Editor for the Archive Folder
+     * @param model
+     */
+    public void editFolderDialog(UniversalModel model) {
+        EditorFolder add = new EditorFolder(diagram(), DiagramActivityBase.this, model);
+        add.show(getSupportFragmentManager(), "");
+    }
+
+
+
     @Override
     public void restoreLastState() {
     }
 
     @Override
-    public void manage() {
-
-    }
+    public Activity getActivity() { return this; }
 
     @Override
-    public void load(String folder) {
-
-    }
-
-    @Override
-    public void save(Intent intent) {
-
-    }
+    public void manage() {}
 
 
-    public void selectModel(UniversalModel model) {
 
-    }
+    public void performAction(String action) {}
 
-
-    public void openModel(UniversalModel model) {}
-
-    public void editModel(UniversalModel model) {
-        editModelInternalDialog(model);
-    }
-
-    public void performAction(String action) {
-
-        switch (action) {
-
-            case "share":
-                Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
-                Voice.speak(getString(R.string.report_generation));
-
-                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(R.string.action_data_warning));
-
-                Intent share = new Intent(getContext(), Report.class);
-                share.putExtra("namespace", namespace);
-                share.putExtra("folder", folder);
-                share.putExtra("title", "Report");
-
-                startActivity(share);
-
-                break;
-
-            case "search":
-                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(R.string.action_data_warning));
-
-                Intent search = new Intent(Intent.ACTION_SEND);
-                search.setType("text/html");
-                //intent.putExtra(Intent.EXTRA_EMAIL, "");
-                search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
-                search.putExtra(Intent.EXTRA_TEXT, body());
-
-                startActivity(Intent.createChooser(search, "Send Email"));
-
-                break;
-        }
-    }
     private void registerActions(View view) {
 
 
@@ -238,59 +243,19 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
         );
     }
 
-    /**
-     * opens a dialog with your types and states
-     * <pre>
-     *     Resources res = getResources();
-     *     String[] my_types = res.getStringArray(R.array.my_types);
-     *     String[] my_states = res.getStringArray(R.array.my_states);
-     *
-     *     editModelDialog(model, array_types, array_states);
-     * </pre>
-     *
-     * @param model
-     * @param array_types
-     * @param array_states
-     */
-    public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
 
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_states));
-
-        EditorProperties editor = new EditorProperties(diagram(), DiagramFragmentBase.this, model,
-                types, states);
-        editor.show(getChildFragmentManager(), "");
-    }
-
-    /**
-     * opens the implemented Model Editor
-     * you should always override editModel(UniversalModel model)
-     * @param model
-     */
-    public void editModelInternalDialog(UniversalModel model) {
-
-        Resources res = getResources();
-
-        String[] array_type = res.getStringArray(org.universal.model.R.array.types);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-
-
-        String[] array_state = res.getStringArray(org.universal.model.R.array.states);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-        EditorProperties editor = new EditorProperties(diagram(), DiagramFragmentBase.this, model,
-                types, states);
-        editor.show(getChildFragmentManager(), "");
+    public void selectModel(UniversalModel model) {
 
     }
 
-    /**
-     * An Editor for the Archive Folder
-     * @param model
-     */public void editFolderDialog(UniversalModel model) {
-        EditorFolder add = new EditorFolder(diagram(), DiagramFragmentBase.this, model);
-        add.show(getChildFragmentManager(), "");
+    public void openModel(UniversalModel model) {}
+
+    public void editModel(UniversalModel model) {
+        editModelInternalDialog(model);
     }
+
+
+
 
     private class CellSelect implements View.OnClickListener {
 
@@ -392,8 +357,8 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
     @Override
     public void onCreateContextMenu(@NonNull ContextMenu menu, @NonNull View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
-        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_up));
-        menu.add(0, v.getId(), 0, getString(R.string.dialog_selected_down));
+        menu.add(0, v.getId(), 0, getString(R.string.diagram_selected_up));
+        menu.add(0, v.getId(), 0, getString(R.string.diagram_selected_down));
     }
 
     @Override
@@ -401,14 +366,14 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
         if (diagram() == null || diagram().getStore() == null) return false;
         UniversalModel source = diagram().getStore().findModel(diagram().getSelected());
         if (source == null) {
-            Toast.makeText(getContext(), getString(R.string.report_select), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), getString(R.string.diagram_select_one), Toast.LENGTH_SHORT).show();
             return false;
         }
 
         int p0 = findPosition(diagram().getSelected());
 
         CharSequence title = item.getTitle();
-        if (title != null && title.equals(getString(R.string.dialog_selected_up))) {
+        if (title != null && title.equals(getString(R.string.diagram_selected_up))) {
             int p1 = p0 - 1;
             if (p1 < 0) { return false; }
 
@@ -423,7 +388,7 @@ public class DiagramFragmentBase extends Fragment implements ResponsiveModel {
             return true;
         }
 
-        if (title != null && title.equals(getString(R.string.dialog_selected_down))) {
+        if (title != null && title.equals(getString(R.string.diagram_selected_down))) {
             int p1 = p0 + 1;
             if (p1 > diagram().getStore().size() - 1) { return false; }
 

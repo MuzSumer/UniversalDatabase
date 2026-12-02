@@ -77,7 +77,7 @@ public class EditorSymbol extends DialogFragment {
         populateChoices();
         populateSymbols();
 
-        String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
+        String okay = diagram.getContext().getString(R.string.dialog_action_add_confirm);
         builder.setPositiveButton(okay, (dialog, id) -> {
 
             diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
@@ -86,7 +86,7 @@ public class EditorSymbol extends DialogFragment {
         });
 
 
-        String cancel = diagram.getContext().getString(R.string.dialog_cancel);
+        String cancel = diagram.getContext().getString(R.string.dialog_action_cancel);
         builder.setNegativeButton(cancel, (dialog, id) -> {
             dialog.cancel();
         });

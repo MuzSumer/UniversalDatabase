@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
-import org.universal.model.components.ArchiveActivity;
-import org.universal.model.components.model.DiagramFragmentBase;
+
+import org.universal.model.components.base.DiagramFragmentBase;
 import org.universal.model.dialog.RemoveFolder;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.meta.UniversalModel;
@@ -41,7 +41,7 @@ public class TestDiagramFragment extends DiagramFragmentBase {
     public void openModel(UniversalModel model) {
         super.openModel(model);
 
-        Intent open = new Intent(getActivity(), ArchiveActivity.class);
+        Intent open = new Intent(getActivity(), TestDiagramFragment.class);
         open.putExtra("namespace", "model.xml");
         open.putExtra("folder", model.getContent());
         open.putExtra("title", model.getSubject());
@@ -53,8 +53,8 @@ public class TestDiagramFragment extends DiagramFragmentBase {
 
     public void editModel(UniversalModel model) {
         Resources res = getResources();
-        String[] array_types = res.getStringArray(R.array.first);
-        String[] array_states = res.getStringArray(R.array.second);
+        String[] array_types = res.getStringArray(R.array.app_types);
+        String[] array_states = res.getStringArray(R.array.app_states);
 
         editModelDialog(model, array_types, array_states);
         //editFolderDialog(model);
@@ -80,8 +80,8 @@ public class TestDiagramFragment extends DiagramFragmentBase {
                 UniversalModel model = null;
 
                 Resources res = getResources();
-                String[] array_types = res.getStringArray(R.array.first);
-                String[] array_states = res.getStringArray(R.array.second);
+                String[] array_types = res.getStringArray(R.array.app_types);
+                String[] array_states = res.getStringArray(R.array.app_states);
 
                 editModelDialog(model, array_types, array_states);
                 //editFolderDialog(model);

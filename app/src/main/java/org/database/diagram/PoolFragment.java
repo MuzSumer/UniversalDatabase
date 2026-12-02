@@ -1,20 +1,24 @@
 package org.database.diagram;
 
+import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 
-import org.universal.model.components.model.DiagramFragmentBase;
+import org.universal.model.components.Report;
+import org.universal.model.components.base.DiagramFragmentBase;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 
 import org.universal.model.dialog.RemoveMany;
+import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
@@ -46,18 +50,18 @@ public class PoolFragment extends DiagramFragmentBase {
 
 
     public void editModel(UniversalModel model) {
-        super.editModel(model);
+        //super.editModel(model);
 
         Resources res = getResources();
 
-        String[] array_type = res.getStringArray(R.array.types);
-        String[] array_state = res.getStringArray(R.array.states);
+        String[] array_type = res.getStringArray(R.array.app_types);
+        String[] array_state = res.getStringArray(R.array.app_states);
 
         editModelDialog(model, array_type, array_state);
     }
 
     public void performAction(String action) {
-        super.performAction(action);
+
 
         switch (action) {
             case "add":
@@ -66,8 +70,8 @@ public class PoolFragment extends DiagramFragmentBase {
 
                 Resources res = getContext().getResources();
 
-                String[] array_type = res.getStringArray(R.array.types);
-                String[] array_state = res.getStringArray(R.array.states);
+                String[] array_type = res.getStringArray(R.array.app_types);
+                String[] array_state = res.getStringArray(R.array.app_states);
 
                 editModelDialog(model, array_type, array_state);
 
@@ -80,6 +84,37 @@ public class PoolFragment extends DiagramFragmentBase {
 
                 break;
 
+            case "share":
+                Toast.makeText(getContext(), getString(org.universal.model.R.string.report_generation), Toast.LENGTH_SHORT).show();
+                Voice.speak(getString(org.universal.model.R.string.report_generation));
+
+                Toast.makeText(getContext(), getString(org.universal.model.R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(org.universal.model.R.string.action_data_warning));
+
+                Intent share = new Intent(getContext(), Report.class);
+                share.putExtra("name", getString(R.string.app_name));
+                share.putExtra("folder", diagram().getFolder());
+                share.putExtra("namespace", diagram().getStore().getNamespace());
+                share.putExtra("version", diagram().getVersion());
+                share.putExtra("title", "Report");
+
+                startActivity(share);
+
+                break;
+
+            case "search":
+                Toast.makeText(getContext(), getString(org.universal.model.R.string.action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(org.universal.model.R.string.action_data_warning));
+
+                Intent search = new Intent(Intent.ACTION_SEND);
+                search.setType("text/html");
+                //intent.putExtra(Intent.EXTRA_EMAIL, "");
+                search.putExtra(Intent.EXTRA_SUBJECT, "Bestand");
+                search.putExtra(Intent.EXTRA_TEXT, body());
+
+                startActivity(Intent.createChooser(search, "Send Email"));
+
+                break;
         }
     }
 
@@ -103,13 +138,6 @@ public class PoolFragment extends DiagramFragmentBase {
          */
 
         mv.itemView.setOnClickListener(openCell());
-
-        {
-            String subject = model.getSubject() + " " + model.getContent();
-            mv.getSubject().setText(subject);
-        }//subject
-
-
 
 
         // model editor

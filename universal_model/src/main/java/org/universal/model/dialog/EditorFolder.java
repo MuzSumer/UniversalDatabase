@@ -194,7 +194,7 @@ public class EditorFolder extends DialogFragment {
 
 
 
-        String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
+        String okay = diagram.getContext().getString(R.string.dialog_action_add_confirm);
         builder.setPositiveButton(okay, (dialog, id) -> {
 
             if (create) {
@@ -202,7 +202,7 @@ public class EditorFolder extends DialogFragment {
 
                 // check folder
                 if (folder.length() < 5) {
-                    Toast.makeText(getContext(), getContext().getString(R.string.report_location_format_error), Toast.LENGTH_LONG).show();
+                    Toast.makeText(getContext(), getContext().getString(R.string.folder_format_error), Toast.LENGTH_LONG).show();
                     return;
                 }
 
@@ -211,7 +211,7 @@ public class EditorFolder extends DialogFragment {
                 File dir = new File(diagram.getContext().getFilesDir(), folder);
 
                 if (dir.exists()) {
-                    Toast.makeText(getContext(), getContext().getString(R.string.report_location_exist_error), Toast.LENGTH_LONG).show();
+                    Toast.makeText(getContext(), getContext().getString(R.string.folder_exists_error), Toast.LENGTH_LONG).show();
                     return;
                 }
                 dir.mkdirs();
@@ -253,7 +253,7 @@ public class EditorFolder extends DialogFragment {
         });
 
 
-        String cancel = diagram.getContext().getString(R.string.dialog_cancel);
+        String cancel = diagram.getContext().getString(R.string.dialog_action_cancel);
         builder.setNegativeButton(cancel, (dialog, id) -> {
             model = null;
             dialog.cancel();

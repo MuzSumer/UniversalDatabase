@@ -4,45 +4,21 @@
 
 
     <!-- moves -->
-    <string name="dialog_selected_up">˄ selected up</string>
-    <string name="dialog_selected_down">˅ selected down</string>
-
-
-
-    <!-- reports -->
-
-    <string name="report_select">select one</string>
-    <string name="report_generation">Der Report wird erstellt…</string>
-
-
-
-    <string name="action_data_warning">Vorsicht beim Teilen persönlicher Daten</string>
-
-
-
-
-    <string name="report_location_format_error">folder must be of format ABC01</string>
-    <string name="report_location_exist_error">this folder already exists</string>
+    <string name="diagram_selected_up">˄ selected up</string>
+    <string name="diagram_selected_down">˅ selected down</string>
+    <string name="diagram_select_one">select one</string>
 
 
 
 
 
-    <!-- records -->
 
 
 
+    <string name="action_remote_loading">loading …</string>
 
-    <string name="record_add">New …</string>
-    <string name="record_select">select something</string>
-
-    <string name="record_delete_warning">The item will be removed from your device. Are you sure?</string>
-
-    <string name="action_print">print</string>
-    <string name="action_load">loading …</string>
-
-    <string name="action_edit">edit</string>
-    <string name="action_view">view</string>
+    <string name="action_diagram_edit">edit</string>
+    <string name="action_diagram_view">view</string>
 
 
 

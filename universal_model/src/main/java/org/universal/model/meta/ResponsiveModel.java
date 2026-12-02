@@ -38,6 +38,4 @@ public interface ResponsiveModel {
 
     void manage();
 
-    void load(String folder);
-    void save(Intent intent);
 }

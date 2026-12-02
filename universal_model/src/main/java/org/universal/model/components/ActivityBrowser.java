@@ -126,7 +126,7 @@ public class ActivityBrowser extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_app, menu);
+        getMenuInflater().inflate(R.menu.um_menu_editormode_view, menu);
 
         MenuCompat.setGroupDividerEnabled(menu, true);
 
@@ -139,7 +139,7 @@ public class ActivityBrowser extends AppCompatActivity {
 
 
         // show settings
-        if (id == R.string.action_print) {
+        if (id == R.string.report_action_print) {
 
             createPrintJob();
 

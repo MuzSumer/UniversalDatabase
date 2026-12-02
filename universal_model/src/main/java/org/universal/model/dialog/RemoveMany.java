@@ -81,10 +81,10 @@ public class RemoveMany extends DialogFragment {
         refreshSelection(diagram, this.mode);
 
 
-        String cancel = getContext().getString(R.string.dialog_cancel);
+        String cancel = getContext().getString(R.string.dialog_action_cancel);
         builder.setNegativeButton(cancel, (dialog, which) -> dialog.cancel());
 
-        String okay = getContext().getString(R.string.dialog_add_confirm);
+        String okay = getContext().getString(R.string.dialog_action_add_confirm);
         builder.setPositiveButton(okay, (dialog, which) -> {
 
             dialog.dismiss();

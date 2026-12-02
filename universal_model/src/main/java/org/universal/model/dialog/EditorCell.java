@@ -102,7 +102,7 @@ public class EditorCell extends DialogFragment {
             }
         });
 
-        String okay = diagram.getContext().getString(R.string.dialog_add_confirm);
+        String okay = diagram.getContext().getString(R.string.dialog_action_add_confirm);
         builder.setPositiveButton(okay, (dialog, id) -> {
 
             model.setTitle(title.getText().toString());
@@ -119,7 +119,7 @@ public class EditorCell extends DialogFragment {
         });
 
 
-        String cancel = diagram.getContext().getString(R.string.dialog_cancel);
+        String cancel = diagram.getContext().getString(R.string.dialog_action_cancel);
         builder.setNegativeButton(cancel, (dialog, id) -> {
             model = null;
             dialog.cancel();

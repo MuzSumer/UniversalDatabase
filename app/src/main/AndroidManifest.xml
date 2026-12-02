@@ -25,12 +25,14 @@
         <activity android:name="org.database.RawVideoPlayer" />
 
         <activity android:name="org.universal.model.components.Report" />
-        <activity android:name="org.database.diagram.NetworkReport" />
+        <activity android:name="org.database.diagram.hierarchical.NetworkReport" />
 
-        <activity android:name="org.universal.model.components.ArchiveActivity" />
 
-        <activity android:name="org.universal.model.components.ArchiveEditActivity" />
-        <activity android:name="org.universal.model.components.NavigatorActivity" />
+
+        <activity android:name="org.database.diagram.editors.ArchiveActivity" />
+
+        <activity android:name="org.database.diagram.editors.ArchiveEditActivity" />
+        <activity android:name="org.database.diagram.editors.NavigatorActivity" />
         <activity android:name="org.universal.model.components.ActivityViewModel" />
 
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="folder_format_string">Folder (5 digit A0)</string>
+
+    <string name="folder_format_error">folder must be of format ABC01</string>
+    <string name="folder_exists_error">this folder already exists</string>
+
+    <string name="folder_delete_warning">The item will be removed from your device. Are you sure?</string>
+
+</resources>

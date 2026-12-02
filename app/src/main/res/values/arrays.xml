@@ -3,22 +3,14 @@
 
 
 
-    <string-array name="first">
-        <item>Default</item>
-        <item>First</item>
+    <string-array name="app_types">
+        <item>AppType</item>
+        <item>type1</item>
     </string-array>
 
-    <string-array name="second">
-        <item>Default</item>
-        <item>Second</item>
-    </string-array>
-
-
-
-
-
-    <string-array name="type_speak">
-        <item>Default</item>
+    <string-array name="app_states">
+        <item>AppSate</item>
+        <item>state1</item>
     </string-array>
 
 

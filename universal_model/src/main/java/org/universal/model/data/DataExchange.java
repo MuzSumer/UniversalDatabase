@@ -19,9 +19,9 @@ import java.util.zip.ZipOutputStream;
 
 public class DataExchange {
 
-    ResponsiveModel callback;
+    BackupModel callback;
     Context context;
-    public DataExchange(ResponsiveModel callback) {
+    public DataExchange(BackupModel callback) {
         this.callback = callback;
 
         context = callback.getActivity();
@@ -59,7 +59,10 @@ public class DataExchange {
         File cacheDir = new File(context.getCacheDir(), "exports");
         if (!cacheDir.exists()) cacheDir.mkdirs();
 
-        File zipFile = new File(cacheDir, folderName + "_export.zip");
+        String name = "files";
+        if (!folderName.isEmpty()) name = folderName;
+
+        File zipFile = new File(cacheDir, name + "_export.zip");
         try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(zipFile))) {
             File[] files = sourceDir.listFiles();
             if (files != null) {
@@ -97,7 +100,7 @@ public class DataExchange {
         shareIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
         shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
-        callback.save(shareIntent);
+        callback.backup(shareIntent);
 
     }
 
