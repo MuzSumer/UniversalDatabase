@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="assisted_search_title">Assisted Search</string>
+
+    <string name="assisted_search_source_label">source</string>
+    <string name="assisted_search_custom_label">    custom    </string>
+
+    <string name="assisted_search_action_label">search: </string>
+
+    <string name="assisted_search_task_label">criteria</string>
+
+    <string name="assisted_search_task_price">price</string>
+    <string name="assisted_search_task_content">content</string>
+    <string name="assisted_search_task_rating">rating</string>
+    <string name="assisted_search_task_availability">availability</string>
+
+
+</resources>

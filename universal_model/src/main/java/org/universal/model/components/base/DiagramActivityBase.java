@@ -247,7 +247,10 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
 
     }
 
-    public void openModel(UniversalModel model) {}
+    public void openModel(UniversalModel model) {
+        // do not open Assisted Sear here
+        //UniversalDiagramUtil.openCell(getActivity(), folder, namespace, version, model.getId());
+    }
 
     public void editModel(UniversalModel model) {
         editModelInternalDialog(model);

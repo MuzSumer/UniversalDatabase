@@ -174,6 +174,9 @@ public class NavigatorFragment extends DiagramFragmentBase {
 
 
 
+    public void openModel(UniversalModel model) {
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+    }
 
     public void performAction(String action) {
         switch (action) {

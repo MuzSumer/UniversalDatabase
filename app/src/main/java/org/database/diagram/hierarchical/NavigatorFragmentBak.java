@@ -707,7 +707,8 @@ public class NavigatorFragmentBak extends Fragment implements ResponsiveModel {
             }
 
 
-            UniversalDiagramUtil.openCell(getActivity(), namespace, "", id);
+            //super.openModel(model);
+            UniversalDiagramUtil.openCell(getActivity(), "", namespace, "*", id);
         }
     }
 

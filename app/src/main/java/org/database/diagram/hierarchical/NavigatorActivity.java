@@ -211,6 +211,24 @@ public class NavigatorActivity extends DiagramActivityBase {
     }
 
 
+    public void editModel(UniversalModel model) {
+        Resources res = getResources();
+
+        String[] array_type = res.getStringArray(R.array.app_types);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+
+        String[] array_state = res.getStringArray(R.array.app_states);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+        EditorProperties editor = new EditorProperties(diagram(), NavigatorActivity.this, model,
+                types, states);
+        editor.show(getSupportFragmentManager(), "");
+    }
+
+    public void openModel(UniversalModel model) {
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+    }
 
     public void performAction(String action) {
         super.performAction(action);
@@ -469,25 +487,8 @@ public class NavigatorActivity extends DiagramActivityBase {
     }//custom
 
 
-    public void editModel(UniversalModel model) {
-        Resources res = getResources();
-
-        String[] array_type = res.getStringArray(R.array.states);
-        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
 
 
-        String[] array_state = res.getStringArray(R.array.types);
-        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-
-        EditorProperties editor = new EditorProperties(diagram(), NavigatorActivity.this, model,
-                types, states);
-        editor.show(getSupportFragmentManager(), "");
-    }
-
-    public void openModel(UniversalModel model) {
-        super.openModel(model);
-        UniversalDiagramUtil.openCell(NavigatorActivity.this, namespace, folder, model.getId());
-    }
 
 
     private class CellNavigate implements View.OnClickListener {

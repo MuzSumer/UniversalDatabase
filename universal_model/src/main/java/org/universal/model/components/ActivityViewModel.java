@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.universal.UniversalDiagramUtil;
 import org.universal.model.R;
 import org.universal.model.data.AndroidXMLConnector;
 import org.universal.model.impl.DiagramExpose;
@@ -24,14 +25,14 @@ import org.universal.model.meta.UniversalStore;
 public class ActivityViewModel extends AppCompatActivity {
 
 
-    UniversalDiagram expo;
-    public UniversalDiagram expo() { return expo; }
+    UniversalDiagram diagram;
+    public UniversalDiagram diagram() { return diagram; }
 
 
-    String title;
-    String namespace;
-    String folder;
 
+    String folder, namespace, version;
+
+    String id, title;
     UniversalModel model;
 
     @Override
@@ -40,9 +41,11 @@ public class ActivityViewModel extends AppCompatActivity {
         setContentView(R.layout.um_dialog_model_view);
 
         title = getIntent().getStringExtra("title");
-        namespace = getIntent().getStringExtra("namespace");
+
         folder = getIntent().getStringExtra("folder");
-        String id = getIntent().getStringExtra("id");
+        namespace = getIntent().getStringExtra("namespace");
+
+        id = getIntent().getStringExtra("id");
 
 
         ActionBar actionBar = getSupportActionBar();
@@ -55,19 +58,19 @@ public class ActivityViewModel extends AppCompatActivity {
 
         createStore();
 
-        model = expo().getStore().findModel(id);
+        model = diagram().getStore().findModel(id);
         if (model == null) return;
 
         writeModelToView();
     }
 
     private void createStore() {
-        expo = new DiagramExpose(getApplicationContext(), "*",null, null);
+        diagram = new DiagramExpose(getApplicationContext(), "*",null, null);
 
         UniversalStore Store = new DiagramStore(
-                new AndroidXMLConnector(expo.getVersion()),
-                expo(), namespace);
-        expo().createStore(Store, namespace, folder);
+                new AndroidXMLConnector(diagram.getVersion()),
+                diagram(), diagram().getStore().getNamespace());
+        diagram().createStore(Store, diagram().getStore().getNamespace(), diagram().getFolder());
     }
 
     private void writeModelToView() {
@@ -111,7 +114,8 @@ public class ActivityViewModel extends AppCompatActivity {
 
         edit_specs.setText(model.getSpecs());
 
-        expo().getStore().loadLocalImage(getApplicationContext(), image, model.getSymbol());
+        UniversalDiagramUtil.loadSymbolAsset(getApplicationContext(), image, model.getSymbol());
+        //diagram().getStore().loadLocalImage(getApplicationContext(), image, model.getSymbol());
 
     }
 

@@ -1,6 +1,5 @@
 package org.universal.model.components.base;
 
-import android.content.Intent;
 import android.content.res.Resources;
 import android.view.ContextMenu;
 import android.view.MenuItem;
@@ -166,7 +165,10 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
     }
 
 
-    public void openModel(UniversalModel model) {}
+    public void openModel(UniversalModel model) {
+        // do not open Assisted Sear here
+        //UniversalDiagramUtil.openCell(getActivity(), folder, namespace, version, model.getId());
+    }
 
     public void editModel(UniversalModel model) {
         editModelInternalDialog(model);

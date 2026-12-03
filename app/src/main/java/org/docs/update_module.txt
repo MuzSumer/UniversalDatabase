@@ -8,3 +8,7 @@ Push to GitHub.
 Create and push a new Git tag for the new version:
 git tag 1.1.2
 git push origin 1.1.2
+
+
+git tag -a 1.1.2 -m "Removed unused classes"
+git push origin 1.1.2

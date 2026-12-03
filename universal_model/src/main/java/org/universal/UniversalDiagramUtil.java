@@ -18,6 +18,7 @@ import com.caverock.androidsvg.SVG;
 import org.universal.model.R;
 import org.universal.model.components.ActivityBrowser;
 import org.universal.model.components.ActivityViewModel;
+import org.universal.model.components.AssistedSearch;
 import org.universal.model.data.AndroidXMLConnector;
 import org.universal.model.impl.DiagramExpose;
 import org.universal.model.impl.DiagramStore;
@@ -627,8 +628,19 @@ public final class UniversalDiagramUtil {
 
 
 
-    public static void openCell(Activity activity, String namespace, String folder, String id) {
+    public static void openCell(Activity activity, String folder, String namespace, String version, String id) {
 
+        // TODO assisted search
+
+        Intent intent = new Intent(activity, AssistedSearch.class);
+
+        intent.putExtra("folder", folder);
+        intent.putExtra("namespace", namespace);
+        intent.putExtra("version", version);
+
+        intent.putExtra("id", id);
+
+        activity.startActivity(intent);
     }
 
 

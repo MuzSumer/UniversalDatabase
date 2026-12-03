@@ -165,6 +165,9 @@ public class ArchiveEditActivity extends DiagramActivityBase {
         editModelDialog(model, array_type, array_state);
     }
 
+    public void openModel(UniversalModel model) {
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+    }
 
     private void sortSubject() {
         Comparator comparator = new Comparator<String>() {

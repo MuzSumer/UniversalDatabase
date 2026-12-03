@@ -17,6 +17,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 import org.universal.model.components.Report;
 import org.universal.model.components.base.DiagramActivityBase;
@@ -83,6 +84,10 @@ public class ArchiveActivity extends DiagramActivityBase {
         editModelDialog(model, array_type, array_state);
     }
 
+    public void openModel(UniversalModel model) {
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+    }
+
     public void performAction(String action) {
         super.performAction(action);
 
@@ -140,6 +145,7 @@ public class ArchiveActivity extends DiagramActivityBase {
                 break;
         }
     }
+
 
 
 

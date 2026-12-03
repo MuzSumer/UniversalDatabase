@@ -2,6 +2,12 @@
 <resources>
 
 
+    <string-array name="sources">
+        <item>custom</item>
+        <item>duckduckgo</item>
+        <item>startpage</item>
+        <item>google</item>
+    </string-array>
 
 
 
@@ -70,14 +76,6 @@
         <item>state21</item>
         <item>state22</item>
         <item>state23</item>
-    </string-array>
-
-
-
-
-
-    <string-array name="type_speak">
-        <item>Default</item>
     </string-array>
 
 
