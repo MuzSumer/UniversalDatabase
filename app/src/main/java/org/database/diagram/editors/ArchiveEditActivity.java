@@ -24,23 +24,35 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.graphics.Insets;
 import androidx.core.view.MenuCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 import org.universal.model.components.base.DiagramActivityBase;
+import org.universal.model.data.AndroidXMLConnector;
 import org.universal.model.dialog.EditorProperties;
 import org.universal.model.dialog.RemoveMany;
 import org.universal.model.dialog.Voice;
+import org.universal.model.impl.DiagramExpose;
+import org.universal.model.impl.DiagramStore;
 import org.universal.model.meta.UniversalDiagram;
 import org.universal.model.meta.UniversalModel;
+import org.universal.model.meta.UniversalStore;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 
+/**
+ * ArchiveRditFragment manages expose stored in folders
+ * it has its own Model Adapter that handles quick edit
+ */
 public class ArchiveEditActivity extends DiagramActivityBase {
 
     String folder;
@@ -55,9 +67,9 @@ public class ArchiveEditActivity extends DiagramActivityBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
-        namespace = getIntent().getStringExtra("namespace");
         folder = getIntent().getStringExtra("folder");
+        namespace = getIntent().getStringExtra("namespace");
+        version = getIntent().getStringExtra("version");
         title = getIntent().getStringExtra("title");
         symbol = getIntent().getStringExtra("symbol");
         id = getIntent().getStringExtra("id");
@@ -68,15 +80,41 @@ public class ArchiveEditActivity extends DiagramActivityBase {
         if (actionBar != null) {
             //actionBar.setDisplayHomeAsUpEnabled(true);
 
-            actionBar.setTitle(title);
+            actionBar.setTitle(title + "  (quickedit)");
         }
 
 
         View view = getLayoutInflater().inflate(org.universal.model.R.layout.um_diagram, null);
+        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(org.universal.model.R.id.container), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
         setContentView(view);
 
 
-        UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
+        //UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
+
+        diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(org.universal.model.R.id.diagram), view.findViewById(org.universal.model.R.id.scroll));
+
+        UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
+        diagram.createStore(store, namespace, folder);
+
+        registerActions(view);
+
+
+        TextView info = view.findViewById(org.universal.model.R.id.textView);
+        info.setText(getString(org.universal.model.R.string.diagram_notice1));
+
+
+        LinearLayoutManager manager = new LinearLayoutManager(getApplicationContext());
+        diagram.getDiagram().setLayoutManager(manager);
+
+        diagram.getDiagram().setAdapter(
+                //diagram.createModelAdapter(ArchiveEditActivity.this, org.universal.model.R.layout.um_view_with_content)
+                new ModelAdapter()
+        );
     }
 
 
@@ -180,7 +218,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
 
     public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
-        super.customizeModelView(set_mv, model);
+        //super.customizeModelView(set_mv, model);
 
         ModelAdapter.ModelViewHolder mv = (ModelAdapter.ModelViewHolder) set_mv;
         /*
@@ -601,11 +639,12 @@ public class ArchiveEditActivity extends DiagramActivityBase {
         if (id == org.universal.model.R.id.menu_action_view_switch) {
 
             Intent intent = new Intent(this, ArchiveActivity.class);
-            intent.putExtra("namespace", namespace);
             intent.putExtra("folder", folder);
-            intent.putExtra("id", diagram().getSelected());
+            intent.putExtra("namespace", namespace);
+            intent.putExtra("version", version);
             intent.putExtra("title", title);
             intent.putExtra("symbol", symbol);
+            intent.putExtra("id", diagram().getSelected());
 
             startActivity(intent);
 

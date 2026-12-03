@@ -17,6 +17,7 @@ import org.universal.model.components.base.DiagramFragmentBase;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 
+import org.universal.model.dialog.RemoveFolder;
 import org.universal.model.dialog.RemoveMany;
 import org.universal.model.dialog.Voice;
 import org.universal.model.impl.DiagramExpose;
@@ -51,7 +52,7 @@ public class ArchiveFragment extends DiagramFragmentBase {
         open.putExtra("version", diagram().getVersion());
         open.putExtra("title", model.getSubject());
         open.putExtra("symbol", model.getSymbol());
-        //intent.putExtra("id", id);
+        open.putExtra("id", diagram().getSelected());
 
         startActivity(open);
     }
@@ -81,7 +82,7 @@ public class ArchiveFragment extends DiagramFragmentBase {
 
             case "remove":
 
-                RemoveMany remove = new RemoveMany(diagram(), "");
+                RemoveFolder remove = new RemoveFolder(diagram());
                 remove.show(getChildFragmentManager(), "remove");
 
                 break;

@@ -1,4 +1,4 @@
-package org.database.diagram.editors;
+package org.database.diagram.hierarchical;
 
 import android.content.DialogInterface;
 import android.content.res.Resources;

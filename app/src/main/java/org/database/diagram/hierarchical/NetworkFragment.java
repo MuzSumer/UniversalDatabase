@@ -17,7 +17,6 @@ import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.database.diagram.editors.NavigatorActivity;
 import org.universal.UniversalDiagramUtil;
 import org.universal.database.R;
 

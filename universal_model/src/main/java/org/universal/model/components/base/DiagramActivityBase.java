@@ -1,7 +1,6 @@
 package org.universal.model.components.base;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.content.res.Resources;
 import android.view.ContextMenu;
 import android.view.MenuItem;
@@ -221,7 +220,7 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
 
     public void performAction(String action) {}
 
-    private void registerActions(View view) {
+    public void registerActions(View view) {
 
 
         view.findViewById(R.id.record_add).setOnClickListener(

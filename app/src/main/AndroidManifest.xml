@@ -30,9 +30,8 @@
 
 
         <activity android:name="org.database.diagram.editors.ArchiveActivity" />
-
         <activity android:name="org.database.diagram.editors.ArchiveEditActivity" />
-        <activity android:name="org.database.diagram.editors.NavigatorActivity" />
+        <activity android:name="org.database.diagram.hierarchical.NavigatorActivity" />
         <activity android:name="org.universal.model.components.ActivityViewModel" />
 
 
