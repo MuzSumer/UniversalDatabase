@@ -7,17 +7,25 @@
 
 
 
+    <!-- <string name="model_title">🗣️Title</string> -->
+
     <string name="model_id">Id</string>
     <string name="model_date">Date</string>
+
     <string name="model_type">Type</string>
     <string name="model_state">State</string>
+
     <string name="model_symbol">Symbol</string>
-    <string name="model_title">🗣️Title</string>
-    <string name="model_subject">🗣️Subject</string>
-    <string name="model_content">🗣️Content</string>
+
+    <string name="model_title">Title</string>
+    <string name="model_subject">Subject</string>
+
+
+    <string name="model_content">Content</string>
     <string name="model_targets">Targets</string>
-    <string name="model_tags">🗣️Tags</string>
-    <string name="model_specs">🗣️Specs</string>
+    <string name="model_tags">Tags</string>
+    <string name="model_specs">Specs</string>
+
     <string name="model_location">Location</string>
     <string name="model_coordinates">Coordinates</string>
 
