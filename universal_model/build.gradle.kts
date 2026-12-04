@@ -30,7 +30,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.MuzSumer"
             artifactId = "UniversalDatabase"
-            version = "1.94" // Change this version or tie it to Git tags
+            version = "2.oo" // Change this version or tie it to Git tags
             afterEvaluate {
                 from(components["release"])
             }
