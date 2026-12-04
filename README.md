@@ -36,8 +36,9 @@ final static String folder = "TEMP";
 final static String namespace = "temp.xml";
 final static String version = "*";
 
-UniversalDiagram diagram = new DiagramExpose(getApplicationContext(), version);
-UniversalStore store = new DiagramStore(new AndroidXMLConnector(aboutVersion), diagram, namespace);
+UniversalDiagram diagram = new DiagramExpose(getContext(), version);
+UniversalStore store = new DiagramStore(new AndroidXMLConnector(version),
+diagram, namespace);
 diagram.createStore(store, namespace, folder);
 
 UniversalModel model = diagram.appendModel("title", "subject");
@@ -66,10 +67,11 @@ model.setContent("content");
       super.onCreate(savedInstanceState);
 
       View view = LayoutInflater.inflate(R.layout.um_diagram);
-      diagram = createDiagram(view, folder, namespace, version,
-      R.layout.um_view_with_date);
+      diagram = createDiagram(view,
+        folder, namespace, version, R.layout.um_view_with_date);
 
-      UniversalModel model = diagram.appendModel("title", "subject");
+      UniversalModel model = diagram.appendModel(
+      "title", "subject");
       model.setContent("content");
 
 </td>
