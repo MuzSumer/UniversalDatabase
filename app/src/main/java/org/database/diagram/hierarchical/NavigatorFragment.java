@@ -258,8 +258,8 @@ public class NavigatorFragment extends DiagramFragmentBase {
                 Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
                 Voice.speak(getString(R.string.report_generation));
 
-                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(R.string.action_data_warning));
+                Toast.makeText(getContext(), getString(R.string.report_action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(R.string.report_action_data_warning));
 
                 Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("namespace", diagram().getStore().getNamespace());
@@ -274,8 +274,8 @@ public class NavigatorFragment extends DiagramFragmentBase {
                 break;
 
             case "search":
-                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(R.string.action_data_warning));
+                Toast.makeText(getContext(), getString(R.string.report_action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(R.string.report_action_data_warning));
 
                 Intent search = new Intent(Intent.ACTION_SEND);
                 search.setType("text/html");

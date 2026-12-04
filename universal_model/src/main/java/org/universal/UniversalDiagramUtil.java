@@ -399,27 +399,33 @@ public final class UniversalDiagramUtil {
         return bitmap;
     }
 
-    public static void openCell(Context activity, String folder, String id) {
 
-        UniversalDiagram diagram = new DiagramExpose(activity, "*", null, null);
-        UniversalStore Store = new DiagramStore(
-                new AndroidXMLConnector(diagram.getVersion()),
-                diagram, "index.xml");
 
-        diagram.createStore(Store, "index.xml", folder);
+    public static void openCell(Activity activity, String folder, String namespace, String version, String id) {
+
+
+        UniversalDiagram diagram = new DiagramExpose(
+                activity, version,
+                null, null);
+        UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
+        diagram.createStore(store, namespace, folder);
 
         UniversalModel model = diagram.getStore().findModel(id);
-        if (model == null) return;
-
+        if (model == null) {
+            return;
+        }
 
 
         String content = model.getContent();
 
+        if (content == null) return;
 
         if (content.isEmpty()) {
             Intent intent = new Intent(activity, ActivityViewModel.class);
             intent.putExtra("title", model.getSubject());
             intent.putExtra("folder", folder);
+            intent.putExtra("namespace", namespace);
+            intent.putExtra("version", version);
             intent.putExtra("id", id);
 
             activity.startActivity(intent);
@@ -440,17 +446,17 @@ public final class UniversalDiagramUtil {
             return;
         }
 
-        // search content
-        {
+        // assisted search
 
-            Toast.makeText(activity, R.string.action_remote_loading, Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(activity, AssistedSearch.class);
 
-            Intent intent = new Intent(activity, ActivityBrowser.class);
-            intent.putExtra("title", model.getSubject());
-            intent.putExtra("content", "https://duckduckgo.com/search?q=" + model.getSubject() + "&rpl=1&ia=web");
+        intent.putExtra("folder", folder);
+        intent.putExtra("namespace", namespace);
+        intent.putExtra("version", version);
 
-            activity.startActivity(intent);
-        }//search
+        intent.putExtra("id", id);
+
+        activity.startActivity(intent);
     }
 
 
@@ -576,7 +582,7 @@ public final class UniversalDiagramUtil {
 
     public static boolean isRemote(String exp) {
 
-        if (exp.startsWith("http")) return true;
+        if (exp.startsWith("https://")) return true;
         if (exp.startsWith("*/")) return true;
         if (exp.startsWith("#/")) return true;
 
@@ -628,20 +634,6 @@ public final class UniversalDiagramUtil {
 
 
 
-    public static void openCell(Activity activity, String folder, String namespace, String version, String id) {
-
-        // TODO assisted search
-
-        Intent intent = new Intent(activity, AssistedSearch.class);
-
-        intent.putExtra("folder", folder);
-        intent.putExtra("namespace", namespace);
-        intent.putExtra("version", version);
-
-        intent.putExtra("id", id);
-
-        activity.startActivity(intent);
-    }
 
 
 }

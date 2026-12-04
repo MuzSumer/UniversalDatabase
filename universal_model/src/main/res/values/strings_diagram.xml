@@ -9,16 +9,14 @@
     <string name="diagram_select_one">select one</string>
 
 
-
-
-
-
-
-
-    <string name="action_remote_loading">loading …</string>
-
+    // editors
     <string name="action_diagram_edit">edit</string>
     <string name="action_diagram_view">view</string>
+
+    // viewers
+    <string name="action_remote_loading">loading …</string>
+
+
 
 
 

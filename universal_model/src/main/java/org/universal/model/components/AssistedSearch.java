@@ -2,7 +2,6 @@ package org.universal.model.components;
 
 import static android.webkit.WebSettings.LOAD_DEFAULT;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -88,7 +87,7 @@ public class AssistedSearch extends AppCompatActivity {
             // Show Logo in ActionBar
             actionBar.setDisplayShowHomeEnabled(true);
             actionBar.setDisplayUseLogoEnabled(true);
-            actionBar.setLogo(R.drawable.ic_icon_small);
+            actionBar.setLogo(android.R.drawable.ic_menu_search);
 
             String title = getString(R.string.assisted_search_title);
             actionBar.setTitle("  " + title);
@@ -203,14 +202,14 @@ public class AssistedSearch extends AppCompatActivity {
             webView.getSettings().setUserAgentString("Android");
 
             // prepare webview
-            webView.loadUrl("https://duckduckgo.de/");
+            webView.loadUrl("https://duckduckgo.com/");
             webView.loadUrl("about:blank");
         }
 
         String title = model.getTitle() != null ? model.getTitle() : "";
         String subject = model.getSubject() != null ? model.getSubject() : "";
         String content = model.getContent() != null ? model.getContent() : "";
-        String text = (title + " " + subject + " " + content).trim();
+        String text = (/*title + " " + subject + " " +*/ content + " " + subject).trim();
 
         // fill keywords
         fillKeywords(text);
@@ -247,10 +246,6 @@ public class AssistedSearch extends AppCompatActivity {
                 search_url = "search?q=";
                 break;
             case 2:
-                site_url = "https://www.startpage.com/";
-                search_url = "sp/search?query=";
-                break;
-            case 3:
                 site_url = "https://www.google.com/";
                 search_url = "search?q=";
                 break;

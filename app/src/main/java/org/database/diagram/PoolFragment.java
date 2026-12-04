@@ -92,8 +92,8 @@ public class PoolFragment extends DiagramFragmentBase {
                 Toast.makeText(getContext(), getString(org.universal.model.R.string.report_generation), Toast.LENGTH_SHORT).show();
                 Voice.speak(getString(org.universal.model.R.string.report_generation));
 
-                Toast.makeText(getContext(), getString(org.universal.model.R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(org.universal.model.R.string.action_data_warning));
+                Toast.makeText(getContext(), getString(org.universal.model.R.string.report_action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(org.universal.model.R.string.report_action_data_warning));
 
                 Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("name", getString(R.string.app_name));
@@ -107,8 +107,8 @@ public class PoolFragment extends DiagramFragmentBase {
                 break;
 
             case "search":
-                Toast.makeText(getContext(), getString(org.universal.model.R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(org.universal.model.R.string.action_data_warning));
+                Toast.makeText(getContext(), getString(org.universal.model.R.string.report_action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(org.universal.model.R.string.report_action_data_warning));
 
                 Intent search = new Intent(Intent.ACTION_SEND);
                 search.setType("text/html");

@@ -157,8 +157,8 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
                 Toast.makeText(getContext(), getString(R.string.report_generation), Toast.LENGTH_SHORT).show();
                 Voice.speak(getString(R.string.report_generation));
 
-                Toast.makeText(getContext(), getString(R.string.action_data_warning), Toast.LENGTH_LONG).show();
-                Voice.say(getString(R.string.action_data_warning));
+                Toast.makeText(getContext(), getString(R.string.report_action_data_warning), Toast.LENGTH_LONG).show();
+                Voice.say(getString(R.string.report_action_data_warning));
 
                 Intent share = new Intent(getContext(), NetworkReport.class);
                 share.putExtra("namespace", namespace);

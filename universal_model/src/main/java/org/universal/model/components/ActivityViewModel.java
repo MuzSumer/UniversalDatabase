@@ -1,6 +1,7 @@
 package org.universal.model.components;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -56,7 +57,12 @@ public class ActivityViewModel extends AppCompatActivity {
 
         }
 
-        createStore();
+        diagram = new DiagramExpose(getApplicationContext(), "*",null, null);
+
+        UniversalStore store = new DiagramStore(
+                new AndroidXMLConnector("*"),
+                diagram, namespace);
+        diagram.createStore(store, namespace, folder);
 
         model = diagram().getStore().findModel(id);
         if (model == null) return;
@@ -64,14 +70,6 @@ public class ActivityViewModel extends AppCompatActivity {
         writeModelToView();
     }
 
-    private void createStore() {
-        diagram = new DiagramExpose(getApplicationContext(), "*",null, null);
-
-        UniversalStore Store = new DiagramStore(
-                new AndroidXMLConnector(diagram.getVersion()),
-                diagram(), diagram().getStore().getNamespace());
-        diagram().createStore(Store, diagram().getStore().getNamespace(), diagram().getFolder());
-    }
 
     private void writeModelToView() {
         edit_id = findViewById(R.id.edit_id);
@@ -88,15 +86,15 @@ public class ActivityViewModel extends AppCompatActivity {
         edit_tags = findViewById(R.id.edit_tags);
         edit_targets = findViewById(R.id.edit_targets);
 
-        edit_type = findViewById(R.id.edit_type);
-        edit_state = findViewById(R.id.edit_state);
+        view_type = findViewById(R.id.view_type);
+        view_state = findViewById(R.id.view_state);
 
         edit_specs = findViewById(R.id.edit_specs);
         image = findViewById(R.id.symbol_view);
 
 
         Button button = findViewById(R.id.create_sample);
-        button.setVisibility(TextView.GONE);
+        button.setVisibility(View.GONE);
 
 
         edit_id.setText(model.getId());
@@ -114,6 +112,10 @@ public class ActivityViewModel extends AppCompatActivity {
 
         edit_specs.setText(model.getSpecs());
 
+        view_type.setText(model.getType());
+        view_state.setText(model.getState());
+
+
         UniversalDiagramUtil.loadSymbolAsset(getApplicationContext(), image, model.getSymbol());
         //diagram().getStore().loadLocalImage(getApplicationContext(), image, model.getSymbol());
 
@@ -123,8 +125,7 @@ public class ActivityViewModel extends AppCompatActivity {
 
 
     EditText edit_id, edit_symbol, edit_title, edit_subject, edit_content, edit_tags, edit_targets, edit_specs;
-    Spinner edit_type, edit_state;
-
+    TextView view_type, view_state;
     TextView display_id, display_date;
 
     ImageView image;

@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+
+    // reports
+
     <string name="report_action_launch">Report</string>
 
     <string name="report_action_print">print</string>
 
-    <!-- reports -->
 
     <string name="report_generation">Der Report wird erstellt…</string>
 
-    <string name="action_data_warning">Vorsicht beim Teilen persönlicher Daten</string>
+    <string name="report_action_data_warning">Vorsicht beim Teilen persönlicher Daten</string>
 
 
 </resources>

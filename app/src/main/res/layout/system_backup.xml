@@ -23,7 +23,7 @@
             android:padding="8dp">
 
             <TextView
-                android:id="@+id/textView4"
+                android:id="@+id/view_state"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"

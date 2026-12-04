@@ -304,17 +304,12 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/model_type" />
 
-            <Spinner
-                android:id="@+id/edit_type"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/view_type"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:ems="10"
-                android:entries="@array/types"
-                android:inputType="text"
-                android:spinnerMode="dialog"
-                android:textSize="14sp" />
+                android:layout_weight="1"
+                android:text="type" />
 
         </LinearLayout>
 
@@ -332,17 +327,12 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/model_state" />
 
-            <Spinner
-                android:id="@+id/edit_state"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/view_state"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:ems="10"
-
-                android:entries="@array/states"
-                android:spinnerMode="dialog"
-                android:textSize="14sp" />
+                android:layout_weight="1"
+                android:text="state" />
 
         </LinearLayout>
 

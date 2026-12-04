@@ -5,7 +5,6 @@
     <string-array name="sources">
         <item>custom</item>
         <item>duckduckgo</item>
-        <item>startpage</item>
         <item>google</item>
     </string-array>
 
