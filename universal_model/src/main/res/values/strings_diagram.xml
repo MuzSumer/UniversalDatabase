@@ -1,19 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- name -->
+    <string name="diagram_name">Diagram</string>
 
+    <!-- actions -->
+    <string name="diagram_action_add">add</string>
+    <string name="diagram_action_del">del</string>
 
+    <string name="diagram_action_share">share</string>
+    <string name="diagram_action_search">search</string>
     <!-- moves -->
     <string name="diagram_selected_up">˄ selected up</string>
     <string name="diagram_selected_down">˅ selected down</string>
     <string name="diagram_select_one">select one</string>
 
 
-    // editors
+    <!-- editors -->
     <string name="action_diagram_edit">edit</string>
     <string name="action_diagram_view">view</string>
 
-    // viewers
+    <!-- viewers -->
     <string name="action_remote_loading">loading …</string>
 
 

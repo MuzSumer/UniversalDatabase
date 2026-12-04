@@ -13,7 +13,7 @@
     android:layout_height="match_parent"
 
     android:background="@color/design_default_color_background"
-    tools:context="org.universal.model.components.editors.LArchiveActivity">
+    >
 
 
     <ScrollView
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:clickable="true"
-            android:contentDescription="@string/app_name"
+            android:contentDescription="@string/diagram_action_share"
             android:focusable="true"
             android:tooltipText="@string/report_action_launch"
             android:visibility="visible"
@@ -70,9 +70,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:clickable="true"
-            android:contentDescription="@string/app_name"
+            android:contentDescription="@string/diagram_action_search"
             android:focusable="true"
-            android:tooltipText="@string/action_analyse"
+            android:tooltipText="@string/diagram_action_search"
             android:visibility="visible"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:clickable="true"
-            android:contentDescription="@string/app_name"
+            android:contentDescription="@string/diagram_action_del"
             android:focusable="true"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
@@ -100,7 +100,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:clickable="true"
-            android:contentDescription="@string/app_name"
+            android:contentDescription="@string/diagram_action_add"
             android:focusable="true"
             app:fabSize="mini"
             app:layout_constraintBottom_toBottomOf="@id/control"
