@@ -400,7 +400,17 @@ public final class UniversalDiagramUtil {
     }
 
 
-
+    /**
+     * content is empty: open model viewer
+     * content is text: open search
+     * content is remote: open web browser
+     *
+     * @param activity
+     * @param folder
+     * @param namespace
+     * @param version
+     * @param id
+     */
     public static void openCell(Activity activity, String folder, String namespace, String version, String id) {
 
 
