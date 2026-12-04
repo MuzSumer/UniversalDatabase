@@ -3,7 +3,7 @@
 
     <!-- name -->
     <string name="diagram_name">Diagram</string>
-    <string name="app_notifications">Notifications</string>
+    <string name="diegram_sction_">Notifications</string>
 
     <!-- actions -->
     <string name="diagram_action_add">add</string>

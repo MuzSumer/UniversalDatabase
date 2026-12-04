@@ -17,7 +17,7 @@
     <item
         android:id="@+id/menu_action_voice_switch"
         android:icon="@android:drawable/ic_lock_silent_mode"
-        android:title="@string/app_notifications"
+        android:title="@string/menu_action_switch_voice"
         app:showAsAction="ifRoom" />
 
     <group android:id="@+id/system"/>
