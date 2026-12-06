@@ -24,9 +24,15 @@ public interface UniversalConnector {
 
 
     boolean importModel(UniversalDiagram diagram, String url);
+
+    /*
+
+    removed from module
     boolean pushSFTP(File file,
                             String hostname, int port, String username, String password,
                             String folder, String filename);
+
+     */
 
 
     void cooldown();

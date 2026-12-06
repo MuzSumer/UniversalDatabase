@@ -18,8 +18,7 @@
   - Interactive diagram navigators, software architecture views, and pool management.
 - **🔌 Robust Data & Storage Connectors**:
   - XML configuration and file system connectors for seamless import, export, and synchronization of diagram and metadata models.
-- **🌐 Secure Remote Networking (SSH / SFTP)**:
-  - Integrated **JSch** (`com.jcraft.jsch`) library enabling secure shell, SFTP file transfer, port forwarding, and remote server connectivity.
+ 
 - **🗂️ Fragment-Driven Modular Navigation**:
   - Multi-tab/fragment architecture including `NavigatorFragment`, `SoftwareFragment`, `NetworkFragment`, `PoolFragment`, and `ArchiveFragment`.
 - **🛠️ Powerful Editors & Dialogs**:
