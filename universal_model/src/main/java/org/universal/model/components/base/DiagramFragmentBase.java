@@ -74,10 +74,17 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
         namespace = set_namespace;
         version = set_version;
 
-        diagram = new DiagramExpose(getContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        if (root == null) {
+            diagram = new DiagramExpose(getContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+            UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
+            diagram.createStore(store, namespace, folder);
+        } else {
+            diagram = root;
+            folder = root.getFolder();
+            namespace = root.getNamespace();
+            version = root.getVersion();
+        }
 
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
-        diagram.createStore(store, namespace, folder);
 
         registerActions(view);
 
