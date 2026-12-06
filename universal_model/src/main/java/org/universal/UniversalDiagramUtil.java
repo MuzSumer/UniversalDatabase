@@ -66,7 +66,7 @@ public final class UniversalDiagramUtil {
      * @param set_folder  the subfolder containing the images, or ""
      * @param set_prefix  identifier all image names start with, or ""
      * @param set_format  ".png", ".jpg", "*.gif"
-     * @param set_length  fill idientifer with '0' forr length, ie 0001
+     * @param set_length  fill with '0'
      */
     public static void installSymbolSet(int set_size, String set_folder, String set_prefix, String set_format, int set_length) {
         size = set_size;
@@ -86,7 +86,7 @@ public final class UniversalDiagramUtil {
 
 
 
-    // Ressources
+    // Resources
     public static void loadSymbolRessource(Context context, ImageView image, String name) {
 
         if (setFolder.isEmpty()) return;

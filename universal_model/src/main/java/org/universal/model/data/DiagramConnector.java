@@ -4,11 +4,11 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.util.Base64;
 
-import com.jcraft.jsch.Channel;
-import com.jcraft.jsch.ChannelSftp;
-import com.jcraft.jsch.JSch;
-import com.jcraft.jsch.Session;
-import com.jcraft.jsch.SftpATTRS;
+//import com.jcraft.jsch.Channel;
+//import com.jcraft.jsch.ChannelSftp;
+//import com.jcraft.jsch.JSch;
+//import com.jcraft.jsch.Session;
+//import com.jcraft.jsch.SftpATTRS;
 
 import org.universal.model.impl.DiagramModel;
 import org.universal.model.meta.UniversalDiagram;
@@ -207,6 +207,8 @@ public class DiagramConnector implements UniversalConnector {
                             String username, String password,
                             String folder, String filename) {
 
+        // the implementation has moved to project
+        /*
         try {
             if (port == 0) port = 22;
 
@@ -262,6 +264,7 @@ public class DiagramConnector implements UniversalConnector {
         } catch (Exception e) {
             e.printStackTrace();
         }
+         */
         return true;
     }
 

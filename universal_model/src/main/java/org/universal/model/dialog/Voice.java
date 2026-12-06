@@ -59,8 +59,6 @@ public final class Voice {
     }
 
 
-
-
     public static void say(String subject) {
 
         if (tts == null) return;
