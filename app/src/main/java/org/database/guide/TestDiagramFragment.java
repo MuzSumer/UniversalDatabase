@@ -31,7 +31,7 @@ public class TestDiagramFragment extends DiagramFragmentBase {
 
 
         View view = inflater.inflate(R.layout.um_diagram, container, false);
-        createDiagram(view, folder, namespace, version, R.layout.um_view_with_date);
+        createDiagram(null, view, folder, namespace, version, R.layout.um_view_with_date);
 
 
         return view;

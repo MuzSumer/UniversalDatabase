@@ -34,7 +34,7 @@ public class ArchiveFragment extends DiagramFragmentBase {
 
         View view = inflater.inflate(R.layout.um_diagram, container, false);
 
-        UniversalDiagram diagram = createDiagram(view, "", "archive.xml", "*", R.layout.um_view_with_date);
+        UniversalDiagram diagram = createDiagram(null, view, "", "archive.xml", "*", R.layout.um_view_with_date);
 
 
         return view;

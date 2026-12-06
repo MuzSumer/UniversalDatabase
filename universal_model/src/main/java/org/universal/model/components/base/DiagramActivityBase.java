@@ -59,7 +59,8 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
      *     diagram = createDiagram(view, folder, namespace, version, STYLE );
      * }
      * </pre>
-     * 
+     *
+     * @param root an existing exposé
      * @param view contentView
      * @param set_folder folder or empty
      * @param set_namespace "temp.xml"
@@ -67,7 +68,7 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
      * @param viewModel layout resource id, e.g., R.layout.um_view_simple
      * @return initialized UniversalDiagram
      */
-    protected UniversalDiagram createDiagram(View view,
+    protected UniversalDiagram createDiagram(DiagramExpose root, View view,
         String set_folder, String set_namespace, String set_version,
         int viewModel) {
 
@@ -75,10 +76,13 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
         namespace = set_namespace;
         version = set_version;
 
-        diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        if (root == null) {
+            diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+            UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
+            diagram.createStore(store, namespace, folder);
+        } else diagram = root;
 
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
-        diagram.createStore(store, namespace, folder);
+
 
         registerActions(view);
 

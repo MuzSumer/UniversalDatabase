@@ -68,7 +68,7 @@ public class ArchiveActivity extends DiagramActivityBase {
 
         setContentView(view);
 
-        UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
+        UniversalDiagram diagram = createDiagram(null, view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
     }
 
 

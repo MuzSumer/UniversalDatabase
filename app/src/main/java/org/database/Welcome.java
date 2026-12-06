@@ -37,7 +37,9 @@ public class Welcome extends AppCompatActivity {
         // lotus icons
         //UniversalDiagramUtil.installSymbolSet(155, "lotus", "actn", ".gif", 3);
 
-
+        // not existent
+        //UniversalDiagramUtil.installSymbolSet(10, "e", "e", ".gif", 0);
+        //returns 10 runtime generated symbols
 
 
         setContentView(R.layout.welcome_drawer);

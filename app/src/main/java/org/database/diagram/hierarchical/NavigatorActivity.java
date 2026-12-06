@@ -142,7 +142,7 @@ public class NavigatorActivity extends DiagramActivityBase {
         });
         setContentView(view);
 
-        createDiagram(view, folder, namespace, "*", R.layout.um_view_with_section);
+        createDiagram(null, view, folder, namespace, "*", R.layout.um_view_with_section);
 
         /*
         createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));

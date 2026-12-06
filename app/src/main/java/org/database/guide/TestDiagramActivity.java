@@ -54,7 +54,7 @@ public class TestDiagramActivity extends DiagramActivityBase {
 
         setContentView(view);
 
-        diagram = createDiagram(view, folder, namespace, version, R.layout.um_view_with_content_and_date);
+        diagram = createDiagram(null, view, folder, namespace, version, R.layout.um_view_with_content_and_date);
         // um_view_simple, um_view_with_date, um_view_with_content
         // um_view_with_content_and_date, um_view_with_section
 

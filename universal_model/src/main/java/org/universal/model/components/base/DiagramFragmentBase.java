@@ -58,6 +58,7 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
      * }
      * </pre>
      *
+     * @param root an existing exposé
      * @param view content view
      * @param set_folder folder or empty
      * @param set_namespace "temp.xml"
@@ -65,7 +66,7 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
      * @param viewModel layout resource id, e.g., R.layout.um_view_simple
      * @return initialized UniversalDiagram
      */
-    protected UniversalDiagram createDiagram(View view,
+    protected UniversalDiagram createDiagram(DiagramExpose root, View view,
         String set_folder, String set_namespace, String set_version,
         int viewModel) {
 

@@ -32,7 +32,7 @@ public class PoolFragment extends DiagramFragmentBase {
 
         View view = inflater.inflate(R.layout.um_diagram, container, false);
 
-        UniversalDiagram diagram = createDiagram(view, "", "pool.xml", "*", R.layout.um_view_with_date);
+        UniversalDiagram diagram = createDiagram(null, view, "", "pool.xml", "*", R.layout.um_view_with_date);
 
         if (diagram().getStore().size() < 1) {
             for (int p=0; p<4; p++) {
