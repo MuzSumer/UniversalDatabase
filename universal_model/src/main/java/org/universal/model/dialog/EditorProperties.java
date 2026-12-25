@@ -106,12 +106,8 @@ public class EditorProperties extends DialogFragment {
             diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
 
             // display location
-            TextView location = view.findViewById(R.id.display_location);
-            // location kann nicht gesetzt werden. ein Rätsel
-
-            //location.setText(model.getLocation());
-            //location.setText(model.getLocation() + ": " +diagram.shortCoordinates2(model.getCoordinates()));
-
+            location = view.findViewById(R.id.display_location);
+            
 
             TextView set_id = view.findViewById(R.id.set_id);
             {
@@ -274,8 +270,11 @@ public class EditorProperties extends DialogFragment {
                     edit_state.setSelection(s);
 
                 } catch (Exception e) {}
-
-
+                
+                location.setText(model.getLocation());
+                //location.setText(model.getLocation() + ": " +diagram.shortCoordinates2(model.getCoordinates()));
+                
+                
             }
 
             drawImage(image);
@@ -496,7 +495,7 @@ public class EditorProperties extends DialogFragment {
     EditText edit_id, edit_symbol, edit_title, edit_subject, edit_content, edit_tags, edit_targets, edit_specs;
     Spinner edit_type, edit_state;
 
-    TextView display_id, display_date;
+    TextView display_id, display_date, location;
 
     ImageView image;
 

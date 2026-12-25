@@ -57,7 +57,7 @@ public class ActivityViewModel extends AppCompatActivity {
 
         }
 
-        diagram = new DiagramExpose(getApplicationContext(), "*",null, null);
+        diagram = new DiagramExpose(getApplicationContext(), "*",null);
 
         UniversalStore store = new DiagramStore(
                 new AndroidXMLConnector("*"),

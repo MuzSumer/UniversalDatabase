@@ -34,8 +34,9 @@ public class PoolFragment extends DiagramFragmentBase {
 
         UniversalDiagram diagram = createDiagram(null, view, "", "pool.xml", "*", R.layout.um_view_with_date);
 
+        int max_models = 4;
         if (diagram().getStore().size() < 1) {
-            for (int p=0; p<4; p++) {
+            for (int p=0; p<max_models; p++) {
                 String ps = Integer.toString(p+1);
 
                 UniversalModel model = diagram().getStore().createDefaultModel(ps, "Subject " + ps);

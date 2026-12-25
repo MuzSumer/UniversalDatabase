@@ -18,7 +18,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -65,7 +64,7 @@ public class NavigatorFragmentBak extends Fragment implements ResponsiveModel {
 
         View view = getLayoutInflater().inflate(R.layout.um_diagram, null);
 
-        createStore(view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+        createStore(view.findViewById(R.id.diagram));
 
         registerActions(view);
 
@@ -84,8 +83,8 @@ public class NavigatorFragmentBak extends Fragment implements ResponsiveModel {
     }
 
 
-    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        this.diagram = new DiagramExpose(getContext(), "*", diagram, scroll);
+    private void createStore(RecyclerView diagram) {
+        this.diagram = new DiagramExpose(getContext(), "*", diagram);
 
         UniversalStore store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
 
@@ -95,7 +94,7 @@ public class NavigatorFragmentBak extends Fragment implements ResponsiveModel {
 
 
 
-        master = new DiagramExpose(getContext(), "*", null, null);
+        master = new DiagramExpose(getContext(), "*", null);
 
         UniversalStore store1 = new DiagramStore(new AndroidXMLConnector("*"), master, "network.xml");
         master().createStore(store1, "network.xml", "");

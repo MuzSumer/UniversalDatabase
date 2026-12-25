@@ -10,34 +10,24 @@
     android:orientation="vertical">
 
 
-    <androidx.core.widget.NestedScrollView
+    <FrameLayout
         android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
         android:layout_weight="1"
-        android:background="@drawable/um_rbox_background"
-        android:fadeScrollbars="false"
-        android:fillViewport="true"
-        android:scrollIndicators="end"
-        android:scrollbarSize="8dp"
-        android:scrollbars="vertical">
+        android:background="@drawable/um_rbox_background">
 
-        <LinearLayout
-            android:id="@+id/dialog_planning_content"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/diagram"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/diagram"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="2dp" />
-        </LinearLayout>
-
-    </androidx.core.widget.NestedScrollView>
+            android:padding="2dp"
+            android:scrollbars="vertical"
+            android:scrollbarSize="8dp"
+            android:fadeScrollbars="false" />
+    </FrameLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/control"

@@ -13,7 +13,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -71,7 +70,7 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         RecyclerView diagram = new RecyclerView(getApplicationContext());
         sd.getContent().addView(diagram);
 
-        createStore(diagram, sd.getScroll());
+        createStore(diagram);
 
         registerActions(sd);
 
@@ -115,8 +114,8 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
         model.setContent(content);
     }
 
-    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram, scroll);
+    private void createStore(RecyclerView diagram) {
+        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram);
 
         UniversalStore Store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
 

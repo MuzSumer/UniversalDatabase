@@ -29,14 +29,16 @@ import java.util.Arrays;
 public abstract class DiagramFragmentBase extends Fragment implements ResponsiveModel {
 
     protected DiagramExpose diagram;
-
+    public UniversalDiagram diagram() { return diagram; }
+    
+    
     private static String folder = "temp";
     private static String namespace = "temp.xml";
 
     private static String version = "*";
 
 
-    public UniversalDiagram diagram() { return diagram; }
+    
     TextView info;
     public void setInfo(String value) { info.setText(value); }
 
@@ -75,7 +77,7 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
         version = set_version;
 
         if (root == null) {
-            diagram = new DiagramExpose(getContext(), version, view.findViewById(R.id.diagram), view.findViewById(R.id.scroll));
+            diagram = new DiagramExpose(getContext(), version, view.findViewById(R.id.diagram));
             UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
             diagram.createStore(store, namespace, folder);
         } else {

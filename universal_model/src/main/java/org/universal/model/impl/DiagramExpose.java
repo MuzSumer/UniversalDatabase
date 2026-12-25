@@ -20,7 +20,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.model.R;
@@ -41,7 +40,6 @@ public class DiagramExpose implements UniversalDiagram {
     private static String TAG = "DiagramExpose";
     Context context;
     RecyclerView diagram;
-    NestedScrollView scroll;
 
     String folder = "";
     String namespace = "";
@@ -52,16 +50,15 @@ public class DiagramExpose implements UniversalDiagram {
     /**
      * DiagramExpose handles the model collection and the os view controller
      */
-    public DiagramExpose(Context set_context, String set_version, RecyclerView set_diagram, NestedScrollView set_scroll) {
+    public DiagramExpose(Context set_context, String set_version, RecyclerView set_diagram) {
         context = set_context;
         version = set_version;
         diagram = set_diagram;
-        scroll = set_scroll;
     }
 
-    public void setComponents(RecyclerView set_diagram, NestedScrollView set_scroll) {
+    @Override
+    public void setComponents(RecyclerView set_diagram) {
         diagram = set_diagram;
-        scroll = set_scroll;
     }
 
     public Context getContext() { return context; }
@@ -242,26 +239,30 @@ public class DiagramExpose implements UniversalDiagram {
 
 
     public void scrollToEnd() {
-        scroll.post(() -> scroll.smoothScrollTo(0, diagram.getMeasuredHeight()));
+        if (diagram != null && diagram.getAdapter() != null && diagram.getAdapter().getItemCount() > 0) {
+            diagram.smoothScrollToPosition(diagram.getAdapter().getItemCount() - 1);
+        }
     }
+
     public void scrollToTop() {
-        scroll.smoothScrollTo(0, 0);
+        if (diagram != null && diagram.getAdapter() != null && diagram.getAdapter().getItemCount() > 0) {
+            diagram.smoothScrollToPosition(0);
+        }
     }
-
-
 
     public void scrollBy(int x, int y) {
-        scroll.smoothScrollBy(x, y);
+        if (diagram != null) {
+            diagram.scrollBy(x, y);
+        }
     }
 
-
     public void scrollToView(View view) {
-        int max = getDiagram().getMeasuredHeight();
-        int is = view.getTop();
-
-        // collect experience
-        if (max - is > is) return;
-        scroll.post(() -> scroll.scrollTo(0, is));
+        if (diagram != null && view != null) {
+            int pos = diagram.getChildAdapterPosition(view);
+            if (pos != RecyclerView.NO_POSITION) {
+                diagram.smoothScrollToPosition(pos);
+            }
+        }
     }
 
 

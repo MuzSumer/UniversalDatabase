@@ -416,7 +416,7 @@ public final class UniversalDiagramUtil {
 
         UniversalDiagram diagram = new DiagramExpose(
                 activity, version,
-                null, null);
+                null);
         UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
         diagram.createStore(store, namespace, folder);
 

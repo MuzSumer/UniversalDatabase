@@ -96,7 +96,7 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
         //UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
 
-        diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(org.universal.model.R.id.diagram), view.findViewById(org.universal.model.R.id.scroll));
+        diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(org.universal.model.R.id.diagram));
 
         UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
         diagram.createStore(store, namespace, folder);

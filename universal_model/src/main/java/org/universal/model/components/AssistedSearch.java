@@ -107,7 +107,7 @@ public class AssistedSearch extends AppCompatActivity {
         if (namespace == null) namespace = "index.xml";
         if (version == null) version = "*";
 
-        UniversalDiagram diagram = new DiagramExpose(this, version, null, null);
+        UniversalDiagram diagram = new DiagramExpose(this, version, null);
         UniversalStore store = new DiagramStore(
                 new AndroidXMLConnector(diagram.getVersion()),
                 diagram, namespace);

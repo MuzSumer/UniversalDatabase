@@ -13,7 +13,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -57,7 +56,7 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
 
         View view = inflater.inflate(R.layout.um_diagram_light, container, false);
 
-        createStore(null, null);
+        createStore(null);
 
 
         registerActions(view);
@@ -89,8 +88,8 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
         setFocus(null, false);
     }
 
-    private void createStore(RecyclerView diagram, NestedScrollView scroll) {
-        this.diagram = new DiagramExpose(getContext(), "*", diagram, scroll);
+    private void createStore(RecyclerView diagram) {
+        this.diagram = new DiagramExpose(getContext(), "*", diagram);
 
         UniversalStore store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
 

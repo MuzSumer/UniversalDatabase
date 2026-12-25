@@ -13,7 +13,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.universal.UniversalDiagramUtil;
@@ -172,8 +171,8 @@ public class NavigatorActivity extends DiagramActivityBase {
 
 
 
-    private void createXStore(RecyclerView diagram, NestedScrollView scroll) {
-        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram, scroll);
+    private void createXStore(RecyclerView diagram) {
+        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram);
 
         String ns = "navigator.xml";
         UniversalStore Store = new DiagramStore(
@@ -192,7 +191,7 @@ public class NavigatorActivity extends DiagramActivityBase {
 
 
 
-        master = new DiagramExpose(getApplicationContext(), "*", null, null);
+        master = new DiagramExpose(getApplicationContext(), "*", null);
         Store = new DiagramStore(
                 new AndroidXMLConnector("*"),
                 master(), namespace);

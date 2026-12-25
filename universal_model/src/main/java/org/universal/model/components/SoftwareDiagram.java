@@ -2,11 +2,11 @@ package org.universal.model.components;
 
 import android.os.Build;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.RequiresApi;
-import androidx.core.widget.NestedScrollView;
 
 import org.universal.model.R;
 import org.universal.model.meta.ResponsiveModel;
@@ -33,8 +33,8 @@ import org.universal.model.meta.ResponsiveModel;
  */
 public class SoftwareDiagram {
 
-    NestedScrollView scroll;
-    public NestedScrollView getScroll() { return scroll; }
+    FrameLayout scroll;
+    public FrameLayout getScroll() { return scroll; }
     LinearLayout content;
     public LinearLayout getContent() { return content; }
 
@@ -86,7 +86,7 @@ public class SoftwareDiagram {
 
 
 
-        scroll = new NestedScrollView(callback.getActivity());
+        scroll = new FrameLayout(callback.getActivity());
         scroll.setId(R.id.scroll);
         scroll.setBackgroundResource(R.drawable.um_rbox_background);
         scroll.setLayoutParams(

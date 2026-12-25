@@ -3,7 +3,6 @@ package org.universal.model.meta;
 import android.content.Context;
 import android.view.View;
 
-import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 public interface UniversalDiagram {
@@ -26,7 +25,7 @@ public interface UniversalDiagram {
      */
     boolean createStore(UniversalStore Store, String namespace, String folder);
 
-    void setComponents(RecyclerView diagram, NestedScrollView scroll);
+    void setComponents(RecyclerView diagram);
 
 
     String getFolder();
