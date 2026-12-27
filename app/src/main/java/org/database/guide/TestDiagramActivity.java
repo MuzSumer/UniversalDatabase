@@ -63,7 +63,7 @@ public class TestDiagramActivity extends DiagramActivityBase {
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(false);
 
-            actionBar.setSubtitle(folder + "/" + namespace + ", v: " + diagram().getVersion());
+            actionBar.setSubtitle(folder + "/" + namespace + "/" + diagram().getStore().getDiagramVersion());
         }
 
         UniversalModel model = diagram().getStore().createDefaultModel("title", "subject");

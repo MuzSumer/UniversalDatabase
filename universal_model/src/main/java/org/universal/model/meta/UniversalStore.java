@@ -21,6 +21,7 @@ public interface UniversalStore {
      */
     void close();
 
+    String getDiagramVersion();
 
     ArrayList<UniversalModel> getModels();
 
@@ -35,13 +36,12 @@ public interface UniversalStore {
     String getNewId();
 
 
-
-    /**
-     * namespace equals diagram url
-     */
+    String getFolder();
+    void setFolder(String folder);
+    
     String getNamespace();
     void setNamespace(String value);
-
+    
 
 
     String today();

@@ -78,20 +78,23 @@ public class NavigatorFragment extends DiagramFragmentBase {
 
 
     private void createStore(RecyclerView diagram) {
-        this.diagram = new DiagramExpose(getContext(), "*", diagram);
+        this.diagram = new DiagramExpose(getContext(), diagram);
 
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
+        UniversalStore store = new DiagramStore(diagram(),
+                new AndroidXMLConnector("*"), "", namespace);
 
-        diagram().createStore(store, namespace, "");
+        diagram().from(store);
 
         diagram().getStore().close();
 
 
 
-        master = new DiagramExpose(getContext(), "*", null);
+        master = new DiagramExpose(getContext(),null);
 
-        UniversalStore store1 = new DiagramStore(new AndroidXMLConnector("*"), master, "network.xml");
-        master().createStore(store1, "network.xml", "");
+        UniversalStore store1 =
+                new DiagramStore(master,
+                        new AndroidXMLConnector("*"), "", "network.xml");
+        master().from(store1);
 
         UniversalModel master = master().getStore().findModel(diagram().getStore().getRootId());
 
@@ -174,7 +177,8 @@ public class NavigatorFragment extends DiagramFragmentBase {
 
 
     public void openModel(UniversalModel model) {
-        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(),
+                diagram().getStore().getNamespace(), "*", model.getId());
     }
 
     public void performAction(String action) {
@@ -263,7 +267,7 @@ public class NavigatorFragment extends DiagramFragmentBase {
                 Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("namespace", diagram().getStore().getNamespace());
                 share.putExtra("folder", diagram().getFolder());
-                share.putExtra("version", diagram().getVersion());
+                share.putExtra("version", "*");
                 share.putExtra("title", "Netzerk");
                 share.putExtra("name", getString(R.string.app_name));
 

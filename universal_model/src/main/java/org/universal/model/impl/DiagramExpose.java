@@ -40,19 +40,13 @@ public class DiagramExpose implements UniversalDiagram {
     private static String TAG = "DiagramExpose";
     Context context;
     RecyclerView diagram;
-
-    String folder = "";
-    String namespace = "";
-
-    String version = "*";
     UniversalStore store = null;
 
     /**
      * DiagramExpose handles the model collection and the os view controller
      */
-    public DiagramExpose(Context set_context, String set_version, RecyclerView set_diagram) {
+    public DiagramExpose(Context set_context, RecyclerView set_diagram) {
         context = set_context;
-        version = set_version;
         diagram = set_diagram;
     }
 
@@ -64,16 +58,7 @@ public class DiagramExpose implements UniversalDiagram {
     public Context getContext() { return context; }
     public RecyclerView getDiagram() { return diagram; }
 
-
-    @Override
-    public String getVersion() {
-        return version;
-    }
-
-    @Override
-    public void setVersion(String value) {
-        version = value;
-    }
+    
 
 
     @Override
@@ -89,27 +74,22 @@ public class DiagramExpose implements UniversalDiagram {
 
 
 
-    public String getFolder() { return folder; }
-    public void setFolder(String value) { folder = value; }
+    public String getFolder() { return getStore().getFolder(); }
+    public String getNamespace() { return getStore().getNamespace(); }
 
-
-
-    public String getNamespace() { return namespace; }
-
+    
     public UniversalStore getStore() { return store; }
-
-
-
-
+    
+    
     /**
      * register the store and load the model
+     * @param set_store
+     * @return
      */
-    public boolean createStore(UniversalStore set_store, String set_namespace, String set_folder) {
+    public boolean from(UniversalStore set_store) {
 
         store = set_store;
-        namespace = set_namespace;
-        setFolder(set_folder);
-
+        
         store.loadModel(this);
 
         return true;

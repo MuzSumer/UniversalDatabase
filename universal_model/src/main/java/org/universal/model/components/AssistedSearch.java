@@ -107,11 +107,10 @@ public class AssistedSearch extends AppCompatActivity {
         if (namespace == null) namespace = "index.xml";
         if (version == null) version = "*";
 
-        UniversalDiagram diagram = new DiagramExpose(this, version, null);
-        UniversalStore store = new DiagramStore(
-                new AndroidXMLConnector(diagram.getVersion()),
-                diagram, namespace);
-        diagram.createStore(store, namespace, folder);
+        UniversalDiagram diagram = new DiagramExpose(this,null);
+        UniversalStore store = new DiagramStore(diagram,
+                new AndroidXMLConnector("*"), folder, namespace);
+        diagram.from(store);
 
         if (id == null) {
             Log.d(TAG, "model id is null");

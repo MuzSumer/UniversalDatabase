@@ -96,10 +96,12 @@ public class ArchiveEditActivity extends DiagramActivityBase {
 
         //UniversalDiagram diagram = createDiagram(view, folder, namespace, version, org.universal.model.R.layout.um_view_with_content);
 
-        diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(org.universal.model.R.id.diagram));
+        diagram = new DiagramExpose(getApplicationContext(), view.findViewById(org.universal.model.R.id.diagram));
 
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
-        diagram.createStore(store, namespace, folder);
+        UniversalStore store =
+                new DiagramStore(diagram,
+                        new AndroidXMLConnector(version), folder, namespace);
+        diagram.from(store);
 
         registerActions(view);
 
@@ -166,7 +168,8 @@ public class ArchiveEditActivity extends DiagramActivityBase {
     }
 
     public void openModel(UniversalModel model) {
-        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(),
+                diagram().getNamespace(), "*", model.getId());
     }
 
     private void sortSubject() {

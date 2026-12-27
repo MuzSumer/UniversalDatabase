@@ -169,45 +169,7 @@ public class NavigatorActivity extends DiagramActivityBase {
     }
 
 
-
-
-    private void createXStore(RecyclerView diagram) {
-        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram);
-
-        String ns = "navigator.xml";
-        UniversalStore Store = new DiagramStore(
-                new AndroidXMLConnector(diagram().getVersion()),
-                diagram(), ns);
-
-        diagram().createStore(Store, ns, "");
-
-        if (diagram().getStore().size() < 0) {
-            UniversalModel model = diagram().getStore().createDefaultModel("title", "subject");
-            model.setSymbol("1");
-            diagram().getStore().saveModel(diagram());
-        }
-
-        diagram().getStore().close();
-
-
-
-        master = new DiagramExpose(getApplicationContext(), "*", null);
-        Store = new DiagramStore(
-                new AndroidXMLConnector("*"),
-                master(), namespace);
-        master().createStore(Store, namespace, folder);
-
-        UniversalModel model = master().getRootModel();
-        UniversalModel m = diagram().getStore().createDefaultModel("", "");
-
-        diagram().getStore().copyModel(model, m);
-        m.setId(model.getId());
-
-        m.setLocation("");
-        if (!m.getTargets().isEmpty()) m.setLocation("+");
-
-        diagram().getStore().saveModel(diagram());
-    }
+    
 
 
     public void editModel(UniversalModel model) {
@@ -226,7 +188,8 @@ public class NavigatorActivity extends DiagramActivityBase {
     }
 
     public void openModel(UniversalModel model) {
-        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(),
+                diagram().getStore().getNamespace(), "*", model.getId());
     }
 
     public void performAction(String action) {

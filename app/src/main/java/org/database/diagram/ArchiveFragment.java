@@ -47,7 +47,7 @@ public class ArchiveFragment extends DiagramFragmentBase {
         Intent open = new Intent(getActivity(), ArchiveActivity.class);
         open.putExtra("folder", model.getContent());
         open.putExtra("namespace", "model.xml");
-        open.putExtra("version", diagram().getVersion());
+        open.putExtra("version", "*");
         open.putExtra("title", model.getSubject());
         open.putExtra("symbol", model.getSymbol());
         open.putExtra("id", diagram().getSelected());
@@ -96,7 +96,7 @@ public class ArchiveFragment extends DiagramFragmentBase {
                 share.putExtra("name", getString(R.string.app_name));
                 share.putExtra("folder", diagram().getFolder());
                 share.putExtra("namespace", diagram().getStore().getNamespace());
-                share.putExtra("version", diagram().getVersion());
+                share.putExtra("version", "*");
                 share.putExtra("title", "Report");
 
                 startActivity(share);

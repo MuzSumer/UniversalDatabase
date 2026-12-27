@@ -10,27 +10,17 @@ public interface UniversalDiagram {
     Context getContext();
     UniversalStore getStore();
 
-    String getVersion();
-    void setVersion(String value);
+    
+    
 
-    /**
-     * create the store
-     * you have to implement this method sample:
-     * public void createStore() {
-     *     String namespace = "temp.xml";
-     *     setStore(new DiagramStore(namespace);
-     *     getStore().loadLocalModel(getContext());
-     *     setFocus(null, false);
-     * }
-     */
-    boolean createStore(UniversalStore Store, String namespace, String folder);
-
+    boolean from(UniversalStore store);
+    
     void setComponents(RecyclerView diagram);
 
 
     String getFolder();
-    void setFolder(String value);
-
+    String getNamespace();
+    
 
     int getWidth();
     int getHeight();

@@ -62,7 +62,8 @@ public class PoolFragment extends DiagramFragmentBase {
     }
 
     public void openModel(UniversalModel model) {
-        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(), diagram().getStore().getNamespace(), diagram().getVersion(), model.getId());
+        UniversalDiagramUtil.openCell(getActivity(), diagram().getFolder(),
+                diagram().getStore().getNamespace(), "*", model.getId());
     }
 
     public void performAction(String action) {
@@ -100,7 +101,7 @@ public class PoolFragment extends DiagramFragmentBase {
                 share.putExtra("name", getString(R.string.app_name));
                 share.putExtra("folder", diagram().getFolder());
                 share.putExtra("namespace", diagram().getStore().getNamespace());
-                share.putExtra("version", diagram().getVersion());
+                share.putExtra("version", "*");
                 share.putExtra("title", "Report");
 
                 startActivity(share);

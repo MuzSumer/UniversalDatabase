@@ -115,11 +115,12 @@ public class AppGuide extends AppCompatActivity implements ResponsiveModel {
     }
 
     private void createStore(RecyclerView diagram) {
-        this.diagram = new DiagramExpose(getApplicationContext(), "*", diagram);
+        this.diagram = new DiagramExpose(getApplicationContext(), diagram);
 
-        UniversalStore Store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
+        UniversalStore store = new DiagramStore(diagram(),
+                new AndroidXMLConnector("*"), "", namespace);
 
-        diagram().createStore(Store, namespace, "");
+        diagram().from(store);
 
         diagram().getStore().close();
 

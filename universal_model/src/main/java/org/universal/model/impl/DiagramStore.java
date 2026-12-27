@@ -35,23 +35,34 @@ public class DiagramStore implements UniversalStore {
 
     UniversalConnector connector = null;
 
-    private String namespace;
+    private String folder, namespace;
 
 
+    public String getFolder() { return folder; }
+    public void setFolder(String set_folder) { folder = set_folder; }
+    
+    
     public String getNamespace() {
         return namespace;
     }
-    public void setNamespace(String value) {
-        if (value.isEmpty()) {
-            value = "temp.mxl";
+    public void setNamespace(String set_namespace) {
+        if (set_namespace.isEmpty()) {
+            set_namespace = "temp.mxl";
         }
-        namespace = value;
+        namespace = set_namespace;
     }
 
+    public String getDiagramVersion() {
+        return connector.getDiagramVerion();
+    }
 
-    public DiagramStore(UniversalConnector set_connector, UniversalDiagram diagram, String set_namespace) {
+    public DiagramStore(UniversalDiagram diagram,
+                        UniversalConnector set_connector,
+                        String set_folder,
+                        String set_namespace) {
         connector = set_connector;
 
+        setFolder(set_folder);
         setNamespace(set_namespace);
 
         close();

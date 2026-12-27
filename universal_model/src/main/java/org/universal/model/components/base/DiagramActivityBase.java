@@ -78,14 +78,14 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
         version = set_version;
 
         if (root == null) {
-            diagram = new DiagramExpose(getApplicationContext(), version, view.findViewById(R.id.diagram));
-            UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
-            diagram.createStore(store, namespace, folder);
+            diagram = new DiagramExpose(getApplicationContext(), view.findViewById(R.id.diagram));
+            UniversalStore store = new DiagramStore(diagram,
+                    new AndroidXMLConnector(version), folder, namespace);
+            diagram.from(store);
         } else {
             diagram = root;
             folder = root.getFolder();
             namespace = root.getNamespace();
-            version = root.getVersion();
         }
 
 

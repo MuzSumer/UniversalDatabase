@@ -89,11 +89,12 @@ public class NetworkFragment extends Fragment implements ResponsiveModel {
     }
 
     private void createStore(RecyclerView diagram) {
-        this.diagram = new DiagramExpose(getContext(), "*", diagram);
+        this.diagram = new DiagramExpose(getContext(), diagram);
 
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector("*"), diagram(), namespace);
+        UniversalStore store = new DiagramStore(diagram(),
+                new AndroidXMLConnector("*"), "", namespace);
 
-        diagram().createStore(store, namespace, "");
+        diagram().from(store);
 
         // repair navigation
         if (diagram().getStore().size() < 1) {

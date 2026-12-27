@@ -415,10 +415,11 @@ public final class UniversalDiagramUtil {
 
 
         UniversalDiagram diagram = new DiagramExpose(
-                activity, version,
-                null);
-        UniversalStore store = new DiagramStore(new AndroidXMLConnector(version), diagram, namespace);
-        diagram.createStore(store, namespace, folder);
+                activity, null);
+        UniversalStore store =
+                new DiagramStore(diagram,
+                        new AndroidXMLConnector(version), folder, namespace);
+        diagram.from(store);
 
         UniversalModel model = diagram.getStore().findModel(id);
         if (model == null) {

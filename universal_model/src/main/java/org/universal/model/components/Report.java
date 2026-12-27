@@ -84,12 +84,11 @@ public class Report extends AppCompatActivity {
             name = getIntent().getStringExtra("name");
             title = getIntent().getStringExtra("title");
 
-            diagram = new DiagramExpose(getApplicationContext(), version, null);
+            diagram = new DiagramExpose(getApplicationContext(), null);
 
-            UniversalStore store = new DiagramStore(
-                    new AndroidXMLConnector(version),
-                    diagram, namespace);
-            diagram.createStore(store, namespace, folder);
+            UniversalStore store = new DiagramStore(diagram,
+                    new AndroidXMLConnector(version), folder, namespace);
+            diagram.from(store);
 
 
 

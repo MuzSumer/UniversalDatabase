@@ -101,10 +101,8 @@ public class EditorProperties extends DialogFragment {
 
 
             if (!create) selected_symbol = model.getSymbol();
-            if (selected_symbol == "") selected_symbol = "1";
-
-            diagram.getStore().loadLocalImage(getContext(), image, selected_symbol);
-
+            
+            
             // display location
             location = view.findViewById(R.id.display_location);
             
@@ -387,36 +385,7 @@ public class EditorProperties extends DialogFragment {
 
         int size = getContext().getResources().getInteger(R.integer.cell_size_small);
 
-        try {
-            File home = new File(getContext().getFilesDir(), folder);
-            File pic = new File(home, symbol);
-
-            Bitmap bitmap = BitmapFactory.decodeFile(pic.toString());
-
-            int w = bitmap.getWidth();
-            int h = bitmap.getHeight();
-
-            int iw, ih;
-
-            if (w > h) { // landscape
-                iw = size;
-                ih = size * h / w;
-            } else {
-                ih = size;
-                iw = size * w / h;
-            }
-
-            image.setMinimumWidth(iw);
-            image.setMinimumHeight(iw);
-            image.setMaxWidth(ih);
-            image.setMaxHeight(ih);
-
-            Bitmap scaled = Bitmap.createScaledBitmap(bitmap, iw, ih, false);
-            image.setImageBitmap(scaled);
-        } catch (Exception e) {
-            // expected
-        }
-
+        UniversalDiagramUtil.loadSymbolAsset(getContext(), image, symbol);
     }
 
 
