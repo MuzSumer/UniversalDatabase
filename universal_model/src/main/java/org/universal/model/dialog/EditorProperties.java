@@ -359,33 +359,57 @@ public class EditorProperties extends DialogFragment {
     private void drawImage(ImageView image) {
         if (model == null) return;
 
-        String symbol = model.getSymbol();
-        String folder = diagram.getFolder();
-
-        if (symbol.isEmpty()) {
-            String id = model.getId();
-
-            File dir = (folder != null && !folder.isEmpty())
-                    ? new File(getContext().getFilesDir(), folder)
-                    : getContext().getFilesDir();
-            File file = new File(dir, id + ".png");
-
-            if (file.exists()) {
-                Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
-                if (bitmap != null) {
-                    image.setImageBitmap(bitmap);
+        try {
+            String symbol = model.getSymbol();
+            String folder = diagram.getFolder();
+            
+            if (symbol.isEmpty()) {
+                String id = model.getId();
+                
+                File dir = new File(getContext().getFilesDir(), folder);
+                File file = new File(dir, id + ".png");
+                
+                if (file.exists()) {
+                    Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+                    if (bitmap != null) {
+                        image.setImageBitmap(bitmap);
+                    } else {
+                        image.setImageDrawable(null);
+                    }
                 } else {
                     image.setImageDrawable(null);
                 }
-            } else {
-                image.setImageDrawable(null);
+                
+                return;
             }
+            
+            if (symbol.endsWith(".jpg")) {
+                File dir = new File(getContext().getFilesDir(), folder);
+                File file = new File(dir, symbol);
+                
+                if (file.exists()) {
+                    Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+                    if (bitmap != null) {
+                        image.setImageBitmap(bitmap);
+                    } else {
+                        image.setImageDrawable(null);
+                    }
+                } else {
+                    image.setImageDrawable(null);
+                }
+                
+                return;
+            }
+            
+            int size = getContext().getResources().getInteger(R.integer.cell_size_small);
+            
+            UniversalDiagramUtil.loadSymbolAsset(getContext(), image, symbol);
+            
+            
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        if (symbol.isEmpty()) return;
-
-        int size = getContext().getResources().getInteger(R.integer.cell_size_small);
-
-        UniversalDiagramUtil.loadSymbolAsset(getContext(), image, symbol);
+        
     }
 
 
