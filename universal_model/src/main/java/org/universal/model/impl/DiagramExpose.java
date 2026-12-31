@@ -37,7 +37,7 @@ import java.io.File;
  */
 public class DiagramExpose implements UniversalDiagram {
 
-    private static String TAG = "DiagramExpose";
+    private final static String TAG = "DiagramExpose";
     Context context;
     RecyclerView diagram;
     UniversalStore store = null;
@@ -83,16 +83,13 @@ public class DiagramExpose implements UniversalDiagram {
     
     /**
      * register the store and load the model
-     * @param set_store
-     * @return
+     * @param set_store UniversalStore
+     * @return boolean success
      */
     public boolean from(UniversalStore set_store) {
-
         store = set_store;
         
-        store.loadModel(this);
-
-        return true;
+        return store.loadModel(this);
     }
 
 
@@ -108,47 +105,7 @@ public class DiagramExpose implements UniversalDiagram {
         //Toast.makeText(getContext(), selected, Toast.LENGTH_SHORT).show();
     }
 
-
-
-    /*
-    static TextToSpeech tts = null;
-
-    static boolean aloud = true;
-
-    static String prevSubject = "";
-
-
-    @Override
-    public void speak(String subject) {
-
-        if (subject.equals(prevSubject)) return;
-
-        prevSubject = subject;
-
-        if (!aloud) return;
-
-        say(subject);
-    }
-
-    @Override
-    public void say(String subject) {
-        if (tts == null) tts = new TextToSpeech(getContext(), this);
-
-        tts.speak(subject, TextToSpeech.QUEUE_FLUSH, null, null);
-    }
-
-    @Override
-    public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.GERMAN);
-
-            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Toast.makeText(getContext(), "TTS error", Toast.LENGTH_LONG).show();
-            }
-
-        }
-    }
-     *///TextToSpeech
+    
 
     public void redraw(boolean full_redraw) {
 
