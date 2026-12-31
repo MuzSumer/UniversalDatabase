@@ -65,32 +65,41 @@ public class Report extends AppCompatActivity {
         });
 
 
+        web = findViewById(R.id.web_view);
+        if (web != null) {
+            web.getSettings().setAllowFileAccess(true);
+        }
+
+        folder = getIntent().getStringExtra("folder");
+        namespace = getIntent().getStringExtra("namespace");
+        version = getIntent().getStringExtra("version");
+        name = getIntent().getStringExtra("name");
+        title = getIntent().getStringExtra("title");
+
+        if (folder == null) folder = "";
+        if (namespace == null) namespace = "index.xml";
+        if (version == null) version = "*";
+
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(false);
-
-
             actionBar.setTitle(title != null && !title.isEmpty() ? title : getString(R.string.report_action_launch));
-
-            if (folder != null && !folder.isEmpty()) {
-                actionBar.setSubtitle("folder: " + folder);
-            }
+            
+            String f = folder;
+            if (f.isEmpty()) f="app";
+            
+            actionBar.setSubtitle(f + "/" + namespace + ":" + version);
         }
 
         try {
-            folder = getIntent().getStringExtra("folder");
-            namespace = getIntent().getStringExtra("namespace");
-            version = getIntent().getStringExtra("verison");
-            name = getIntent().getStringExtra("name");
-            title = getIntent().getStringExtra("title");
-
             diagram = new DiagramExpose(getApplicationContext(), null);
 
             UniversalStore store = new DiagramStore(diagram,
                     new AndroidXMLConnector(version), folder, namespace);
             diagram.from(store);
 
-
+            // >>> expose model
+            createBrowser();
 
             if (directPrint) createPrintJob();
 
@@ -99,13 +108,7 @@ public class Report extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Report error. parms: " + folder + ", " + namespace, Toast.LENGTH_LONG).show();
         }
 
-
-
-        web = findViewById(R.id.web_view);
-        web.getSettings().setAllowFileAccess(true);
-
-        // >>> expose model
-        createBrowser();
+        
 
 
     }
@@ -206,7 +209,7 @@ public class Report extends AppCompatActivity {
 
         int size = diagram().getStore().size();
 
-        for (UniversalModel model : diagram().getStore().getModels()) {
+        for (UniversalModel model : diagram.getStore().getModels()) {
 
             boolean qualified = true;
 
@@ -400,11 +403,18 @@ public class Report extends AppCompatActivity {
     class ExposePrinter extends PrintDocumentAdapter {
 
         @Override
-        public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes, CancellationSignal cancellationSignal, LayoutResultCallback callback, Bundle extras) {
+        public void onLayout(PrintAttributes oldAttributes,
+                             PrintAttributes newAttributes,
+                             CancellationSignal cancellationSignal,
+                             LayoutResultCallback callback,
+                             Bundle extras) {
         }
 
         @Override
-        public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancellationSignal, WriteResultCallback callback) {
+        public void onWrite(PageRange[] pages,
+                            ParcelFileDescriptor destination,
+                            CancellationSignal cancellationSignal,
+                            WriteResultCallback callback) {
         }
 
         @Override

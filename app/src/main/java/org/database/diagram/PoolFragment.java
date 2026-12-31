@@ -99,8 +99,8 @@ public class PoolFragment extends DiagramFragmentBase {
 
                 Intent share = new Intent(getContext(), Report.class);
                 share.putExtra("name", getString(R.string.app_name));
-                share.putExtra("folder", diagram().getFolder());
-                share.putExtra("namespace", diagram().getStore().getNamespace());
+                share.putExtra("folder", "");
+                share.putExtra("namespace", "pool.xml");
                 share.putExtra("version", "*");
                 share.putExtra("title", "Report");
 
