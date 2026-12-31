@@ -292,7 +292,7 @@ public class NavigatorFragment extends DiagramFragmentBase {
         }
     }
 
-    private void registerActions(View view) {
+    public void registerActions(View view) {
 
 
         view.findViewById(R.id.record_add).setOnClickListener(

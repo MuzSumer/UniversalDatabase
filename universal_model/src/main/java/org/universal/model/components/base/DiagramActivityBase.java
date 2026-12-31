@@ -38,8 +38,11 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
  
  TextView info;
  
- public void setInfo(String value) {
-	info.setText(value);
+ public void setInfo(View view, String value) {
+	try {
+	 info = view.findViewById(R.id.textView);
+	 info.setText(value);
+	} catch (Exception e) {}
  }
  
  /**
@@ -79,8 +82,7 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
 	RecyclerView recyclerView = null;
 	try {
 	 recyclerView = view.findViewById(R.id.diagram);
-	} catch (Exception e) {
-	}
+	} catch (Exception e) {}
 	
 	if (root == null) {
 	 diagram = new DiagramExpose(getApplicationContext(), recyclerView);
@@ -97,8 +99,7 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
 	 try {
 		registerActions(view);
 		
-		info = view.findViewById(R.id.textView);
-		setInfo(getString(R.string.diagram_notice1));
+		setInfo(view, getString(R.string.diagram_notice1));
 		
 		
 		LinearLayoutManager manager = new LinearLayoutManager(getApplicationContext());
@@ -108,8 +109,7 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
 						diagram.createModelAdapter(DiagramActivityBase.this,
 										viewModel)
 		);
-	 } catch (Exception e) {
-	 }
+	 } catch (Exception e) {}
 	}
 	
 	
@@ -246,32 +246,41 @@ public abstract class DiagramActivityBase extends AppCompatActivity implements R
  
  public void registerActions(View view) {
 	
+	try {
+	 view.findViewById(R.id.record_add).setOnClickListener(
+					 v -> {
+						performAction("add");
+					 }
+	 );
+	} catch (Exception e) {
+  }
 	
-	view.findViewById(R.id.record_add).setOnClickListener(
-					v -> {
-					 performAction("add");
-					}
-	);
+	try {
+	 view.findViewById(R.id.record_remove).setOnClickListener(
+					 v -> {
+						performAction("remove");
+					 }
+	 );
+	} catch (Exception e) {
+  }
 	
-	view.findViewById(R.id.record_remove).setOnClickListener(
-					v -> {
-					 performAction("remove");
-					}
-	);
+	try {
+	 view.findViewById(R.id.record_share).setOnClickListener(
+					 v -> {
+						performAction("share");
+					 }
+	 );
+	} catch (Exception e) {
+  }
 	
+	try {
+	 view.findViewById(R.id.record_search).setOnClickListener(
+					 v -> {
+						performAction("search");
+					 }
+	 );
+	} catch (Exception e) {}
 	
-	view.findViewById(R.id.record_share).setOnClickListener(
-					v -> {
-					 performAction("share");
-					}
-	);
-	
-	
-	view.findViewById(R.id.record_search).setOnClickListener(
-					v -> {
-					 performAction("search");
-					}
-	);
  }
  
  

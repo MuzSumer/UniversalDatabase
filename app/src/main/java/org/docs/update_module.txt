@@ -12,3 +12,5 @@ git push origin 1.1.2
 
 git tag -a 1.1.2 -m "Removed unused classes"
 git push origin 1.1.2
+
+2.16 secures base

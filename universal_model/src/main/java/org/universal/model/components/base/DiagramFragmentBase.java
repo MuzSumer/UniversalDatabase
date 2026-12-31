@@ -37,8 +37,11 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
  
  TextView info;
  
- public void setInfo(String value) {
-	info.setText(value);
+ public void setInfo(View view, String value) {
+	try {
+	 info = view.findViewById(R.id.textView);
+	 info.setText(value);
+	} catch (Exception e) {}
  }
  
  
@@ -94,8 +97,7 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
 	 try {
 		registerActions(view);
 		
-		info = view.findViewById(R.id.textView);
-		setInfo(getString(R.string.diagram_notice1));
+		setInfo(view, getString(R.string.diagram_notice1));
 		
 		
 		LinearLayoutManager manager = new LinearLayoutManager(getContext());
@@ -195,35 +197,46 @@ public abstract class DiagramFragmentBase extends Fragment implements Responsive
  public void performAction(String action) {
  }
  
- private void registerActions(View view) {
+ 
+ public void registerActions(View view) {
 	
+	try {
+	 view.findViewById(R.id.record_add).setOnClickListener(
+					 v -> {
+						performAction("add");
+					 }
+	 );
+	} catch (Exception e) {
+	}
 	
-	view.findViewById(R.id.record_add).setOnClickListener(
-					v -> {
-					 performAction("add");
-					}
-	);
+	try {
+	 view.findViewById(R.id.record_remove).setOnClickListener(
+					 v -> {
+						performAction("remove");
+					 }
+	 );
+	} catch (Exception e) {
+	}
 	
-	view.findViewById(R.id.record_remove).setOnClickListener(
-					v -> {
-					 performAction("remove");
-					}
-	);
+	try {
+	 view.findViewById(R.id.record_share).setOnClickListener(
+					 v -> {
+						performAction("share");
+					 }
+	 );
+	} catch (Exception e) {
+	}
 	
+	try {
+	 view.findViewById(R.id.record_search).setOnClickListener(
+					 v -> {
+						performAction("search");
+					 }
+	 );
+	} catch (Exception e) {}
 	
-	view.findViewById(R.id.record_share).setOnClickListener(
-					v -> {
-					 performAction("share");
-					}
-	);
-	
-	
-	view.findViewById(R.id.record_search).setOnClickListener(
-					v -> {
-					 performAction("search");
-					}
-	);
  }
+ 
  
  /**
 	* opens a dialog with your types and states
