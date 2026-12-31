@@ -28,434 +28,342 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public abstract class DiagramActivityBase extends AppCompatActivity implements ResponsiveModel {
- 
- protected DiagramExpose diagram;
- 
- public UniversalDiagram diagram() {
-	return diagram;
- }
- 
- 
- TextView info;
- 
- public void setInfo(View view, String value) {
-	try {
-	 info = view.findViewById(R.id.textView);
-	 info.setText(value);
-	} catch (Exception e) {}
- }
- 
- /**
-	* Creates and initializes a UniversalDiagram instance.
-	*
-	* <p><b>Example usage:</b></p>
-	* <pre>
-	* UniversalDiagram diagram;
-	* protected void onCreate(Bundle savedInstanceState) {
-	*     super.onCreate(savedInstanceState);
-	*     Voice.setup(getApplicationContext());
-	*
-	*     DIAGRAM: um_diagram, um_diagram_light, um_diagram_drawer, um_diagram_with_actions
-	*     STYLE:   um_view_simple, um_view_with_date, um_view_with_content, um_view_with_content_and_date
-	*
-	*     View view = getLayoutInflater().inflate( DIAGRAM , null);
-	*     setContentView(view);
-	*
-	*     diagram = createDiagram(null, view, folder, namespace, version, STYLE );
-	* }
-	* </pre>
-	*
-	* @param root        an existing exposé
-	* @param view        contentView
-	* @param folder      folder or empty
-	* @param namespace   "temp.xml"
-	* @param set_version "*"
-	* @param viewModel   layout resource id, e.g., R.layout.um_view_simple
-	* @return initialized UniversalDiagram
-	*/
- protected UniversalDiagram createDiagram(
-				 DiagramExpose root, View view,
-				 String folder, String namespace, String set_version,
-				 int viewModel) {
-	
-	
-	RecyclerView recyclerView = null;
-	try {
-	 recyclerView = view.findViewById(R.id.diagram);
-	} catch (Exception e) {}
-	
-	if (root == null) {
-	 diagram = new DiagramExpose(getApplicationContext(), recyclerView);
-	 UniversalStore store = new DiagramStore(diagram,
-					 new AndroidXMLConnector(set_version), folder, namespace);
-	 diagram.from(store);
-	} else {
-	 diagram = root;
-	 folder = root.getFolder();
-	 namespace = root.getNamespace();
-	}
-	
-	if (recyclerView != null) {
-	 try {
-		registerActions(view);
-		
-		setInfo(view, getString(R.string.diagram_notice1));
-		
-		
-		LinearLayoutManager manager = new LinearLayoutManager(getApplicationContext());
-		diagram.getDiagram().setLayoutManager(manager);
-		
-		diagram.getDiagram().setAdapter(
-						diagram.createModelAdapter(DiagramActivityBase.this,
-										viewModel)
-		);
-	 } catch (Exception e) {}
-	}
-	
-	
-	return diagram();
- }
- 
- 
- public void submitModel(UniversalModel model) {
-	if (diagram() != null && diagram().getStore() != null) {
-	 diagram().getStore().saveModel(diagram());
-	 diagram().redraw(false);
-	}
- }
- 
- public void submitNewModel(UniversalModel model) {
-	diagram().getStore().addModel(model);
-	diagram().getStore().saveModel(diagram());
-	diagram().redraw(true);
-	diagram().selectAndFocusModel(model);
- }
- 
- @Override
- public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
-	
-	DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
-        /*
-        mv.getTitle().setOnClickListener(selectCell());
-        mv.getSubject().setOnClickListener(selectCell());
-        mv.getDate().setOnClickListener(editCell());
-        mv.getType().setOnClickListener(editCell());
-        mv.getState().setOnClickListener(editCell());
-        mv.getOpenLocation().setOnClickListener(openMap());
-        mv.getLocation().setOnClickListener(wrongLocation());
-        mv.getImage().setOnClickListener(editCell());
-         */
-	
-	//mv.itemView.setOnClickListener(openCell());
-	
-	
-	// move model
-	unregisterForContextMenu(mv.getImage());
-	UniversalModel focused = diagram().getSelectedModel();
-	if (focused != null) if (model.getId().equals(focused.getId()))
-	 registerForContextMenu(mv.getImage());
- }
- 
- 
- protected String body() {
-	String body = "<username>\n\n";
-	if (diagram() != null && diagram().getStore() != null) {
-	 for (UniversalModel model : diagram().getStore().getModels()) {
-		body = body.concat("\n" + model.getSubject());
-	 }
-	}
-	return body;
- }
- 
- 
- /**
-	* opens a dialog with your types and states
-	* <pre>
-	*     Resources res = getResources();
-	*     String[] my_types = res.getStringArray(R.array.my_types);
-	*     String[] my_states = res.getStringArray(R.array.my_states);
-	*
-	*     editModelDialog(model, array_types, array_states);
-	* </pre>
-	*
-	* @param model
-	* @param array_types
-	* @param array_states
-	*/
- public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
-	
-	ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
-	ArrayList<String> states = new ArrayList<>(Arrays.asList(array_states));
-	
-	EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
-					types, states);
-	editor.show(getSupportFragmentManager(), "");
- }
- 
- /**
-	* opens the implemented Model Editor
-	* you should always override editModel(UniversalModel model)
-	*
-	* @param model
-	*/
- public void editModelInternalDialog(UniversalModel model) {
-	
-	Resources res = getResources();
-	
-	String[] array_type = res.getStringArray(R.array.types);
-	ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
-	
-	
-	String[] array_state = res.getStringArray(R.array.states);
-	ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
-	
-	EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
-					types, states);
-	editor.show(getSupportFragmentManager(), "");
-	
- }
- 
- 
- /**
-	* An Editor for the Archive Folder
-	*
-	* @param model
-	*/
- public void editFolderDialog(UniversalModel model) {
-	EditorFolder add = new EditorFolder(diagram(), DiagramActivityBase.this, model);
-	add.show(getSupportFragmentManager(), "");
- }
- 
- 
- @Override
- public void restoreLastState() {
- }
- 
- @Override
- public Activity getActivity() {
-	return this;
- }
- 
- @Override
- public void manage() {
- }
- 
- 
- public void performAction(String action) {
- }
- 
- public void registerActions(View view) {
-	
-	try {
-	 view.findViewById(R.id.record_add).setOnClickListener(
-					 v -> {
-						performAction("add");
-					 }
-	 );
-	} catch (Exception e) {
-  }
-	
-	try {
-	 view.findViewById(R.id.record_remove).setOnClickListener(
-					 v -> {
-						performAction("remove");
-					 }
-	 );
-	} catch (Exception e) {
-  }
-	
-	try {
-	 view.findViewById(R.id.record_share).setOnClickListener(
-					 v -> {
-						performAction("share");
-					 }
-	 );
-	} catch (Exception e) {
-  }
-	
-	try {
-	 view.findViewById(R.id.record_search).setOnClickListener(
-					 v -> {
-						performAction("search");
-					 }
-	 );
-	} catch (Exception e) {}
-	
- }
- 
- 
- public void selectModel(UniversalModel model) {
-	
- }
- 
- public void openModel(UniversalModel model) {
-	// do not open Assisted Sear here
-	//UniversalDiagramUtil.openCell(getActivity(), folder, namespace, version, model.getId());
- }
- 
- public void editModel(UniversalModel model) {
-	editModelInternalDialog(model);
- }
- 
- 
- private class CellSelect implements View.OnClickListener {
-	
-	@Override
-	public void onClick(View v) {
-	 String id = v.getContentDescription().toString();
-	 UniversalModel model = diagram().getStore().findModel(id);
-	 
-	 boolean focused = id.equals(diagram().getSelected());
-	 
-	 if (!focused) {
-		diagram().selectAndFocusModel(model);
-	 }
-	 
-	 selectModel(model);
-	}
- }
- 
- private class CellEdit implements View.OnClickListener {
-	
-	@Override
-	public void onClick(View v) {
-	 String id = v.getContentDescription().toString();
-	 UniversalModel model = diagram().getStore().findModel(id);
-	 
-	 
-	 UniversalModel focused = diagram().getSelectedModel();
-	 if (focused == null) {
-		diagram().selectAndFocusModel(model);
-		return;
-	 }
-	 
-	 
-	 boolean isFocused = model.getId().equals(focused.getId());
-	 if (!isFocused) {
-		diagram().selectAndFocusModel(model);
-		
-		return;
-	 }
-	 
-	 
-	 editModel(model);
-	}
- }
- 
- private class CellOpen implements View.OnClickListener {
-	
-	@Override
-	public void onClick(View v) {
-	 String id = v.getContentDescription().toString();
-	 UniversalModel model = diagram().getStore().findModel(id);
-	 
-	 UniversalModel focused = diagram().getSelectedModel();
-	 if (focused == null) {
-		diagram().selectAndFocusModel(model);
-		return;
-	 }
-	 
-	 
-	 boolean isFocused = model.getId().equals(focused.getId());
-	 if (!isFocused) {
-		diagram().selectAndFocusModel(model);
-		
-		return;
-	 }
-	 
-	 
-	 openModel(model);
-	}
- }
- 
- 
- private final CellSelect selectCell = new CellSelect();
- private final CellEdit editCell = new CellEdit();
- private final CellOpen openCell = new CellOpen();
- 
- 
- public View.OnClickListener selectCell() {
-	return selectCell;
- }
- 
- public View.OnClickListener openCell() {
-	return openCell;
- }
- 
- public View.OnClickListener editCell() {
-	return editCell;
- }
- 
- 
- public int findPosition(String id) {
-	int found = -1;
-	if (diagram() == null || diagram().getStore() == null) return found;
-	int p = 0;
-	for (UniversalModel model : diagram().getStore().getModels()) {
-	 if (model.getId().equals(id)) {
-		if (found < 0) { // find first
-		 found = p;
-		}
-	 }
-	 p++;
-	}
-	return found;
- }
- 
- 
- @Override
- public void onCreateContextMenu(@NonNull ContextMenu menu, @NonNull View v, ContextMenu.ContextMenuInfo menuInfo) {
-	super.onCreateContextMenu(menu, v, menuInfo);
-	menu.add(0, v.getId(), 0, getString(R.string.diagram_selected_up));
-	menu.add(0, v.getId(), 0, getString(R.string.diagram_selected_down));
- }
- 
- @Override
- public boolean onContextItemSelected(@NonNull MenuItem item) {
-	if (diagram() == null || diagram().getStore() == null) return false;
-	UniversalModel source = diagram().getStore().findModel(diagram().getSelected());
-	if (source == null) {
-	 Toast.makeText(getApplicationContext(), getString(R.string.diagram_select_one), Toast.LENGTH_SHORT).show();
-	 return false;
-	}
-	
-	int p0 = findPosition(diagram().getSelected());
-	
-	CharSequence title = item.getTitle();
-	if (title != null && title.equals(getString(R.string.diagram_selected_up))) {
-	 int p1 = p0 - 1;
-	 if (p1 < 0) {
-		return false;
-	 }
-	 
-	 UniversalModel older = diagram().getStore().getModelAt(p1);
-	 diagram().getStore().swapModel(source, older);
-	 diagram().setSelected(older.getId());
-	 
-	 diagram().getStore().saveModel(diagram());
-	 
-	 diagram().redraw(true);
-	 diagram().setFocus(diagram().getSelected(), false);
-	 return true;
-	}
-	
-	if (title != null && title.equals(getString(R.string.diagram_selected_down))) {
-	 int p1 = p0 + 1;
-	 if (p1 > diagram().getStore().size() - 1) {
-		return false;
-	 }
-	 
-	 UniversalModel younger = diagram().getStore().getModelAt(p1);
-	 diagram().getStore().swapModel(source, younger);
-	 diagram().setSelected(younger.getId());
-	 
-	 diagram().getStore().saveModel(diagram());
-	 
-	 diagram().redraw(true);
-	 diagram().setFocus(diagram().getSelected(), false);
-	 return true;
-	}
-	
-	return super.onContextItemSelected(item);
- }
+
+    protected DiagramExpose diagram;
+
+    public UniversalDiagram diagram() {
+        return diagram;
+    }
+
+    TextView info;
+
+    public void setInfo(View view, String value) {
+        if (view == null || value == null) return;
+        try {
+            info = view.findViewById(R.id.textView);
+            if (info != null) {
+                info.setText(value);
+            }
+        } catch (Exception e) {}
+    }
+
+    /**
+     * Creates and initializes a UniversalDiagram instance.
+     *
+     * @param root        an existing exposé
+     * @param view        contentView
+     * @param folder      folder or empty
+     * @param namespace   "temp.xml"
+     * @param set_version "*"
+     * @param viewModel   layout resource id, e.g., R.layout.um_view_simple
+     * @return initialized UniversalDiagram
+     */
+    protected UniversalDiagram createDiagram(
+            DiagramExpose root, View view,
+            String folder, String namespace, String set_version,
+            int viewModel) {
+
+        RecyclerView recyclerView = null;
+        if (view != null) {
+            try {
+                recyclerView = view.findViewById(R.id.diagram);
+            } catch (Exception e) {}
+        }
+
+        if (root == null) {
+            diagram = new DiagramExpose(getApplicationContext(), recyclerView);
+            UniversalStore store = new DiagramStore(diagram,
+                    new AndroidXMLConnector(set_version), folder, namespace);
+            diagram.from(store);
+        } else {
+            diagram = root;
+            folder = root.getFolder();
+            namespace = root.getNamespace();
+        }
+
+        if (view != null && recyclerView != null && diagram != null && diagram.getDiagram() != null) {
+            try {
+                registerActions(view);
+                setInfo(view, getString(R.string.diagram_notice1));
+
+                LinearLayoutManager manager = new LinearLayoutManager(getApplicationContext());
+                diagram.getDiagram().setLayoutManager(manager);
+                diagram.getDiagram().setAdapter(
+                        diagram.createModelAdapter(DiagramActivityBase.this, viewModel)
+                );
+            } catch (Exception e) {}
+        }
+
+        return diagram();
+    }
+
+    public void submitModel(UniversalModel model) {
+        if (diagram() != null && diagram().getStore() != null) {
+            diagram().getStore().saveModel(diagram());
+            diagram().redraw(false);
+        }
+    }
+
+    public void submitNewModel(UniversalModel model) {
+        if (diagram() != null && diagram().getStore() != null && model != null) {
+            diagram().getStore().addModel(model);
+            diagram().getStore().saveModel(diagram());
+            diagram().redraw(true);
+            diagram().selectAndFocusModel(model);
+        }
+    }
+
+    @Override
+    public void customizeModelView(RecyclerView.ViewHolder set_mv, UniversalModel model) {
+        if (set_mv == null || model == null) return;
+        DiagramExpose.UniversalModelViewHolder mv = (DiagramExpose.UniversalModelViewHolder) set_mv;
+
+        if (mv.getImage() != null) {
+            unregisterForContextMenu(mv.getImage());
+            if (diagram() != null) {
+                UniversalModel focused = diagram().getSelectedModel();
+                if (focused != null && model.getId() != null && model.getId().equals(focused.getId())) {
+                    registerForContextMenu(mv.getImage());
+                }
+            }
+        }
+    }
+
+    protected String body() {
+        StringBuilder body = new StringBuilder("<username>\n\n");
+        if (diagram() != null && diagram().getStore() != null) {
+            for (UniversalModel model : diagram().getStore().getModels()) {
+                if (model != null && model.getSubject() != null) {
+                    body.append("\n").append(model.getSubject());
+                }
+            }
+        }
+        return body.toString();
+    }
+
+    public void editModelDialog(UniversalModel model, String[] array_types, String[] array_states) {
+        if (model == null || array_types == null || array_states == null) return;
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_types));
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_states));
+
+        EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
+                types, states);
+        editor.show(getSupportFragmentManager(), "");
+    }
+
+    public void editModelInternalDialog(UniversalModel model) {
+        if (model == null) return;
+        Resources res = getResources();
+
+        String[] array_type = res.getStringArray(R.array.types);
+        ArrayList<String> types = new ArrayList<>(Arrays.asList(array_type));
+
+        String[] array_state = res.getStringArray(R.array.states);
+        ArrayList<String> states = new ArrayList<>(Arrays.asList(array_state));
+
+        EditorProperties editor = new EditorProperties(diagram(), DiagramActivityBase.this, model,
+                types, states);
+        editor.show(getSupportFragmentManager(), "");
+    }
+
+    public void editFolderDialog(UniversalModel model) {
+        if (model == null) return;
+        EditorFolder add = new EditorFolder(diagram(), DiagramActivityBase.this, model);
+        add.show(getSupportFragmentManager(), "");
+    }
+
+    @Override
+    public void restoreLastState() {}
+
+    @Override
+    public Activity getActivity() {
+        return this;
+    }
+
+    @Override
+    public void manage() {}
+
+    public void performAction(String action) {}
+
+    public void registerActions(View view) {
+        if (view == null) return;
+
+        View addBtn = view.findViewById(R.id.record_add);
+        if (addBtn != null) {
+            addBtn.setOnClickListener(v -> performAction("add"));
+        }
+
+        View removeBtn = view.findViewById(R.id.record_remove);
+        if (removeBtn != null) {
+            removeBtn.setOnClickListener(v -> performAction("remove"));
+        }
+
+        View shareBtn = view.findViewById(R.id.record_share);
+        if (shareBtn != null) {
+            shareBtn.setOnClickListener(v -> performAction("share"));
+        }
+
+        View searchBtn = view.findViewById(R.id.record_search);
+        if (searchBtn != null) {
+            searchBtn.setOnClickListener(v -> performAction("search"));
+        }
+    }
+
+    public void selectModel(UniversalModel model) {}
+
+    public void openModel(UniversalModel model) {}
+
+    public void editModel(UniversalModel model) {
+        editModelInternalDialog(model);
+    }
+
+    private class CellSelect implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            if (v == null || v.getContentDescription() == null || diagram() == null || diagram().getStore() == null) return;
+            String id = v.getContentDescription().toString();
+            UniversalModel model = diagram().getStore().findModel(id);
+            if (model == null) return;
+
+            boolean focused = id.equals(diagram().getSelected());
+            if (!focused) {
+                diagram().selectAndFocusModel(model);
+            }
+            selectModel(model);
+        }
+    }
+
+    private class CellEdit implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            if (v == null || v.getContentDescription() == null || diagram() == null || diagram().getStore() == null) return;
+            String id = v.getContentDescription().toString();
+            UniversalModel model = diagram().getStore().findModel(id);
+            if (model == null) return;
+
+            UniversalModel focused = diagram().getSelectedModel();
+            if (focused == null) {
+                diagram().selectAndFocusModel(model);
+                return;
+            }
+
+            boolean isFocused = model.getId() != null && model.getId().equals(focused.getId());
+            if (!isFocused) {
+                diagram().selectAndFocusModel(model);
+                return;
+            }
+
+            editModel(model);
+        }
+    }
+
+    private class CellOpen implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            if (v == null || v.getContentDescription() == null || diagram() == null || diagram().getStore() == null) return;
+            String id = v.getContentDescription().toString();
+            UniversalModel model = diagram().getStore().findModel(id);
+            if (model == null) return;
+
+            UniversalModel focused = diagram().getSelectedModel();
+            if (focused == null) {
+                diagram().selectAndFocusModel(model);
+                return;
+            }
+
+            boolean isFocused = model.getId() != null && model.getId().equals(focused.getId());
+            if (!isFocused) {
+                diagram().selectAndFocusModel(model);
+                return;
+            }
+
+            openModel(model);
+        }
+    }
+
+    private final CellSelect selectCell = new CellSelect();
+    private final CellEdit editCell = new CellEdit();
+    private final CellOpen openCell = new CellOpen();
+
+    public View.OnClickListener selectCell() {
+        return selectCell;
+    }
+
+    public View.OnClickListener openCell() {
+        return openCell;
+    }
+
+    public View.OnClickListener editCell() {
+        return editCell;
+    }
+
+    public int findPosition(String id) {
+        int found = -1;
+        if (id == null || diagram() == null || diagram().getStore() == null) return found;
+        int p = 0;
+        for (UniversalModel model : diagram().getStore().getModels()) {
+            if (model != null && id.equals(model.getId())) {
+                if (found < 0) {
+                    found = p;
+                }
+            }
+            p++;
+        }
+        return found;
+    }
+
+    @Override
+    public void onCreateContextMenu(@NonNull ContextMenu menu, @NonNull View v, ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        menu.add(0, v.getId(), 0, getString(R.string.diagram_selected_up));
+        menu.add(0, v.getId(), 0, getString(R.string.diagram_selected_down));
+    }
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        if (diagram() == null || diagram().getStore() == null || diagram().getSelected() == null) return false;
+        UniversalModel source = diagram().getStore().findModel(diagram().getSelected());
+        if (source == null) {
+            Toast.makeText(getApplicationContext(), getString(R.string.diagram_select_one), Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        int p0 = findPosition(diagram().getSelected());
+        CharSequence title = item.getTitle();
+        if (title != null && title.equals(getString(R.string.diagram_selected_up))) {
+            int p1 = p0 - 1;
+            if (p1 < 0) {
+                return false;
+            }
+
+            UniversalModel older = diagram().getStore().getModelAt(p1);
+            if (older != null) {
+                diagram().getStore().swapModel(source, older);
+                diagram().setSelected(older.getId());
+                diagram().getStore().saveModel(diagram());
+                diagram().redraw(true);
+                diagram().setFocus(diagram().getSelected(), false);
+            }
+            return true;
+        }
+
+        if (title != null && title.equals(getString(R.string.diagram_selected_down))) {
+            int p1 = p0 + 1;
+            if (p1 > diagram().getStore().size() - 1) {
+                return false;
+            }
+
+            UniversalModel younger = diagram().getStore().getModelAt(p1);
+            if (younger != null) {
+                diagram().getStore().swapModel(source, younger);
+                diagram().setSelected(younger.getId());
+                diagram().getStore().saveModel(diagram());
+                diagram().redraw(true);
+                diagram().setFocus(diagram().getSelected(), false);
+            }
+            return true;
+        }
+
+        return super.onContextItemSelected(item);
+    }
 }
